@@ -194,6 +194,9 @@ PYEOF
   grep -E "ink2 verify" "$ART_DIR/verify_p66_nmse.log" || true
 
   echo "=== [G2-5] 16K Decode KLD Gate (F16 SWA & SWA Q8_0 via INKLING2_SWA_KV_Q8=1) ==="
+  local GOLD_BATCH="${KLD_GOLD_BATCH:-8}"
+  local GOLD_UBATCH="${KLD_GOLD_UBATCH:-8}"
+  local GOLD_META_ARGS=()
   if [[ ! -s "$KLD_CORPUS" || ! -s "$KLD_GOLD" ]]; then
     KLD_CLEANUP_TMP=1
     python3 - "$PUBLIC_SRC" "$KLD_CORPUS" << 'PYEOF'
@@ -218,6 +221,8 @@ print(f"Built 16K KLD corpus: {out} ({os.path.getsize(out)} bytes)")
 PYEOF
     rm -f "$KLD_GOLD"
     # Match decode-path -b 8 -ub 8 on gold base so candidate and reference use symmetric batching
+    # (significantly slower than -b 2048 prefill gold; override with KLD_GOLD_BATCH=2048 KLD_GOLD_UBATCH=512 if needed).
+    echo "[G2-5] Building Q8_0 F16-KV gold logits with -b ${GOLD_BATCH} -ub ${GOLD_UBATCH} (symmetric decode gold takes longer than -b 2048)..."
     INKLING2_FAST_DEV_LAYERS="6-17,23" \
     INKLING2_GLOBAL_ATTN_FAST_DEV="1" \
     INKLING2_OUTPUT_DEV="1" \
@@ -226,16 +231,17 @@ PYEOF
     INKLING2_IMPLICIT_CAUSAL_MASK="1" \
     "$OPT_DUAL/llama-perplexity" \
       -m "$MODEL_Q8" -f "$KLD_CORPUS" \
-      -ngl 99 -fa 1 -c 16384 -b 8 -ub 8 --chunks 1 \
+      -ngl 99 -fa 1 -c 16384 -b "$GOLD_BATCH" -ub "$GOLD_UBATCH" --chunks 1 \
       --kl-divergence-base "$KLD_GOLD" \
       > "$ART_DIR/kld16k_base_q8_f16.log" 2>&1
+    GOLD_META_ARGS=(--gold-batch "$GOLD_BATCH" --gold-ubatch "$GOLD_UBATCH")
   fi
   python3 "$REPO_ROOT/scripts/benchmarks/inferbit_quality_gate.py" kld \
     --bin "$OPT_DUAL/llama-perplexity" --model "$MODEL_FP4Q8" --corpus "$KLD_CORPUS" \
     --kld-base "$KLD_GOLD" --kv-mode k8v4 --hip-visible-devices 1 \
     --extra-env INKLING2_IMPLICIT_CAUSAL_MASK=1 --extra-env INKLING2_FAR_DECODE_MAX_Q=8 \
     --extra-env GGML_CUDA_INK2_FWHT_DPP=1 --extra-env GGML_CUDA_INK2_FUSE_V2=1 \
-    --ctx 16384 --batch 8 --ubatch 8 --chunks 1 --max-mean-kld 0.008 --min-top1 97.0 \
+    --ctx 16384 --batch 8 --ubatch 8 --chunks 1 "${GOLD_META_ARGS[@]}" --max-mean-kld 0.008 --min-top1 97.0 \
     --out "$ART_DIR/gate_p66_kld_f16swa.json"
 
   python3 "$REPO_ROOT/scripts/benchmarks/inferbit_quality_gate.py" kld \
@@ -244,7 +250,7 @@ PYEOF
     --extra-env INKLING2_SWA_KV_Q8=1 --extra-env INKLING2_IMPLICIT_CAUSAL_MASK=1 \
     --extra-env INKLING2_FAR_DECODE_MAX_Q=8 --extra-env GGML_CUDA_INK2_FWHT_DPP=1 \
     --extra-env GGML_CUDA_INK2_FUSE_V2=1 \
-    --ctx 16384 --batch 8 --ubatch 8 --chunks 1 --max-mean-kld 0.008 --min-top1 97.0 \
+    --ctx 16384 --batch 8 --ubatch 8 --chunks 1 "${GOLD_META_ARGS[@]}" --max-mean-kld 0.008 --min-top1 97.0 \
     --out "$ART_DIR/gate_p66_kld_q8swa.json"
 }
 

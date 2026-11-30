@@ -1977,11 +1977,20 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         const int32_t prev = adapt_last_draft[seq_id];
         const int32_t next = std::min<int32_t>(prev, (int32_t) new_len);
         adapt_last_draft[seq_id] = next;
+        if (next <= 0 && seq_id < (llama_seq_id) adapt_rls.size()) {
+            adapt_rls[seq_id].t_step_beg = 0;
+        }
         return prev > next ? (size_t) (prev - next) : 0;
     }
 
     void accept(llama_seq_id seq_id, uint16_t n_accepted, bool is_other) override {
-        if (is_other || !adapt_enabled || seq_id < 0 || seq_id >= (llama_seq_id) n_seq) {
+        if (is_other) {
+            if (seq_id >= 0 && seq_id < (llama_seq_id) adapt_rls.size()) {
+                adapt_rls[seq_id].t_step_beg = 0;
+            }
+            return;
+        }
+        if (!adapt_enabled || seq_id < 0 || seq_id >= (llama_seq_id) n_seq) {
             return;
         }
         const int32_t m = adapt_last_draft[seq_id];
@@ -2089,6 +2098,9 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             auto & dp = dparams[seq_id];
             if (!dp.drafting) {
                 continue;
+            }
+            if (adapt_rls_enabled) {
+                adapt_rls[seq_id].t_step_beg = 0;
             }
             if (adapt_enabled && !np_uniform && adapt_cooldown[seq_id] > 0) {
                 adapt_cooldown[seq_id]--;
@@ -2306,14 +2318,18 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
                 }
             }
             adapt_last_draft[seq_id] = (int32_t) result.size();
-            if (adapt_rls_enabled && !result.empty()) {
+            if (adapt_rls_enabled) {
                 auto & r = adapt_rls[seq_id];
                 // Under concurrent multi-slot drafting (n_active > 1), elapsed step time reflects
                 // aggregate multi-slot verify latency; skip single-slot RLS update to avoid bias.
-                r.t_step_beg = (n_active_drafting == 1) ? t_draft_entry : 0;
-                if (n_active_drafting == 1 && dft_ms > 0.05 && dft_ms < 200.0) {
-                    const double clamped_dft = std::min(3.0 * r.t_dft_ema, dft_ms);
-                    r.t_dft_ema += 0.2 * (clamped_dft - r.t_dft_ema);
+                if (!result.empty() && n_active_drafting == 1) {
+                    r.t_step_beg = t_draft_entry;
+                    if (dft_ms > 0.05 && dft_ms < 200.0) {
+                        const double clamped_dft = std::min(3.0 * r.t_dft_ema, dft_ms);
+                        r.t_dft_ema += 0.2 * (clamped_dft - r.t_dft_ema);
+                    }
+                } else {
+                    r.t_step_beg = 0;
                 }
             }
         }
@@ -4418,6 +4434,12 @@ void common_speculative_truncate_last_draft(common_speculative * spec, llama_seq
     const size_t dropped = impl->truncate_last_draft(seq_id, new_len);
     if (dropped > 0) {
         impl->n_gen_tokens -= std::min(impl->n_gen_tokens, dropped);
+        if (new_len == 0) {
+            if (impl->n_gen_drafts > 0) {
+                impl->n_gen_drafts--;
+            }
+            spec->impl_last[seq_id] = nullptr;
+        }
     }
 }
 

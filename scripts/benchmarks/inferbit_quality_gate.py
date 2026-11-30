@@ -139,6 +139,8 @@ def cmd_kld(args: argparse.Namespace) -> int:
         "ctx": args.ctx,
         "batch": args.batch,
         "ubatch": args.ubatch,
+        "gold_batch": args.gold_batch,
+        "gold_ubatch": args.gold_ubatch,
         "chunks": args.chunks,
         "thresholds": {
             "max_mean_kld": args.max_mean_kld,
@@ -305,6 +307,8 @@ def build_parser() -> argparse.ArgumentParser:
     pk.add_argument("--ctx", type=int, default=16384)
     pk.add_argument("--batch", type=int, default=8)
     pk.add_argument("--ubatch", type=int, default=8)
+    pk.add_argument("--gold-batch", type=int, default=None, help="Batch size used to generate --kld-base gold logits (e.g. 8 for symmetric decode, 2048 for prefill)")
+    pk.add_argument("--gold-ubatch", type=int, default=None, help="Ubatch size used to generate --kld-base gold logits")
     pk.add_argument("--chunks", type=int, default=1)
     pk.add_argument("--max-mean-kld", type=float, default=0.008)
     pk.add_argument("--max-peak-kld", type=float, default=None, help="Optional upper bound on Maximum KLD")

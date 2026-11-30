@@ -110,6 +110,8 @@ def test_cmd_kld_records_extra_env_and_enforces_max_peak_kld(
         "--corpus", "c.txt",
         "--kld-base", "base.logits",
         "--extra-env", "INKLING2_SWA_KV_Q8=1",
+        "--gold-batch", "8",
+        "--gold-ubatch", "8",
         "--max-peak-kld", "1.5",
         "--out", str(out_json),
     ])
@@ -117,5 +119,7 @@ def test_cmd_kld_records_extra_env_and_enforces_max_peak_kld(
     assert rc == 1  # max_kld=1.692732 exceeds 1.5
     report = json.loads(out_json.read_text(encoding="utf-8"))
     assert report["extra_env"] == ["INKLING2_SWA_KV_Q8=1"]
+    assert report["gold_batch"] == 8
+    assert report["gold_ubatch"] == 8
     assert report["thresholds"]["max_peak_kld"] == pytest.approx(1.5)
     assert report["passed"] is False
