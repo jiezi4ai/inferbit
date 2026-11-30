@@ -4,6 +4,8 @@
 
 ## 提交演进序列（由新到旧）
 
+- `00c5665` (2026-11-30, 仓库 `eb4df88`) perf(phase6.6): add fwht DPP, 3-way RMSNorm fusion, SWA Q8_0, WMMA16, and np draft sync
+- `14b49db` (2026-11-30, 仓库 `1422551`) perf(inkling2): Phase 6.5 HIP DPP, ON_DEVICE fix, RLS discrete tiers, async pinned ckpt, and ngram compete
 - `1748383` (2026-11-29) perf(hip): add RDNA3 register-level Split-K GQA=3 K8V4/K8V8 FA decode kernel (Opt-2A)
 - `4c82aa6` (2026-11-29) perf(inkling2): Phase 6.3 AVX2+FMA softmax, lazy sampler clone, ctx-aware DFlash2, and per-slot ngram-mod isolation
 - `01b70db` (2026-11-29) perf(inkling2): Phase 6.2 O(V+|q|) rejection sampling, survival-MLE adaptive DFlash2, ngram-mod SWA guard, lm_head pre-slice, and fused MMVQ SITU MoE

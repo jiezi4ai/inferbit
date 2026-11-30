@@ -17,6 +17,8 @@ flowchart LR
     P4 --> P5P["阶段 5 Plus: 深度内核\nDFlash2 / Opt-1A/1B/1C+/2B\nK8V4 KV 缓存"]
     P5P --> P6P["阶段 6 & 6 Plus\nNativeFP4-Q8 混合权重\nStream-K 空块守卫 & 温控"]
     P6P --> P62["Phase 6.2-6.4\nprobabilistic 拒绝采样\n单卡 64k 零跳 & Split-K Opt-2A"]
+    P62 --> P65["Phase 6.5\nHIP DPP / 2D RLS\n异步锁页 Ckpt / 质量门禁"]
+    P65 --> P66["Phase 6.6\nFWHT DPP / 三路融合 / SWA Q8\nWMMA16 / -np 2&4 统一合批"]
 ```
 
 ---
@@ -31,6 +33,8 @@ flowchart LR
 | **Phase 5 Plus** | RDNA3 算子占用率与显存带宽未吃满；`DFlash2` 需适配双卡零拷贝与低损 KV | `DFlash2` 双卡零拷贝、`Opt-1B` 隐式因果掩码、`Opt-1C+` RDNA3 算子、`Opt-2B` `K8V4`、`Opt-1A` 全局注意力解耦 | `56a6b0e`、`ade9e9c` | `Q8_0` 128k/256k `tg 63.0 / 46.8 t/s`；`UD-Q4_K_M` 256k `tg 62.3 t/s` | [artifacts/phase5_plus](../artifacts/phase5_plus/)<br>[阶段五 Plus 报告](Inkling-2-Mini_Dual-AMD-Lab_阶段五Plus_上游v1.1.0移植与DFlash2深度优化实测报告_2026-11-27.md) |
 | **Phase 6 & 6 Plus** | `UD-Q4_K_M` 存在尾层精度妥协；MI50 连续高负载结温逼近 92°C；Stream-K 存在空块冗余 | 合成 `lbf16-NativeFP4-Q8`（`blk.0..19` NVFP4 + `blk.20..23` Q8_0）；`195W/270W` 甜点限功；Stream-K 因果截断空块守卫 | `64ed096`、`49be92a` | 16K `K8V4` KLD `0.00551`（Top1 `97.92%`）；230k 高熵摘要 `60.22 t/s`（较 `Q8_0` `+70.1%`） | [artifacts/phase6](../artifacts/phase6/)<br>[阶段六 Plus 报告](Inkling-2-Mini_Dual-AMD-Lab_阶段六Plus_第一梯队无损混合权重与温控内核闭环实测报告_2026-11-28.md) |
 | **Phase 6.2–6.4** | `t > 0` 交互态采样开销大；64k 场景跨卡 PCIe 跳数冗余；RDNA3 `GQA=3` `K8V4` 解码核未寄存器化 | `O(V+\|q\|)` 无损 `probabilistic` 拒绝采样 + AVX2+FMA Softmax (`4.92×`)；每槽位隔离 `ngram-mod(12)+DFlash2`；64k 单卡零跳；RDNA3 Split-K `Opt-2A` | `01b70db`、`4c82aa6`、`1748383` | 64k 单卡合成 **`pp 2,255 / tg 149.7 t/s`**；128k `t=1` Needle **`93.7 t/s`**；256k `t=0` Needle **`92.2 t/s`** | [artifacts/phase6](../artifacts/phase6/)<br>[Phase 6.3 报告](Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.3_交互态采样向量化与单卡零跳全栈调优实测报告_2026-11-29.md)、[Phase 6.4 报告](Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.4_RDNA3寄存器级Split-K_GQA3_Opt2A解码核实测报告_2026-11-29.md) |
+| **Phase 6.5** | `warp_reduce_sum` 存在跨 lane `ds_bpermute`；多轮 Checkpoint 同步拷贝拖累 TTFT；静态投机阈值难适配动态熵变；纯 `Q8_0` 128k/256k 缺复测 | HIP DPP 归约 + PR `#30318` `ON_DEVICE` 修复；`draft_dflash2` 在线 2D RLS 离散档位；等长 ubatch + 异步锁页 Checkpoint（`weak_ptr` 加固）；4 桶贝叶斯 `ngram` 竞争；`inferbit_quality_gate.py` | `14b49db`（仓库 `1422551`） | 中段增量 TTFT **`-73.1 ms` (64k) / `-82.7 ms` (128k)**；纯 `Q8_0` 256k `t=0` Needle **`76.93 t/s` (`+43.8%`)**；16K KLD `0.00648` | [artifacts/phase7/p65_run](../artifacts/phase7/p65_run/)<br>[Phase 6.5 & 6.6 实测报告](Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.5_6.6_HIP_DPP_SWA_Q8与多槽位并发全栈实测报告_2026-11-30.md) |
+| **Phase 6.6** | `fwht.cu` 旋转存在大量 `ds_bpermute`；28 组三路输入层拆成 3 次 RMSNorm；SWA F16 KV 挤占多槽位显存；`-np 2/4` 因 `split_equal(n_keep_tail=9)` 投机不等长被迫串行拆批且 `n_tokens=16..31` 处于 MoE 真空带 | `fwht.cu` DPP + `ds_swizzle`（`gfx1100` `ds_bpermute=0`）；`ink2_rms_norm3_mul` 融合（`-56` launches/step）；40 层 SWA `Q8_0`（`INKLING2_SWA_KV_Q8=1`）；`MOE_F16=16` / `SITU_MAX_B=15` 阶梯路由；`INKLING2_NP_SYNC_DRAFT=1` 跨槽位统一投机对齐 + `-ub 512` 护栏 | `00c5665`（仓库 `eb4df88` / `2b8f406`） | 64k 单卡 Needle **`134.02 t/s`**（增量 `pp +9.2%~10.7%`）；128k Needle **`127.74 t/s`**；256k `t=1` 首破 **`101.01 t/s`**；**`-np 4` 纯并发解码 `+40.0%`（64k `115.15 t/s`）/ `+32.6%`（128k `106.85 t/s`）**，全拓扑显存 `≤ 18.93 GiB` | [artifacts/phase7/p66_run](../artifacts/phase7/p66_run/)<br>[Phase 6.5 & 6.6 实测报告](Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.5_6.6_HIP_DPP_SWA_Q8与多槽位并发全栈实测报告_2026-11-30.md) |
 
 ---
 
@@ -41,13 +45,18 @@ flowchart LR
 3. **投机采样多租户安全边界**：`ngram-mod` 若共享全局状态会在多并发请求间产生上下文污染，必须开启 `INKLING2_NGRAM_ISOLATE=1`（按槽位隔离并在请求边界重置）。 **（⚠️ 待进一步核实）**
 4. **硬件甜点功耗与温控**：MI50 被动散热在连续多任务长文本下需锁定 `195W` 甜点限功与合适风扇曲线，否则结温逼近 92°C 会触发降频，反而降低有效 `tg` 吞吐。 **（⚠️ 待进一步核实）**
 5. **非回环服务安全守卫**：生产脚本默认绑定 `127.0.0.1`；跨机暴露 `0.0.0.0` 时强制校验 `LLAMA_API_KEY`。
+6. **AMD HIP DPP 语义陷阱与原地别名安全边界（Phase 6.6 实证）**：在 `fwht.cu` `head_dim=128` 蝶形中，`h=4` 对应 `lane ^ 4` 必须使用 `ds_swizzle(0x101F)`（`ROW_HALF_MIRROR` 实际计算 `lane ^ 7`，混用会导致数值错误）；在 `ink2_rms_norm3_mul` 三路融合中，循环层 `ggml_gallocr` 会将前路 `control` 缓冲区原地复用于后路输出（`ds[b]->data == xs[b2]->data`），需通过按行顺序分支（`SEQ=true`）严格限定仅允许同基址指针复用并拒绝偏移重叠，方可安全命中全部 28 组三路层（`-56` launches/step）。
+7. **40 层 SWA `Q8_0` + `fwht.cu` DPP 正交协同（Phase 6.6 实证）**：开启 `INKLING2_SWA_KV_Q8=1` 后每步 FWHT 旋转从 32 次增至 192 次，但因 `fwht.cu` 在 `gfx1100` 实现 `ds_bpermute=0`，SWA `Q8_0` 不仅每槽位省 `75–115 MiB`（`-np 4` 省 `~450 MiB`）、令多轮增量 `pp` 提速 `+9.2% ~ +10.7%`，而且在 64k 单卡上三项任务的单步延迟全面优于 F16 SWA（16K KLD `0.007006 < 0.008`）。
+8. **混合循环记忆 `-np 2/4` 并发合批根因与 `-kvu` 陷阱（Phase 6.6 实证）**：Inkling-2-Mini 的 `llama-memory-hybrid-iswa` 要求 `split_equal(..., n_keep_tail = n_rs_seq + 1 = 9)`，各槽位自适应投机长度不等时会触发强制串行拆批；切忌盲目开启 `-kvu`（并发预填充与解码交错时会被拖慢至 `150 t/s`）；正确解法是在 `n_active > 1` 时通过 `INKLING2_NP_SYNC_DRAFT=1` 对齐草稿长度 + 将 RDNA3 WMMA 阈值 `GGML_CUDA_INK2_MOE_F16` 降至 `16`（`pp16/24/28` 提速 `+14.3% ~ +18.2%`）+ `-ub 512` 显存护栏，实现 `-np 4` 纯并发解码 `+32.6% ~ +40.0%` 跃升且全部稳定在 `≤ 18.93 GiB`。
+9. **Roofline 理性否决记录——2-bit LM Head 粗筛**：200k 词表 `Q8_0` LM Head 权重仅 `435 MB`（RX 7900 XT 耗时 `~0.67 ms`，不足单步 `1.8%`），且仅对 `temp=0` 生效并额外挤占 `~110 MiB` 紧缺显存，不具工程性价比，已明确否决。
 
 ---
 
 ## 四、数据与脚本索引
 
-- **自动化基准脚本**：`scripts/benchmarks/phase2/` ~ `scripts/benchmarks/phase6/`
-- **原始日志与指标**：`artifacts/phase2/` ~ `artifacts/phase6/`（含 `llama-bench` 输出、VRAM 采样、KLD 对比与真实代码库 Needle JSON）
+- **自动化基准脚本**：`scripts/benchmarks/phase2/` ~ `scripts/benchmarks/phase7/`（含 [p65_verify_and_bench.sh](../scripts/benchmarks/phase7/p65_verify_and_bench.sh)、[p66_verify_and_bench.sh](../scripts/benchmarks/phase7/p66_verify_and_bench.sh)）
+- **质量门禁与单元测试**：[inferbit_quality_gate.py](../scripts/benchmarks/inferbit_quality_gate.py)、[test_inferbit_quality_gate.py](../tests/test_inferbit_quality_gate.py)
+- **原始日志与指标**：`artifacts/phase2/` ~ `artifacts/phase7/`（含 `p65_run/`、`p66_run/`、`llama-bench` 输出、ISA 审计、VRAM/温度遥测、KLD 对比、TTFT A/B 与 `-np 2/4` JSON）
 - **历史早期脚本**：`scripts/legacy/`（Phase 1–2 原型补丁与监控脚本）
 - **核心工具脚本**：
   - [build_native_fp4_q8_gguf.py](../scripts/build_native_fp4_q8_gguf.py)：合成 `NativeFP4-Q8` 混合权重（含原子写入与校验）
