@@ -5,28 +5,28 @@
     {
       "prompt_idx": 0,
       "exact_match": false,
-      "len_ref": 672,
-      "len_cand": 706
+      "len_ref": 718,
+      "len_cand": 696
     },
     {
       "prompt_idx": 1,
       "exact_match": false,
-      "len_ref": 963,
-      "len_cand": 918
+      "len_ref": 919,
+      "len_cand": 964
     }
   ],
   "mismatches": [
     {
       "prompt_idx": 0,
-      "first_diff_char": 503,
-      "ref_snippet": "al.\n\nRDNA3 gfx1100 (Navi 31/RX 7900): RDNA3 has L0? RDNA has",
-      "cand_snippet": "al.\n\nRDNA3 gfx1100 (RX 7900 XTX etc): RDNA3 has L0? RDNA has"
+      "first_diff_char": 207,
+      "ref_snippet": "CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h",
+      "cand_snippet": "CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII"
     },
     {
       "prompt_idx": 1,
-      "first_diff_char": 403,
-      "ref_snippet": "; MPMC lock-free is complex. User didn't specify. Provide SP",
-      "cand_snippet": "; MPMC lock-free is harder. User didn't specify. Provide SPS"
+      "first_diff_char": 108,
+      "ref_snippet": "o heap allocations. Provide code with fixed capacity, templa",
+      "cand_snippet": "o heap allocations. Need provide code. Need think through co"
     }
   ]
 }

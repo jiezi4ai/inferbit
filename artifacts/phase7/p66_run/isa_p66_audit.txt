@@ -1,4 +1,4 @@
 fwht.cu.o (USE_DPP=1) [gfx906 ]: dpp=450, ds_swizzle=300, ds_bpermute=150
 fwht.cu.o (USE_DPP=1) [gfx1100]: dpp=540, ds_swizzle=360, ds_bpermute=0
-ink2_rms_norm3_mul    [gfx906 ]: dpp=28, ds_swizzle=0, ds_bpermute=0
-ink2_rms_norm3_mul    [gfx1100]: dpp=16, ds_swizzle=4, ds_bpermute=0
+ink2_rms_norm3_mul    [gfx906 ]: dpp=56, ds_swizzle=0, ds_bpermute=0
+ink2_rms_norm3_mul    [gfx1100]: dpp=32, ds_swizzle=8, ds_bpermute=0

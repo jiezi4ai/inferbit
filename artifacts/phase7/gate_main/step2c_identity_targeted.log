@@ -1,0 +1,60 @@
+=== ID-1: baseline(P65/P66=0) repeatability ===
+[identity] reusing existing ref outputs: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json
+=== [identity p6566_0_rep] ambient toggles ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_p6566_0_rep_outputs.json] captured 2 non-empty outputs (lens=[701, 964])
+[p6566_0_rep] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=207
+    ref : 'CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h'
+    cand: 'CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII'
+  prompt1 first_diff_char=108
+    ref : 'o heap allocations. Provide code with fixed capacity, templa'
+    cand: 'o heap allocations. Need provide code. Need think through co'
+EXIT=0
+=== ID-2: FUSE_V2=1 only ===
+[identity] reusing existing ref outputs: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json
+=== [identity fuse_only] ambient toggles ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_fuse_only_outputs.json] captured 2 non-empty outputs (lens=[701, 910])
+[fuse_only] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=207
+    ref : 'CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h'
+    cand: 'CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII'
+  prompt1 first_diff_char=108
+    ref : 'o heap allocations. Provide code with fixed capacity, templa'
+    cand: 'o heap allocations. Need provide code. Need think through co'
+EXIT=0
+=== ID-3: FWHT_DPP=1 only ===
+[identity] reusing existing ref outputs: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json
+=== [identity fwht_only] ambient toggles ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_fwht_only_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+[fwht_only] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=207
+    ref : 'CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h'
+    cand: 'CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII'
+  prompt1 first_diff_char=108
+    ref : 'o heap allocations. Provide code with fixed capacity, templa'
+    cand: 'o heap allocations. Need provide code. Need think through co'
+EXIT=0
+=== ID-4: full P65/P66=1 repeatability ===
+[identity] reusing existing ref outputs: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json
+=== [identity p6566_1_rep] ambient toggles ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_p6566_1_rep_outputs.json] captured 2 non-empty outputs (lens=[747, 910])
+[p6566_1_rep] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=207
+    ref : 'CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h'
+    cand: 'CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII'
+  prompt1 first_diff_char=108
+    ref : 'o heap allocations. Provide code with fixed capacity, templa'
+    cand: 'o heap allocations. Need provide code. Need think through co'
+EXIT=0
+=== ID-5: full P65/P66=1 + MMA_FAR_MIN_Q=32 (verify step off WMMA) ===
+[identity] reusing existing ref outputs: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json
+=== [identity p6566_1_mma32] ambient toggles ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_p6566_1_mma32_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+[p6566_1_mma32] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=207
+    ref : 'CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h'
+    cand: 'CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII'
+  prompt1 first_diff_char=108
+    ref : 'o heap allocations. Provide code with fixed capacity, templa'
+    cand: 'o heap allocations. Need provide code. Need think through co'
+EXIT=0

@@ -437,6 +437,10 @@ summary = {
     "slot_save_bytes": save_res.get("n_saved") or save_res.get("n_bytes"),
     "slot_restore_ok": bool(restore_res),
     "rewind_exact_match": (recheck["text"] == short_texts[0]),
+    "rewind_diff_first_char": (next((i for i, (a, b) in enumerate(zip(short_texts[0], recheck["text"])) if a != b), min(len(short_texts[0]), len(recheck["text"]))) if recheck["text"] != short_texts[0] else -1),
+    "rewind_q0_sample": short_texts[0][:160],
+    "rewind_recheck_sample": recheck["text"][:160],
+    "rewind_recheck_ttft_ms": recheck["ttft_ms"],
     "q0_sample": short_texts[0][:120],
 }
 with open(out_path, "w") as f: json.dump(summary, f, indent=2)
@@ -748,15 +752,226 @@ PYEOF
   stop_servers
 }
 
+run_ttft_split() {
+  # Phase 6.5 checkpoint rollback split: PINNED and EQUAL must each be isolated
+  run_ttft_case "64k_single_p1e0" 1 ""        65536  1 0
+  run_ttft_case "64k_single_p0e1" 1 ""        65536  0 1
+  run_ttft_case "128k_dual_p1e0"  0 "0-21,23" 131072 1 0
+  run_ttft_case "128k_dual_p0e1"  0 "0-21,23" 131072 0 1
+}
+
+run_ttft_on() {
+  run_ttft_case "64k_single_on"  1 ""        65536  1 1
+  run_ttft_case "128k_dual_on"   0 "0-21,23" 131072 1 1
+}
+
+identity_capture() {
+  # $1=server pid port tag env... ; writes $ART_DIR/id_ref_outputs.json when tag=ref
+  local tag="$1"; local out="${ART_DIR}/id_${tag}_outputs.json"
+  python3 - "$PORT" "$out" << 'PYEOF'
+import json, sys, urllib.request
+port, out_path = int(sys.argv[1]), sys.argv[2]
+prompts = [
+    "Explain the memory hierarchy of AMD RDNA3 (gfx1100) vs GCN5 (gfx906) in 5 concise bullet points.",
+    "Write a C++20 lock-free ring buffer template with acquire/release atomics and no heap allocations.",
+]
+outs = []
+for p in prompts:
+    payload = json.dumps({
+        "model": "inkling2", "messages": [{"role": "user", "content": p}],
+        "temperature": 0.0, "top_k": 1, "seed": 42, "max_tokens": 256, "stream": False,
+        "chat_template_kwargs": {"reasoning_effort": "low"},
+    }).encode()
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=payload, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        d = json.loads(r.read().decode())
+    m = d["choices"][0]["message"]
+    outs.append(((m.get("reasoning_content") or "") + "\n" + (m.get("content") or "")).strip())
+assert all(len(x) > 20 for x in outs), f"Empty outputs: {[len(x) for x in outs]}"
+with open(out_path, "w") as f: json.dump(outs, f, indent=2)
+print(f"[{sys.argv[2]}] captured {len(outs)} non-empty outputs (lens={[len(x) for x in outs]})")
+PYEOF
+}
+
+identity_compare() {
+  local tag="$1"
+  python3 - "$ART_DIR/id_ref_outputs.json" "$ART_DIR/id_${tag}_outputs.json" "$ART_DIR/gate_p65_identity_${tag}.json" "$tag" << 'PYEOF'
+import json, sys
+ref_path, cand_path, out_path, tag = sys.argv[1:5]
+ref_outs = json.load(open(ref_path)); cand_outs = json.load(open(cand_path))
+mismatches, results = [], []
+for idx, (ref_out, cand_out) in enumerate(zip(ref_outs, cand_outs)):
+    exact = (ref_out == cand_out)
+    if not exact:
+        first_diff = next((i for i, (a, b) in enumerate(zip(ref_out, cand_out)) if a != b), min(len(ref_out), len(cand_out)))
+        mismatches.append({"prompt_idx": idx, "first_diff_char": first_diff,
+                           "ref_snippet": ref_out[max(0, first_diff-20):first_diff+40],
+                           "cand_snippet": cand_out[max(0, first_diff-20):first_diff+40]})
+    # also compare the first 64 chars (near-tie divergence headroom used by prior Opt-1A audit)
+    results.append({"prompt_idx": idx, "exact_match": exact, "first64_match": ref_out[:64] == cand_out[:64],
+                    "len_ref": len(ref_out), "len_cand": len(cand_out)})
+report = {"gate": "greedy_identity_single_gpu", "tag": tag, "passed": len(mismatches) == 0,
+          "results": results, "mismatches": mismatches}
+with open(out_path, "w") as f: json.dump(report, f, indent=2)
+print(f"[{tag}] passed={report['passed']} exact={[r['exact_match'] for r in results]} first64={[r['first64_match'] for r in results]}")
+for m in mismatches:
+    print(f"  prompt{m['prompt_idx']} first_diff_char={m['first_diff_char']}")
+    print(f"    ref : {m['ref_snippet']!r}")
+    print(f"    cand: {m['cand_snippet']!r}")
+PYEOF
+}
+
+_identity_start_cand() {
+  local tag="$1"; shift
+  local candlog="${ART_DIR}/id_${tag}_server.log"
+  local sampling="${ID_DRAFT_SAMPLING:-probabilistic}"
+  env "$@" \
+    HIP_VISIBLE_DEVICES=1 INKLING2_GLOBAL_KV_Q8=k8v4 INKLING2_IMPLICIT_CAUSAL_MASK=1 \
+    INKLING2_FAR_DECODE_MAX_Q=8 \
+    GGML_CUDA_INK2_MMA_FAR_MIN_Q="${GGML_CUDA_INK2_MMA_FAR_MIN_Q:-4}" \
+    GGML_CUDA_INK2_MOE_F16_Q=64 GGML_CUDA_INK2_MOE_RPB=4 \
+    GGML_CUDA_INK2_MOE_LDS1_Q8=1 GGML_CUDA_INK2_MOE_MMVQ_SITU=1 GGML_CUDA_INK2_MOE_SITU_RPB=2 \
+    "$OPT_DUAL/llama-server" -m "$MODEL_FP4Q8" -md "$MODEL_DFLASH2" -ngld 99 -devd ROCm0 \
+      --spec-type ngram-mod,draft-dflash2 --spec-ngram-mod-n-match 12 --spec-ngram-mod-n-min 3 --spec-ngram-mod-n-max 7 \
+      --spec-draft-sampling "$sampling" --spec-draft-n-max 7 --spec-draft-n-ubatch 64 \
+      -ngl 99 -fa 1 -c 32768 -b 2048 -ub 1024 -np 1 --ctx-checkpoints 2 \
+      --jinja --temp 0.0 --top-k 1 --host 127.0.0.1 --port "$PORT" > "$candlog" 2>&1 &
+  LPID=$!
+  wait_health_port "$LPID" "$PORT" "$candlog" "id_${tag}"
+  identity_capture "$tag"
+  stop_servers
+}
+
+_identity_start_ref() {
+  local tag="${1:-id_ref}"
+  local logf="${ART_DIR}/${tag}_server.log"
+  HIP_VISIBLE_DEVICES=1 INKLING2_GLOBAL_KV_Q8=k8v4 INKLING2_IMPLICIT_CAUSAL_MASK=1 \
+  INKLING2_FAR_DECODE_MAX_Q=8 GGML_CUDA_INK2_MMA_FAR_MIN_Q=4 \
+  GGML_CUDA_INK2_MOE_F16_Q=64 GGML_CUDA_INK2_MOE_RPB=4 GGML_CUDA_INK2_MOE_LDS1_Q8=1 \
+  GGML_CUDA_INK2_MOE_MMVQ_SITU=1 GGML_CUDA_INK2_MOE_SITU_RPB=2 \
+  "$OPT_DUAL/llama-server" -m "$MODEL_FP4Q8" -ngl 99 -fa 1 -c 32768 -b 2048 -ub 1024 -np 1 --ctx-checkpoints 2 \
+    --jinja --temp 0.0 --top-k 1 --host 127.0.0.1 --port "$PORT" > "$logf" 2>&1 &
+  LPID=$!
+  wait_health_port "$LPID" "$PORT" "$logf" "$tag"
+}
+
+_run_identity_ref() {
+  if [[ -s "${ART_DIR}/id_ref_outputs.json" ]]; then
+    echo "[identity] reusing existing ref outputs: ${ART_DIR}/id_ref_outputs.json"
+    return 0
+  fi
+  stop_servers
+  _identity_start_ref "id_ref"
+  identity_capture "ref"
+  stop_servers
+}
+
+run_ref_repeat() {
+  local n="${ID_REPEATS:-2}"
+  local i
+  for i in $(seq 1 "$n"); do
+    stop_servers
+    echo "=== [ref_repeat ${i}/${n}] drafter=none, temp=0 seed=42 ==="
+    _identity_start_ref "id_ref_rep${i}"
+    identity_capture "ref_rep${i}"
+    stop_servers
+  done
+  _repeat_summary "ref_rep" "$n" "${ART_DIR}/ref_repeat_summary.json"
+}
+
+_repeat_summary() {
+  local prefix="$1" n="$2" out_json="$3"
+  python3 - "$ART_DIR" "$n" "$prefix" "$out_json" << 'PYEOF'
+import json, sys, itertools
+art, n, prefix, out_json = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+outs = {i: json.load(open(f"{art}/id_{prefix}{i}_outputs.json")) for i in range(1, n+1)}
+print(f"[{prefix}] {n} independent server runs")
+same = True
+for a, b in itertools.combinations(range(1, n+1), 2):
+    for p in range(len(outs[a])):
+        eq = outs[a][p] == outs[b][p]
+        same &= eq
+        print(f"  run{a} vs run{b} prompt{p}: exact={eq} lens={len(outs[a][p])}/{len(outs[b][p])}")
+        if not eq:
+            d = next((i for i, (x, y) in enumerate(zip(outs[a][p], outs[b][p])) if x != y), min(len(outs[a][p]), len(outs[b][p])))
+            print(f"    first_diff_char={d}: {outs[a][p][max(0,d-25):d+35]!r} vs {outs[b][p][max(0,d-25):d+35]!r}")
+print(f"[{prefix}] deterministic={same}")
+json.dump({"runs": n, "deterministic": same}, open(out_json, "w"), indent=2)
+PYEOF
+}
+
+run_cand_repeat() {
+  local n="${ID_REPEATS:-2}"
+  local base="${ID_TAG:-cand}"
+  local i
+  for i in $(seq 1 "$n"); do
+    stop_servers
+    echo "=== [cand_repeat ${i}/${n}] tag=${base} sampling=${ID_DRAFT_SAMPLING:-probabilistic} ==="
+    _identity_start_cand "${base}_rep${i}"
+    stop_servers
+  done
+  _repeat_summary "${base}_rep" "$n" "${ART_DIR}/${base}_repeat_summary.json"
+}
+
+# P65/P66=0 -> 1 ladder for bisecting greedy divergence.
+_identity_ladder() {
+  local -a CASES=(
+    "p6566_0:0:0:0:0:0:0:0"
+    "ngram_compete:1:0:0:0:0:0:1"
+    "rls:1:1:0:0:0:0:1"
+    "ckpt_equal:1:1:1:0:0:0:1"
+    "ckpt_pinned:1:1:1:1:0:0:1"
+    "fwht_dpp:1:1:1:1:1:0:1"
+    "p6566_1:1:1:1:1:1:1:1"
+  )
+  local spec
+  for spec in "${CASES[@]}"; do
+    IFS=':' read -r tag ngram rls eq pin fwht fv2 swa <<< "$spec"
+    echo ""
+    echo "=== [identity ${tag}] NGRAM_COMPETE=${ngram} RLS=${rls} CKPT_EQUAL=${eq} CKPT_PINNED=${pin} FWHT_DPP=${fwht} FUSE_V2=${fv2} ==="
+    _identity_start_cand "$tag" \
+      INKLING2_NGRAM_COMPETE="$ngram" \
+      INKLING2_DFLASH2_RLS="$rls" \
+      INKLING2_SERVER_CKPT_EQUAL="$eq" \
+      INKLING2_SERVER_CKPT_PINNED="$pin" \
+      GGML_CUDA_INK2_FWHT_DPP="$fwht" \
+      GGML_CUDA_INK2_FUSE_V2="$fv2" \
+      INKLING2_NGRAM_ISOLATE=1 INKLING2_DFLASH_SWA_TAIL_ONLY=1 \
+      INKLING2_DFLASH2_ADAPTIVE=1 INKLING2_DFLASH2_CTX_AWARE=1
+    identity_compare "$tag"
+  done
+}
+
+run_identity() {
+  _run_identity_ref
+  _identity_ladder
+}
+
+run_identity_one() {
+  # Single targeted config: switches come from the ambient environment, tag from ID_TAG
+  local tag="${ID_TAG:-one}"
+  _run_identity_ref
+  stop_servers
+  echo "=== [identity ${tag}] ambient toggles ==="
+  _identity_start_cand "$tag"
+  identity_compare "$tag"
+}
+
 case "$MODE" in
   gate) run_gate ;;
   isa_id) run_isa_and_identity ;;
+  identity) run_identity ;;
+  identity_one) run_identity_one ;;
+  ref_repeat) run_ref_repeat ;;
+  cand_repeat) run_cand_repeat ;;
   ttft) run_ttft ;;
+  ttft_split) run_ttft_split ;;
+  ttft_on) run_ttft_on ;;
   e2e)  run_e2e ;;
   q8)   run_q8 ;;
   all)  run_gate; run_ttft; run_e2e; run_q8 ;;
   *)
-    echo "Usage: $0 [gate|isa_id|ttft|e2e|q8|all]" >&2
+    echo "Usage: $0 [gate|isa_id|identity|identity_one|ttft|ttft_split|e2e|q8|all]" >&2
     exit 1
     ;;
 esac

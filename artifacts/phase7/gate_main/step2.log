@@ -1,0 +1,78 @@
+=== STEP2: p65 gate ===
+=== [G1-1] ISA Audit: DPP / ds_swizzle vs ds_bpermute in mmvq & ink2_moe_mmvq_situ ===
+ISA audit: matched=1017 kernels, dpp=0, ds_swizzle=0, ds_bpermute=0
+=== [G1-2] test-backend-ops on ROCm0 (MI50) and ROCm1 (7900 XT) ===
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+=== [G1-3] ctest (sampling / chat / speculative rejection sampling) ===
+Test project /home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual
+    Start 18: test-sampling
+1/4 Test #18: test-sampling .........................   Passed    1.05 sec
+    Start 26: test-chat
+2/4 Test #26: test-chat .............................   Passed    1.21 sec
+    Start 34: test-generate-speculative-target
+Could not find executable /home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/test-llama-archs
+Looked in the following places:
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Release/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Release/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Debug/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Debug/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/MinSizeRel/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/MinSizeRel/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/RelWithDebInfo/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/RelWithDebInfo/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Deployment/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Deployment/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Development/test-llama-archs
+/home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Development/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Release/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Release/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Debug/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Debug/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/MinSizeRel/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/MinSizeRel/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/RelWithDebInfo/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/RelWithDebInfo/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Deployment/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Deployment/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Development/test-llama-archs
+home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/Development/test-llama-archs
+Unable to find executable: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/test-llama-archs
+3/4 Test #34: test-generate-speculative-target ......***Not Run   0.00 sec
+    Start 35: test-speculative-rejection-sampling
+Failed test dependencies: test-generate-speculative-target
+4/4 Test #35: test-speculative-rejection-sampling ...***Not Run   0.00 sec
+
+50% tests passed, 2 tests failed out of 4
+
+Label Time Summary:
+behavior    =   2.26 sec*proc (2 tests)
+main        =   0.00 sec*proc (2 tests)
+
+Total Test time (real) =   2.26 sec
+
+The following tests FAILED:
+	 34 - test-generate-speculative-target (Not Run)        main
+	 35 - test-speculative-rejection-sampling (Not Run)     main
+Errors while running CTest
+STEP2_EXIT=8

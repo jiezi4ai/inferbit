@@ -1,17 +1,17 @@
-Test project /home/user/Packages/llama.cpp-inkling2-amd/build-hip-dual
+Test project /home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual
     Start 18: test-sampling
-1/4 Test #18: test-sampling .........................   Passed    1.05 sec
+1/4 Test #18: test-sampling .........................   Passed    1.06 sec
     Start 26: test-chat
-2/4 Test #26: test-chat .............................   Passed    1.20 sec
+2/4 Test #26: test-chat .............................   Passed    1.18 sec
     Start 34: test-generate-speculative-target
-3/4 Test #34: test-generate-speculative-target ......   Passed    2.00 sec
+3/4 Test #34: test-generate-speculative-target ......   Passed    1.99 sec
     Start 35: test-speculative-rejection-sampling
-4/4 Test #35: test-speculative-rejection-sampling ...   Passed    2.30 sec
+4/4 Test #35: test-speculative-rejection-sampling ...   Passed    2.32 sec
 
 100% tests passed, 0 tests failed out of 4
 
 Label Time Summary:
 behavior    =   2.24 sec*proc (2 tests)
-main        =   4.29 sec*proc (2 tests)
+main        =   4.31 sec*proc (2 tests)
 
-Total Test time (real) =   6.55 sec
+Total Test time (real) =   6.56 sec

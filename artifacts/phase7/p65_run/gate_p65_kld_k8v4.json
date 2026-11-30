@@ -1,26 +1,33 @@
 {
   "gate": "kld",
-  "model": "/home/user/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf",
+  "model": "/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf",
   "kv_mode": "k8v4",
   "ctk": "f16",
   "ctv": "f16",
+  "extra_env": [
+    "INKLING2_IMPLICIT_CAUSAL_MASK=1",
+    "INKLING2_FAR_DECODE_MAX_Q=8"
+  ],
   "ctx": 16384,
   "batch": 8,
   "ubatch": 8,
+  "gold_batch": null,
+  "gold_ubatch": null,
   "chunks": 1,
   "thresholds": {
     "max_mean_kld": 0.008,
+    "max_peak_kld": null,
     "min_top1_pct": 97.0
   },
   "metrics": {
-    "mean_kld": 0.006504,
-    "mean_kld_se": 0.00025,
-    "max_kld": 1.008214,
-    "same_top1_pct": 97.485,
-    "same_top1_se": 0.173,
-    "ppl": 2.712105,
-    "ppl_se": 0.061057,
-    "ppl_base": 2.722865
+    "mean_kld": 0.00711,
+    "mean_kld_se": 0.000425,
+    "max_kld": 2.854229,
+    "same_top1_pct": 97.204,
+    "same_top1_se": 0.182,
+    "ppl": 2.721075,
+    "ppl_se": 0.061527,
+    "ppl_base": 2.724521
   },
   "passed": true
 }

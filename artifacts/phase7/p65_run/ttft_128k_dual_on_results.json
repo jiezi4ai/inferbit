@@ -1,21 +1,25 @@
 {
-  "turn0_ttft_ms": 7870.64,
+  "turn0_ttft_ms": 7839.07,
   "short_followup_ttft_ms": [
-    800.23,
-    816.83,
-    798.59,
-    813.73,
-    797.55
+    813.86,
+    821.99,
+    815.71,
+    815.46,
+    816.39
   ],
-  "short_followup_median_ms": 800.23,
+  "short_followup_median_ms": 815.71,
   "mid_increment_ttft_ms": [
-    1893.31,
-    761.88,
-    739.9
+    1912.72,
+    774.62,
+    764.17
   ],
-  "mid_increment_median_ms": 761.88,
+  "mid_increment_median_ms": 774.62,
   "slot_save_bytes": 19857,
   "slot_restore_ok": true,
-  "rewind_exact_match": false,
-  "q0_sample": "The user asks: \"list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function name"
+  "rewind_exact_match": true,
+  "rewind_diff_first_char": -1,
+  "rewind_q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_ttft_ms": 7633.07,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
 }

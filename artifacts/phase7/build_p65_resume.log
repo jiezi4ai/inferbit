@@ -1,0 +1,52 @@
+[1/50] Provisioning UI assets
+-- UI: HF stamp matches 'ggml-org/llama-ui|b11', skipping HF fetch
+-- UI: assets unchanged, skipping embedding
+[2/50] Linking HIP shared library bin/libggml-hip.so.1.0.0
+[3/50] Creating library symlink bin/libggml-hip.so.1 bin/libggml-hip.so
+[4/50] Linking CXX shared library bin/libggml.so.1.0.0
+[5/50] Creating library symlink bin/libggml.so.1 bin/libggml.so
+[6/50] Linking CXX shared library bin/libllama.so.1.0.0
+[7/50] Creating library symlink bin/libllama.so.1 bin/libllama.so
+[8/50] Linking CXX shared library bin/libllama-common.so.1.0.0
+[9/50] Creating library symlink bin/libllama-common.so.1 bin/libllama-common.so
+[10/50] Linking CXX executable bin/test-sampling
+[11/50] Linking CXX executable bin/test-speculative-rejection-sampling
+[12/50] Linking CXX executable bin/test-backend-ops
+[13/50] Linking CXX shared library bin/libllama-bench-impl.so
+[14/50] Linking CXX executable bin/llama-bench
+[15/50] Linking CXX shared library bin/libllama-perplexity-impl.so
+[16/50] Linking CXX executable bin/llama-perplexity
+[17/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_4_cxx.cxx.o
+[18/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_1_cxx.cxx.o
+[19/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_0_cxx.cxx.o
+[20/50] Building CXX object tools/server/CMakeFiles/server-context.dir/server-slot-sched.cpp.o
+[21/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-audio.cpp.o
+[22/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_3_cxx.cxx.o
+[23/50] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli.cpp.o
+[24/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_2_cxx.cxx.o
+[25/50] Building CXX object tools/server/CMakeFiles/server-context.dir/server-schema.cpp.o
+[26/50] Building CXX object ui/apps/chat/CMakeFiles/llama-ui.dir/ui.cpp.o
+[27/50] Linking CXX static library ui/apps/chat/libllama-ui.a
+[28/50] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-connect.cpp.o
+[29/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-image.cpp.o
+[30/50] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models-sched.cpp.o
+[31/50] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-context.cpp.o
+[32/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-video-ffmpeg.cpp.o
+[33/50] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+[34/50] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+[35/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-graph.cpp.o
+[36/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+[37/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-gen.cpp.o
+[38/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-subcontext.cpp.o
+[39/50] Building CXX object tools/server/CMakeFiles/server-context.dir/server-context.cpp.o
+[40/50] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+[41/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+[42/50] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-model.cpp.o
+[43/50] Linking CXX shared library bin/libmtmd.so.1.0.0
+[44/50] Creating library symlink bin/libmtmd.so.1 bin/libmtmd.so
+[45/50] Linking CXX static library tools/server/libserver-context.a
+[46/50] Linking CXX executable bin/test-chat
+[47/50] Linking CXX shared library bin/libllama-server-impl.so
+[48/50] Linking CXX shared library bin/libllama-cli-impl.so
+[49/50] Linking CXX executable bin/llama-server
+[50/50] Linking CXX executable bin/llama-cli

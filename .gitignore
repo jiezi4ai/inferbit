@@ -26,6 +26,7 @@ CMakeFiles/
 *.gguf
 *.safetensors
 *.bin
+*.logits
 # Keep tiny upstream tokenizer fixtures required by engine tests
 !src/llama.cpp-inkling2-amd/models/ggml-vocab-*.gguf
 *.pt

@@ -1,0 +1,13 @@
+0.17.595.830 I cmn          init: llama threadpool init, n_threads = 8
+0.17.802.633 I 
+0.17.802.700 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.17.809.071 I perplexity: saving all logits to /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p66_run/.tmp_kld16k_gold.logits
+0.17.809.076 I perplexity: tokenizing the input ..
+0.17.923.733 I perplexity: tokenization took 114.654 ms
+0.17.923.768 I perplexity: calculating perplexity over 1 chunks, n_ctx=16384, batch_size=8, n_seq=1
+2.05.284.128 I perplexity: 103.88 seconds per pass - ETA 1.72 minutes
+[1]2.7171,
+2.08.791.102 I Final estimate: PPL = 2.7171 +/- 0.06146
+
+2.09.550.140 W ~llama_context:      ROCm1 compute buffer size of  11.7711 MiB, does not match expectation of  10.1880 MiB
+2.09.550.143 W ~llama_context:  ROCm_Host compute buffer size of   0.9154 MiB, does not match expectation of   0.5874 MiB

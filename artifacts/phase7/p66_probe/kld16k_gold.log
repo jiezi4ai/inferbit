@@ -1,0 +1,11 @@
+0.09.113.281 I cmn          init: llama threadpool init, n_threads = 8
+0.09.314.105 I 
+0.09.314.168 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.09.314.229 I perplexity: saving all logits to /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p66_probe/kld16k_gold.logits
+0.09.314.234 I perplexity: tokenizing the input ..
+0.09.443.089 I perplexity: tokenization took 128.851 ms
+0.09.443.134 I perplexity: calculating perplexity over 1 chunks, n_ctx=16384, batch_size=2048, n_seq=1
+0.32.996.443 I perplexity: 19.92 seconds per pass - ETA 0.32 minutes
+[1]2.7173,
+0.36.538.275 I Final estimate: PPL = 2.7173 +/- 0.06154
+

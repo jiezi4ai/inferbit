@@ -1,0 +1,16 @@
+=== STEP2d: no-drafter determinism (3 ref runs) ===
+=== [ref_repeat 1/3] drafter=none, temp=0 seed=42 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_rep1_outputs.json] captured 2 non-empty outputs (lens=[718, 919])
+=== [ref_repeat 2/3] drafter=none, temp=0 seed=42 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_rep2_outputs.json] captured 2 non-empty outputs (lens=[718, 919])
+=== [ref_repeat 3/3] drafter=none, temp=0 seed=42 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_rep3_outputs.json] captured 2 non-empty outputs (lens=[718, 919])
+[ref_repeat] 3 independent server runs of the no-drafter reference
+  run1 vs run2 prompt0: exact=True lens=718/718
+  run1 vs run2 prompt1: exact=True lens=919/919
+  run1 vs run3 prompt0: exact=True lens=718/718
+  run1 vs run3 prompt1: exact=True lens=919/919
+  run2 vs run3 prompt0: exact=True lens=718/718
+  run2 vs run3 prompt1: exact=True lens=919/919
+[ref_repeat] deterministic=True
+STEP2d_EXIT=0

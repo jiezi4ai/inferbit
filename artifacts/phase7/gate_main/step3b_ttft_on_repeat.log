@@ -1,0 +1,108 @@
+=== STEP3b-1: both-on run A ===
+=== [TTFT 64k_single_on] single=1 ctx=65536 PINNED=1 EQUAL=1 ===
+{
+  "turn0_ttft_ms": 7342.81,
+  "short_followup_ttft_ms": [
+    782.55,
+    781.77,
+    771.87,
+    773.07,
+    778.64
+  ],
+  "short_followup_median_ms": 778.64,
+  "mid_increment_ttft_ms": [
+    1783.85,
+    757.25,
+    723.73
+  ],
+  "mid_increment_median_ms": 757.25,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "rewind_diff_first_char": -1,
+  "rewind_q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_ttft_ms": 7159.85,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+=== [TTFT 128k_dual_on] single=0 ctx=131072 PINNED=1 EQUAL=1 ===
+{
+  "turn0_ttft_ms": 7815.13,
+  "short_followup_ttft_ms": [
+    813.87,
+    790.11,
+    801.82,
+    804.29,
+    798.81
+  ],
+  "short_followup_median_ms": 801.82,
+  "mid_increment_ttft_ms": [
+    1886.96,
+    772.6,
+    752.81
+  ],
+  "mid_increment_median_ms": 772.6,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "rewind_diff_first_char": -1,
+  "rewind_q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_ttft_ms": 7592.79,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+EXIT=0
+=== STEP3b-2: both-on run B ===
+=== [TTFT 64k_single_on] single=1 ctx=65536 PINNED=1 EQUAL=1 ===
+{
+  "turn0_ttft_ms": 7377.07,
+  "short_followup_ttft_ms": [
+    786.98,
+    785.27,
+    776.96,
+    782.29,
+    768.06
+  ],
+  "short_followup_median_ms": 782.29,
+  "mid_increment_ttft_ms": [
+    1814.5,
+    763.77,
+    708.58
+  ],
+  "mid_increment_median_ms": 763.77,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "rewind_diff_first_char": -1,
+  "rewind_q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_ttft_ms": 7170.45,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+=== [TTFT 128k_dual_on] single=0 ctx=131072 PINNED=1 EQUAL=1 ===
+{
+  "turn0_ttft_ms": 7839.07,
+  "short_followup_ttft_ms": [
+    813.86,
+    821.99,
+    815.71,
+    815.46,
+    816.39
+  ],
+  "short_followup_median_ms": 815.71,
+  "mid_increment_ttft_ms": [
+    1912.72,
+    774.62,
+    764.17
+  ],
+  "mid_increment_median_ms": 774.62,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "rewind_diff_first_char": -1,
+  "rewind_q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function names",
+  "rewind_recheck_ttft_ms": 7633.07,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+EXIT=0

@@ -1,0 +1,21 @@
+=== STEP2e-1: candidate greedy-draft determinism (2 runs) ===
+=== [cand_repeat 1/2] tag=base_greedy sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_base_greedy_rep1_outputs.json] captured 2 non-empty outputs (lens=[701, 964])
+=== [cand_repeat 2/2] tag=base_greedy sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_base_greedy_rep2_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+[base_greedy_rep] 2 independent server runs
+  run1 vs run2 prompt0: exact=False lens=701/692
+    first_diff_char=681: 'Us? Memory hierarchy: L0 instruction cache, L' vs 'Us? Memory hierarchy: L0 per SIMD? L'
+  run1 vs run2 prompt1: exact=True lens=964/964
+[base_greedy_rep] deterministic=False
+EXIT=0
+=== STEP2e-2: candidate probabilistic-draft determinism (2 runs) ===
+=== [cand_repeat 1/2] tag=base_prob sampling=probabilistic ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_base_prob_rep1_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+=== [cand_repeat 2/2] tag=base_prob sampling=probabilistic ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_base_prob_rep2_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+[base_prob_rep] 2 independent server runs
+  run1 vs run2 prompt0: exact=True lens=692/692
+  run1 vs run2 prompt1: exact=True lens=964/964
+[base_prob_rep] deterministic=True
+EXIT=0

@@ -71,7 +71,7 @@ cmake --build build-hip -j 12
 | 参数 | 说明 |
 | :--- | :--- |
 | `CMAKE_HIP_COMPILER` | HIP 语言专用编译器，指向 ROCm 的 clang++（LLVM 18）。CMake 会自动为每个 `.cu` 源文件按 `GPU_TARGETS` 生成各架构机器码 |
-| `CMAKE_HIP_FLAGS='--gcc-install-dir=...'` | 告知 ROCm clang 使用系统 gcc 13 工具链链接宿主侧代码，**缺此条会报 `unable to find library -lstdc++`** |
+| `CMAKE_HIP_FLAGS='--gcc-install-dir=...'` | 告知 ROCm clang 使用系统 gcc 13 工具链链接宿主侧代码。**缺此条可能报 `unable to find library -lstdc++`，也可能在 clang 自动选中 GCC 14 而系统未装 `libstdc++-14-dev` 时报 `cmath: file not found`**（2026-11-30 复验实测） |
 | `AMDGPU_TARGETS` / `GPU_TARGETS` | 两个变量都写、值用分号分隔。漏写任一可能导致只编译单架构 fatbin，另一张卡运行时报错或走 JIT |
 | `GGML_HIP_GRAPHS=ON` | 启用 HIP Graph 捕获，消除逐 kernel 启动开销（默认即 ON，显式写出便于阅读） |
 | 编译产物 | `build-hip/bin/`：`llama-cli`、`llama-server`、`llama-bench`、`test-backend-ops` 等全套工具；`libggml-hip.so` 双架构 fatbin（gfx906 + gfx1100 各一份 kernel） |

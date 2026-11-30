@@ -1,0 +1,26 @@
+{
+  "gate": "kld",
+  "model": "/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf",
+  "kv_mode": "k8v4",
+  "ctk": "q8_0",
+  "ctv": "q8_0",
+  "ctx": 16384,
+  "batch": 8,
+  "ubatch": 8,
+  "chunks": 1,
+  "thresholds": {
+    "max_mean_kld": 0.008,
+    "min_top1_pct": 97.0
+  },
+  "metrics": {
+    "mean_kld": 0.006639,
+    "mean_kld_se": 0.000261,
+    "max_kld": 0.824098,
+    "same_top1_pct": 97.4,
+    "same_top1_se": 0.176,
+    "ppl": 2.721845,
+    "ppl_se": 0.06168,
+    "ppl_base": 2.716793
+  },
+  "passed": true
+}

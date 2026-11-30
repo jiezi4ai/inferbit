@@ -1,0 +1,38 @@
+[  4%] Built target ggml-base
+[ 12%] Built target ggml-cpu
+[ 12%] Linking HIP shared library ../../../bin/libggml-hip.so
+[ 78%] Built target ggml-hip
+[ 78%] Linking CXX shared library ../../bin/libggml.so
+[ 78%] Built target ggml
+[ 78%] Linking CXX shared library ../bin/libllama.so
+[ 97%] Built target llama
+[100%] Building CXX object tests/CMakeFiles/test-sampling.dir/test-sampling.cpp.o
+[100%] Linking CXX executable ../bin/test-sampling
+[100%] Built target test-sampling
+[  1%] Built target llama-common-base
+[  1%] Built target cpp-httplib
+[  5%] Built target ggml-base
+[  7%] Built target vendor-hash
+[ 12%] Built target ggml-cpu
+[ 60%] Built target ggml-hip
+[ 60%] Built target ggml
+[ 75%] Built target llama
+[ 75%] Linking CXX shared library ../../bin/libmtmd.so
+[ 75%] Linking CXX shared library ../bin/libllama-common.so
+[ 78%] Built target mtmd
+[ 96%] Built target llama-common
+[100%] Built target server-context
+[100%] Building CXX object tests/CMakeFiles/test-chat.dir/test-chat.cpp.o
+[100%] Linking CXX executable ../bin/test-chat
+[100%] Built target test-chat
+[  1%] Built target llama-common-base
+[  1%] Built target cpp-httplib
+[  5%] Built target ggml-base
+[ 11%] Built target ggml-cpu
+[ 63%] Built target ggml-hip
+[ 63%] Built target ggml
+[ 78%] Built target llama
+[ 98%] Built target llama-common
+[100%] Building CXX object tests/CMakeFiles/test-speculative-rejection-sampling.dir/test-speculative-rejection-sampling.cpp.o
+[100%] Linking CXX executable ../bin/test-speculative-rejection-sampling
+[100%] Built target test-speculative-rejection-sampling

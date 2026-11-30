@@ -1,0 +1,86 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b11-149eb0e
+model      : /home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain HIP DPP warp reduction in one sentence:
+/home/jiezi/Packages/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/ggml-cuda.cu:123: ROCm error
+0.07.514.510 E ROCm error: operation not permitted when stream is capturing
+0.07.514.513 E   current device: 0, in function ggml_cuda_ink2_try_q8_group at /home/jiezi/Packages/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/ggml-cuda.cu:5884
+0.07.514.513 E   hipStreamSynchronize(cuda_ctx->stream())
+[New LWP 219184]
+[New LWP 219155]
+[New LWP 219153]
+[New LWP 219152]
+[New LWP 219151]
+[New LWP 219150]
+[New LWP 219149]
+[New LWP 219148]
+[New LWP 219147]
+[New LWP 219146]
+[New LWP 219145]
+[New LWP 219144]
+[New LWP 219143]
+[New LWP 219142]
+[New LWP 219141]
+[New LWP 219140]
+[New LWP 219139]
+[New LWP 219138]
+[New LWP 219137]
+[New LWP 219135]
+[New LWP 219113]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007910ff91b75d in __GI___poll (fds=0x7ffc5ba258c8, nfds=1, timeout=100) at ../sysdeps/unix/sysv/linux/poll.c:29
+warning: 29	../sysdeps/unix/sysv/linux/poll.c: No such file or directory
+#0  0x00007910ff91b75d in __GI___poll (fds=0x7ffc5ba258c8, nfds=1, timeout=100) at ../sysdeps/unix/sysv/linux/poll.c:29
+29	in ../sysdeps/unix/sysv/linux/poll.c
+#1  0x000063817bb40d2d in httplib::detail::select_impl(int, short, long, long) ()
+#2  0x000063817bb40fa8 in httplib::detail::select_until(int, short, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >, std::function<bool ()> const&) ()
+#3  0x000063817bb52cdc in httplib::detail::SocketStream::wait_readable() const ()
+#4  0x000063817bb53198 in httplib::detail::SocketStream::read(char*, unsigned long) ()
+#5  0x000063817bb407b0 in httplib::detail::stream_line_reader::getline() ()
+#6  0x000063817bb56e34 in httplib::detail::ChunkedDecoder::read_payload(char*, unsigned long, unsigned long&, unsigned long&) ()
+#7  0x000063817bbb431f in httplib::detail::ReadContentResult httplib::detail::read_content_chunked<httplib::Response>(httplib::Stream&, httplib::Response&, unsigned long, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>) ()
+#8  0x000063817bbb4413 in httplib::detail::read_content<httplib::Response>(httplib::Stream&, httplib::Response&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}::operator()(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&) const ()
+#9  0x000063817bbb4802 in bool httplib::detail::prepare_content_receiver<httplib::Response, httplib::detail::read_content<httplib::Response>(httplib::Stream&, httplib::Response&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}>(httplib::Response&, int&, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool, unsigned long, bool&, httplib::detail::read_content<httplib::Response>(httplib::Stream&, httplib::Response&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}) ()
+#10 0x000063817bb96956 in httplib::ClientImpl::process_request(httplib::Stream&, httplib::Request&, httplib::Response&, bool, httplib::Error&) ()
+#11 0x000063817bb96fa8 in httplib::ClientImpl::handle_request(httplib::Stream&, httplib::Request&, httplib::Response&, bool, httplib::Error&) ()
+#12 0x000063817bb52f9f in httplib::detail::process_client_socket(int, long, long, long, long, long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >, std::function<bool (httplib::Stream&)>) ()
+#13 0x000063817bb5308d in httplib::ClientImpl::process_socket(httplib::ClientImpl::Socket const&, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >, std::function<bool (httplib::Stream&)>) ()
+#14 0x000063817bb779ad in httplib::ClientImpl::send_(httplib::Request&, httplib::Response&, httplib::Error&) ()
+#15 0x000063817bb77b58 in httplib::ClientImpl::send(httplib::Request&, httplib::Response&, httplib::Error&) ()
+#16 0x000063817bb77d75 in httplib::ClientImpl::send_(httplib::Request&&) ()
+#17 0x000063817bb8bb65 in httplib::ClientImpl::Post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, httplib::detail::insertion_ordered_multimap<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, httplib::detail::case_ignore::equal_to> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (char const*, unsigned long)>, std::function<bool (unsigned long, unsigned long)>) ()
+#18 0x000063817bb8bccf in httplib::Client::Post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, httplib::detail::insertion_ordered_multimap<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, httplib::detail::case_ignore::equal_to> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool (char const*, unsigned long)>, std::function<bool (unsigned long, unsigned long)>) ()
+#19 0x000079110070864e in cli_client::post_sse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<bool ()> const&, std::function<void (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)> const&) () from /home/jiezi/Packages/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-cli-impl.so
+#20 0x000079110070e52d in cli_context::generate_completion(cli_context::generated_content&, cli_timings&) () from /home/jiezi/Packages/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-cli-impl.so
+#21 0x0000791100712a90 in cli_context::run() () from /home/jiezi/Packages/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-cli-impl.so
+#22 0x00007911006fdf9e in llama_cli(int, char**) () from /home/jiezi/Packages/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-cli-impl.so
+#23 0x00007910ff82a1ca in __libc_start_call_main (main=main@entry=0x63817bb32f50 <main>, argc=argc@entry=22, argv=argv@entry=0x7ffc5ba2f068) at ../sysdeps/nptl/libc_start_call_main.h:58
+warning: 58	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+#24 0x00007910ff82a28b in __libc_start_main_impl (main=0x63817bb32f50 <main>, argc=22, argv=0x7ffc5ba2f068, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffc5ba2f058) at ../csu/libc-start.c:360
+warning: 360	../csu/libc-start.c: No such file or directory
+#25 0x000063817bb32f85 in _start ()
+[Inferior 1 (process 219108) detached]

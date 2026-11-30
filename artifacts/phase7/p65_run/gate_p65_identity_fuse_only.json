@@ -1,0 +1,35 @@
+{
+  "gate": "greedy_identity_single_gpu",
+  "tag": "fuse_only",
+  "passed": false,
+  "results": [
+    {
+      "prompt_idx": 0,
+      "exact_match": false,
+      "first64_match": true,
+      "len_ref": 718,
+      "len_cand": 701
+    },
+    {
+      "prompt_idx": 1,
+      "exact_match": false,
+      "first64_match": true,
+      "len_ref": 919,
+      "len_cand": 910
+    }
+  ],
+  "mismatches": [
+    {
+      "prompt_idx": 0,
+      "first_diff_char": 207,
+      "ref_snippet": "CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h",
+      "cand_snippet": "CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII"
+    },
+    {
+      "prompt_idx": 1,
+      "first_diff_char": 108,
+      "ref_snippet": "o heap allocations. Provide code with fixed capacity, templa",
+      "cand_snippet": "o heap allocations. Need provide code. Need think through co"
+    }
+  ]
+}

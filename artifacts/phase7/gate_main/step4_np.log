@@ -1,0 +1,154 @@
+=== STEP4: p66 np (power caps: MI50 195W / 7900XT 270W) ===
+
+=== [NP 64k_d_np2_p65] np=2 ctx=65536 ub=512 fast=0-21,23 single=0 p66_mode=0 ===
+{
+  "np": 2,
+  "mixed_wall_s": 13.164,
+  "mixed_total_prompt": 10388,
+  "mixed_total_pred": 512,
+  "mixed_agg_decode_tps": 66.81,
+  "mixed_avg_slot_tg": 35.92,
+  "pure_wall_s": 7.915,
+  "pure_agg_decode_tps": 73.63,
+  "pure_avg_slot_tg": 37.88,
+  "pure_accept_rate": 33.6
+}
+0.28.751.463 I slot print_timing: id  0 | task 120 |    graphs reused =         92
+0.28.751.463 I slot print_timing: id  0 | task 120 |   graph reallocs =         18    /     0        (same size) / (changed size)
+0.29.183.021 I slot print_timing: id  1 | task 119 |    graphs reused =        110
+0.29.183.021 I slot print_timing: id  1 | task 119 |   graph reallocs =         18    /     0        (same size) / (changed size)
+Telemetry [np_64k_d_np2_p65]: Peak VRAM MI50=1.85 GiB, 7900XT=19.15 GiB (OVER_REDLINE) | MI50 max junc/mem=48.0/40.0C (OK) max_pwr=166.0W | 7900XT max junc/mem=73.0/74.0C max_pwr=300.0W
+
+=== [NP 64k_d_np2_p66] np=2 ctx=65536 ub=512 fast=0-21,23 single=0 p66_mode=1 ===
+{
+  "np": 2,
+  "mixed_wall_s": 13.289,
+  "mixed_total_prompt": 10388,
+  "mixed_total_pred": 512,
+  "mixed_agg_decode_tps": 64.48,
+  "mixed_avg_slot_tg": 34.69,
+  "pure_wall_s": 6.307,
+  "pure_agg_decode_tps": 94.27,
+  "pure_avg_slot_tg": 49.8,
+  "pure_accept_rate": 33.9
+}
+0.27.091.057 I slot print_timing: id  0 | task 106 |    graphs reused =        156
+0.27.091.057 I slot print_timing: id  0 | task 106 |   graph reallocs =          6    /     0        (same size) / (changed size)
+0.27.679.115 I slot print_timing: id  1 | task 107 |    graphs reused =        173
+0.27.679.115 I slot print_timing: id  1 | task 107 |   graph reallocs =          6    /     0        (same size) / (changed size)
+Telemetry [np_64k_d_np2_p66]: Peak VRAM MI50=1.93 GiB, 7900XT=18.95 GiB (OK) | MI50 max junc/mem=50.0/43.0C (OK) max_pwr=168.0W | 7900XT max junc/mem=76.0/76.0C max_pwr=431.0W
+
+=== [NP 64k_d_np4_p65] np=4 ctx=65536 ub=512 fast=0-20,23 single=0 p66_mode=0 ===
+{
+  "np": 4,
+  "mixed_wall_s": 28.17,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 52.08,
+  "mixed_avg_slot_tg": 16.16,
+  "pure_wall_s": 14.548,
+  "pure_agg_decode_tps": 81.1,
+  "pure_avg_slot_tg": 21.45,
+  "pure_accept_rate": 36.1
+}
+0.50.623.487 I slot print_timing: id  3 | task 124 |    graphs reused =         37
+0.50.623.487 I slot print_timing: id  3 | task 124 |   graph reallocs =         35    /     0        (same size) / (changed size)
+0.50.787.743 I slot print_timing: id  1 | task 123 |    graphs reused =         40
+0.50.787.743 I slot print_timing: id  1 | task 123 |   graph reallocs =         35    /     0        (same size) / (changed size)
+Telemetry [np_64k_d_np4_p65]: Peak VRAM MI50=3.04 GiB, 7900XT=18.48 GiB (OK) | MI50 max junc/mem=57.0/46.0C (OK) max_pwr=194.0W | 7900XT max junc/mem=76.0/80.0C max_pwr=399.0W
+
+=== [NP 64k_d_np4_p66] np=4 ctx=65536 ub=512 fast=0-20,23 single=0 p66_mode=1 ===
+{
+  "np": 4,
+  "mixed_wall_s": 25.964,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 53.35,
+  "mixed_avg_slot_tg": 18.77,
+  "pure_wall_s": 11.589,
+  "pure_agg_decode_tps": 103.69,
+  "pure_avg_slot_tg": 28.09,
+  "pure_accept_rate": 28.6
+}
+0.45.197.691 I slot print_timing: id  1 | task 117 |    graphs reused =        145
+0.45.197.692 I slot print_timing: id  1 | task 117 |   graph reallocs =         14    /     0        (same size) / (changed size)
+0.45.628.486 I slot print_timing: id  3 | task 118 |    graphs reused =        153
+0.45.628.487 I slot print_timing: id  3 | task 118 |   graph reallocs =         14    /     0        (same size) / (changed size)
+Telemetry [np_64k_d_np4_p66]: Peak VRAM MI50=3.13 GiB, 7900XT=18.08 GiB (OK) | MI50 max junc/mem=62.0/49.0C (OK) max_pwr=159.0W | 7900XT max junc/mem=78.0/82.0C max_pwr=356.0W
+
+=== [NP 128k_d_np2_p65] np=2 ctx=131072 ub=512 fast=0-19,23 single=0 p66_mode=0 ===
+{
+  "np": 2,
+  "mixed_wall_s": 14.592,
+  "mixed_total_prompt": 10388,
+  "mixed_total_pred": 512,
+  "mixed_agg_decode_tps": 60.64,
+  "mixed_avg_slot_tg": 32.37,
+  "pure_wall_s": 8.128,
+  "pure_agg_decode_tps": 71.98,
+  "pure_avg_slot_tg": 36.53,
+  "pure_accept_rate": 35.8
+}
+0.30.523.983 I slot print_timing: id  0 | task 122 |    graphs reused =         67
+0.30.523.983 I slot print_timing: id  0 | task 122 |   graph reallocs =         29    /     0        (same size) / (changed size)
+0.30.784.503 I slot print_timing: id  1 | task 123 |    graphs reused =         76
+0.30.784.503 I slot print_timing: id  1 | task 123 |   graph reallocs =         29    /     0        (same size) / (changed size)
+Telemetry [np_128k_d_np2_p65]: Peak VRAM MI50=4.23 GiB, 7900XT=19.11 GiB (OVER_REDLINE) | MI50 max junc/mem=61.0/50.0C (OK) max_pwr=207.0W | 7900XT max junc/mem=75.0/82.0C max_pwr=313.0W
+
+=== [NP 128k_d_np2_p66] np=2 ctx=131072 ub=512 fast=0-19,23 single=0 p66_mode=1 ===
+{
+  "np": 2,
+  "mixed_wall_s": 14.377,
+  "mixed_total_prompt": 10388,
+  "mixed_total_pred": 512,
+  "mixed_agg_decode_tps": 59.87,
+  "mixed_avg_slot_tg": 32.48,
+  "pure_wall_s": 7.238,
+  "pure_agg_decode_tps": 81.09,
+  "pure_avg_slot_tg": 41.13,
+  "pure_accept_rate": 28.8
+}
+0.29.475.247 I slot print_timing: id  0 | task 107 |    graphs reused =        168
+0.29.475.247 I slot print_timing: id  0 | task 107 |   graph reallocs =          6    /     0        (same size) / (changed size)
+0.29.699.159 I slot print_timing: id  1 | task 108 |    graphs reused =        175
+0.29.699.159 I slot print_timing: id  1 | task 108 |   graph reallocs =          6    /     0        (same size) / (changed size)
+Telemetry [np_128k_d_np2_p66]: Peak VRAM MI50=4.30 GiB, 7900XT=18.88 GiB (OK) | MI50 max junc/mem=62.0/51.0C (OK) max_pwr=199.0W | 7900XT max junc/mem=78.0/82.0C max_pwr=336.0W
+
+=== [NP 128k_d_np4_p65] np=4 ctx=131072 ub=512 fast=0-19,23 single=0 p66_mode=0 ===
+{
+  "np": 4,
+  "mixed_wall_s": 28.959,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 46.11,
+  "mixed_avg_slot_tg": 16.61,
+  "pure_wall_s": 15.78,
+  "pure_agg_decode_tps": 74.06,
+  "pure_avg_slot_tg": 19.62,
+  "pure_accept_rate": 33.2
+}
+0.52.148.249 I slot print_timing: id  0 | task 125 |    graphs reused =         28
+0.52.148.249 I slot print_timing: id  0 | task 125 |   graph reallocs =         27    /     0        (same size) / (changed size)
+0.52.828.980 I slot print_timing: id  1 | task 123 |    graphs reused =         46
+0.52.828.980 I slot print_timing: id  1 | task 123 |   graph reallocs =         28    /     0        (same size) / (changed size)
+Telemetry [np_128k_d_np4_p65]: Peak VRAM MI50=4.24 GiB, 7900XT=19.19 GiB (OVER_REDLINE) | MI50 max junc/mem=65.0/52.0C (OK) max_pwr=192.0W | 7900XT max junc/mem=79.0/82.0C max_pwr=345.0W
+
+=== [NP 128k_d_np4_p66] np=4 ctx=131072 ub=512 fast=0-19,23 single=0 p66_mode=1 ===
+{
+  "np": 4,
+  "mixed_wall_s": 25.735,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 52.55,
+  "mixed_avg_slot_tg": 20.24,
+  "pure_wall_s": 12.354,
+  "pure_agg_decode_tps": 96.78,
+  "pure_avg_slot_tg": 27.12,
+  "pure_accept_rate": 29.3
+}
+0.46.032.724 I slot print_timing: id  1 | task 114 |    graphs reused =        147
+0.46.032.725 I slot print_timing: id  1 | task 114 |   graph reallocs =         15    /     0        (same size) / (changed size)
+0.46.194.280 I slot print_timing: id  0 | task 112 |    graphs reused =        151
+0.46.194.280 I slot print_timing: id  0 | task 112 |   graph reallocs =         15    /     0        (same size) / (changed size)
+Telemetry [np_128k_d_np4_p66]: Peak VRAM MI50=4.29 GiB, 7900XT=18.80 GiB (OK) | MI50 max junc/mem=66.0/54.0C (OK) max_pwr=207.0W | 7900XT max junc/mem=78.0/82.0C max_pwr=365.0W
+STEP4_EXIT=0

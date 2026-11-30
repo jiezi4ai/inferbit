@@ -1,0 +1,111 @@
+=== STEP2(retry): p65 gate ===
+=== [G1-1] ISA Audit: DPP / ds_swizzle vs ds_bpermute in mmvq & ink2_moe_mmvq_situ ===
+ISA audit: matched=1017 kernels, dpp=0, ds_swizzle=0, ds_bpermute=0
+=== [G1-2] test-backend-ops on ROCm0 (MI50) and ROCm1 (7900 XT) ===
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+=== [G1-3] ctest (sampling / chat / speculative rejection sampling) ===
+Test project /home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual
+    Start 18: test-sampling
+1/4 Test #18: test-sampling .........................   Passed    1.06 sec
+    Start 26: test-chat
+2/4 Test #26: test-chat .............................   Passed    1.18 sec
+    Start 34: test-generate-speculative-target
+3/4 Test #34: test-generate-speculative-target ......   Passed    1.99 sec
+    Start 35: test-speculative-rejection-sampling
+4/4 Test #35: test-speculative-rejection-sampling ...   Passed    2.32 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+behavior    =   2.24 sec*proc (2 tests)
+main        =   4.31 sec*proc (2 tests)
+
+Total Test time (real) =   6.56 sec
+=== [G1-4] 16K Decode-Path KLD Gate (inferbit_quality_gate.py) ===
+Built 16K KLD corpus: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/.tmp_kld16k_corpus.txt (254366 bytes)
+[kld-gate] running: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/src/llama.cpp-inkling2-amd/build-hip-dual/bin/llama-perplexity -m /home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf -f /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/.tmp_kld16k_corpus.txt -c 16384 -b 8 -ub 8 --chunks 1 -ngl 99 -fa 1 --kl-divergence --kl-divergence-base /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/.tmp_kld16k_gold.logits
+{
+  "gate": "kld",
+  "model": "/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf",
+  "kv_mode": "k8v4",
+  "ctk": "f16",
+  "ctv": "f16",
+  "extra_env": [
+    "INKLING2_IMPLICIT_CAUSAL_MASK=1",
+    "INKLING2_FAR_DECODE_MAX_Q=8"
+  ],
+  "ctx": 16384,
+  "batch": 8,
+  "ubatch": 8,
+  "gold_batch": null,
+  "gold_ubatch": null,
+  "chunks": 1,
+  "thresholds": {
+    "max_mean_kld": 0.008,
+    "max_peak_kld": null,
+    "min_top1_pct": 97.0
+  },
+  "metrics": {
+    "mean_kld": 0.00711,
+    "mean_kld_se": 0.000425,
+    "max_kld": 2.854229,
+    "same_top1_pct": 97.204,
+    "same_top1_se": 0.182,
+    "ppl": 2.721075,
+    "ppl_se": 0.061527,
+    "ppl_base": 2.724521
+  },
+  "passed": true
+}
+=== [G1-5] Greedy Identity Gate (DRAFTER=none vs Phase 6.5 dflash2_ngram, temp=0 seed=42) ===
+Captured 2 ref greedy outputs (lens=[718, 919])
+{
+  "gate": "greedy_identity_single_gpu",
+  "passed": false,
+  "results": [
+    {
+      "prompt_idx": 0,
+      "exact_match": false,
+      "len_ref": 718,
+      "len_cand": 696
+    },
+    {
+      "prompt_idx": 1,
+      "exact_match": false,
+      "len_ref": 919,
+      "len_cand": 964
+    }
+  ],
+  "mismatches": [
+    {
+      "prompt_idx": 0,
+      "first_diff_char": 207,
+      "ref_snippet": "CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h",
+      "cand_snippet": "CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII"
+    },
+    {
+      "prompt_idx": 1,
+      "first_diff_char": 108,
+      "ref_snippet": "o heap allocations. Provide code with fixed capacity, templa",
+      "cand_snippet": "o heap allocations. Need provide code. Need think through co"
+    }
+  ]
+}
+STEP2_EXIT=1

@@ -1,0 +1,61 @@
+=== STEP2b: identity ladder P65/P66 0->1 ===
+[identity] reusing existing ref outputs: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json
+
+=== [identity p6566_0] NGRAM_COMPETE=0 RLS=0 CKPT_EQUAL=0 CKPT_PINNED=0 FWHT_DPP=0 FUSE_V2=0 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_p6566_0_outputs.json] captured 2 non-empty outputs (lens=[673, 869])
+[p6566_0] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=186
+    ref : "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory"
+    cand: "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+  prompt1 first_diff_char=745
+    ref : 'must be > 0");\n\n    // Pad to avoid false sharing between pr'
+    cand: 'must be > 0");\n\n    alignas(64) std::atomic<std::size_t> hea'
+
+=== [identity ngram_compete] NGRAM_COMPETE=1 RLS=0 CKPT_EQUAL=0 CKPT_PINNED=0 FWHT_DPP=0 FUSE_V2=0 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ngram_compete_outputs.json] captured 2 non-empty outputs (lens=[673, 869])
+[ngram_compete] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=186
+    ref : "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory"
+    cand: "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+  prompt1 first_diff_char=745
+    ref : 'must be > 0");\n\n    // Pad to avoid false sharing between pr'
+    cand: 'must be > 0");\n\n    alignas(64) std::atomic<std::size_t> hea'
+
+=== [identity rls] NGRAM_COMPETE=1 RLS=1 CKPT_EQUAL=0 CKPT_PINNED=0 FWHT_DPP=0 FUSE_V2=0 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_rls_outputs.json] captured 2 non-empty outputs (lens=[729, 919])
+[rls] passed=False exact=[False, True] first64=[True, True]
+  prompt0 first_diff_char=186
+    ref : "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory"
+    cand: "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+
+=== [identity ckpt_equal] NGRAM_COMPETE=1 RLS=1 CKPT_EQUAL=1 CKPT_PINNED=0 FWHT_DPP=0 FUSE_V2=0 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ckpt_equal_outputs.json] captured 2 non-empty outputs (lens=[729, 919])
+[ckpt_equal] passed=False exact=[False, True] first64=[True, True]
+  prompt0 first_diff_char=186
+    ref : "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory"
+    cand: "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+
+=== [identity ckpt_pinned] NGRAM_COMPETE=1 RLS=1 CKPT_EQUAL=1 CKPT_PINNED=1 FWHT_DPP=0 FUSE_V2=0 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ckpt_pinned_outputs.json] captured 2 non-empty outputs (lens=[751, 919])
+[ckpt_pinned] passed=False exact=[False, True] first64=[True, True]
+  prompt0 first_diff_char=186
+    ref : "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory"
+    cand: "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+
+=== [identity fwht_dpp] NGRAM_COMPETE=1 RLS=1 CKPT_EQUAL=1 CKPT_PINNED=1 FWHT_DPP=1 FUSE_V2=0 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_fwht_dpp_outputs.json] captured 2 non-empty outputs (lens=[729, 919])
+[fwht_dpp] passed=False exact=[False, True] first64=[True, True]
+  prompt0 first_diff_char=186
+    ref : "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory"
+    cand: "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+
+=== [identity p6566_1] NGRAM_COMPETE=1 RLS=1 CKPT_EQUAL=1 CKPT_PINNED=1 FWHT_DPP=1 FUSE_V2=1 ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_p6566_1_outputs.json] captured 2 non-empty outputs (lens=[704, 964])
+[p6566_1] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=207
+    ref : 'CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h'
+    cand: 'CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII'
+  prompt1 first_diff_char=108
+    ref : 'o heap allocations. Provide code with fixed capacity, templa'
+    cand: 'o heap allocations. Need provide code. Need think through co'
+STEP2b_EXIT=0

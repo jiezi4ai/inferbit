@@ -1,0 +1,90 @@
+=== STEP3: ttft_split (PINNED/EQUAL isolated) ===
+=== [TTFT 64k_single_p1e0] single=1 ctx=65536 PINNED=1 EQUAL=0 ===
+{
+  "turn0_ttft_ms": 7335.42,
+  "short_followup_ttft_ms": [
+    824.66,
+    792.34,
+    788.14,
+    782.45,
+    785.84
+  ],
+  "short_followup_median_ms": 788.14,
+  "mid_increment_ttft_ms": [
+    1820.69,
+    826.03,
+    806.49
+  ],
+  "mid_increment_median_ms": 826.03,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+=== [TTFT 64k_single_p0e1] single=1 ctx=65536 PINNED=0 EQUAL=1 ===
+{
+  "turn0_ttft_ms": 7263.01,
+  "short_followup_ttft_ms": [
+    761.4,
+    777.54,
+    783.05,
+    784.78,
+    786.44
+  ],
+  "short_followup_median_ms": 783.05,
+  "mid_increment_ttft_ms": [
+    1816.42,
+    739.63,
+    735.85
+  ],
+  "mid_increment_median_ms": 739.63,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+=== [TTFT 128k_dual_p1e0] single=0 ctx=131072 PINNED=1 EQUAL=0 ===
+{
+  "turn0_ttft_ms": 7808.12,
+  "short_followup_ttft_ms": [
+    854.58,
+    830.54,
+    825.68,
+    823.62,
+    825.29
+  ],
+  "short_followup_median_ms": 825.68,
+  "mid_increment_ttft_ms": [
+    1910.73,
+    865.64,
+    842.23
+  ],
+  "mid_increment_median_ms": 865.64,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+=== [TTFT 128k_dual_p0e1] single=0 ctx=131072 PINNED=0 EQUAL=1 ===
+{
+  "turn0_ttft_ms": 7706.38,
+  "short_followup_ttft_ms": [
+    791.89,
+    812.59,
+    809.16,
+    825.39,
+    822.58
+  ],
+  "short_followup_median_ms": 812.59,
+  "mid_increment_ttft_ms": [
+    1906.31,
+    763.97,
+    773.43
+  ],
+  "mid_increment_median_ms": 773.43,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": true,
+  "q0_sample": "The user asks: \"Question 0: list 3 function names from the snippet above.\" Need answer based on snippet. Need identify f"
+}
+STEP3_EXIT=0

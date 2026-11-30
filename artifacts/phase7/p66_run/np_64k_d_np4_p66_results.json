@@ -1,96 +1,96 @@
 {
   "np": 4,
-  "mixed_wall_s": 25.664,
+  "mixed_wall_s": 25.964,
   "mixed_total_prompt": 21229,
   "mixed_total_pred": 1024,
-  "mixed_agg_decode_tps": 53.19,
-  "mixed_avg_slot_tg": 19.39,
-  "pure_wall_s": 10.578,
-  "pure_agg_decode_tps": 115.15,
-  "pure_avg_slot_tg": 29.76,
-  "pure_accept_rate": 31.1,
+  "mixed_agg_decode_tps": 53.35,
+  "mixed_avg_slot_tg": 18.77,
+  "pure_wall_s": 11.589,
+  "pure_agg_decode_tps": 103.69,
+  "pure_avg_slot_tg": 28.09,
+  "pure_accept_rate": 28.6,
   "slots": [
     {
       "name": "slot0_summary",
-      "wall_s": 24.605,
+      "wall_s": 25.655,
       "prompt_n": 5066,
-      "pp": 955.7,
+      "pp": 786.46,
       "pred_n": 256,
-      "tg": 13.25,
-      "pred_ms": 19250.2,
-      "accept_rate": 26.1
+      "tg": 13.28,
+      "pred_ms": 19194.9,
+      "accept_rate": 23.1
     },
     {
       "name": "slot1_codegen",
-      "wall_s": 25.662,
+      "wall_s": 25.962,
       "prompt_n": 5322,
-      "pp": 430.12,
+      "pp": 635.94,
       "pred_n": 256,
-      "tg": 23.43,
-      "pred_ms": 10885.0,
-      "accept_rate": 23.4
+      "tg": 20.81,
+      "pred_ms": 12254.0,
+      "accept_rate": 23.0
     },
     {
       "name": "slot2_audit",
-      "wall_s": 23.53,
+      "wall_s": 23.823,
       "prompt_n": 5375,
-      "pp": 731.89,
+      "pp": 584.54,
       "pred_n": 256,
-      "tg": 18.5,
-      "pred_ms": 13782.0,
-      "accept_rate": 31.5
+      "tg": 17.45,
+      "pred_ms": 14609.9,
+      "accept_rate": 30.2
     },
     {
       "name": "slot3_design",
-      "wall_s": 25.47,
+      "wall_s": 25.749,
       "prompt_n": 5466,
-      "pp": 467.78,
+      "pp": 572.17,
       "pred_n": 256,
-      "tg": 22.4,
-      "pred_ms": 11381.6,
-      "accept_rate": 24.0
+      "tg": 23.52,
+      "pred_ms": 10843.4,
+      "accept_rate": 26.0
     }
   ],
   "pure_slots": [
     {
       "name": "pure_slot0",
-      "wall_s": 10.408,
+      "wall_s": 10.724,
       "prompt_n": 391,
-      "pp": 288.12,
+      "pp": 287.77,
       "pred_n": 256,
-      "tg": 29.22,
-      "pred_ms": 8726.4,
-      "accept_rate": 30.6
+      "tg": 28.28,
+      "pred_ms": 9015.7,
+      "accept_rate": 29.7
     },
     {
       "name": "pure_slot1",
-      "wall_s": 10.578,
+      "wall_s": 9.869,
       "prompt_n": 379,
-      "pp": 279.24,
+      "pp": 278.87,
       "pred_n": 256,
-      "tg": 28.67,
-      "pred_ms": 8893.1,
-      "accept_rate": 28.9
+      "tg": 31.26,
+      "pred_ms": 8157.5,
+      "accept_rate": 33.6
     },
     {
       "name": "pure_slot2",
-      "wall_s": 9.869,
+      "wall_s": 11.157,
       "prompt_n": 420,
-      "pp": 309.45,
+      "pp": 309.06,
       "pred_n": 256,
-      "tg": 31.15,
-      "pred_ms": 8186.5,
-      "accept_rate": 33.0
+      "tg": 26.99,
+      "pred_ms": 9447.4,
+      "accept_rate": 27.6
     },
     {
       "name": "pure_slot3",
-      "wall_s": 10.184,
+      "wall_s": 11.588,
       "prompt_n": 419,
-      "pp": 308.71,
+      "pp": 308.29,
       "pred_n": 256,
-      "tg": 30.0,
-      "pred_ms": 8501.1,
-      "accept_rate": 31.9
+      "tg": 25.82,
+      "pred_ms": 9875.8,
+      "accept_rate": 23.4
     }
   ]
 }
