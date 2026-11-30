@@ -1,0 +1,19 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 20464 MiB):
+  Device 0: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+| model                          |       size |     params | backend    | ngl | n_batch | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  16.36 GiB |    26.07 B | ROCm       |  99 |       1 |        1 |   1 |            pp16 |         10.20 ± 0.00 |
+| inkling2 ?B Q4_K - Medium      |  16.36 GiB |    26.07 B | ROCm       |  99 |       1 |        1 |   1 |             tg4 |         10.02 ± 0.00 |
+ink2 verify gate: 3552 patterns compared, max nmse 1.09e-12, 0 not comparable (output aliases an input)
+ink2 verify dconv: 592 patterns compared, max nmse 6.73e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_in: 296 patterns compared, max nmse 0, 296 not comparable (output aliases an input)
+ink2 verify moe_situ: 1776 patterns compared, max nmse 4.32e-14, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 1776 patterns compared, max nmse 1.16e-14, 0 not comparable (output aliases an input)
+ink2 verify mix: 4440 patterns compared, max nmse 1.34e-13, 0 not comparable (output aliases an input)
+ink2 verify relbias: 1776 patterns compared, max nmse 0, 0 not comparable (output aliases an input)
+ink2 verify clip: 1776 patterns compared, max nmse 1.32e-14, 0 not comparable (output aliases an input)
+ink2 verify clip: 3552 patterns compared, max nmse 9.09e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_full: 3256 patterns compared, max nmse 0, 3256 not comparable (output aliases an input)
+ink2 verify q8group: 1776 groups compared, max nmse 0
+
+build: e88d4ba (11)

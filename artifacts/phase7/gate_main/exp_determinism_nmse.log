@@ -1,0 +1,50 @@
+=== NMSE fv2_p16n4 (FUSE_V2=1, p16/n4/b16/ub16) ===
+ink2 verify moe_situ: 240 patterns compared, max nmse 4.32e-14, 0 not comparable (output aliases an input)
+ink2 verify gate: 672 patterns compared, max nmse 3.91e-05, 0 not comparable (output aliases an input)
+ink2 verify moe_situ: 88 patterns compared, max nmse 6.08e-15, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 336 patterns compared, max nmse 9.92e-15, 0 not comparable (output aliases an input)
+ink2 verify mix: 840 patterns compared, max nmse 1.13e-13, 0 not comparable (output aliases an input)
+=== NMSE fv2off_p16n4 (FUSE_V2=0, p16/n4/b16/ub16) ===
+ink2 verify moe_situ: 240 patterns compared, max nmse 3.41e-14, 0 not comparable (output aliases an input)
+ink2 verify gate: 672 patterns compared, max nmse 3.66e-05, 0 not comparable (output aliases an input)
+ink2 verify moe_situ: 88 patterns compared, max nmse 5.73e-15, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 336 patterns compared, max nmse 1.2e-14, 0 not comparable (output aliases an input)
+ink2 verify mix: 840 patterns compared, max nmse 1.36e-13, 0 not comparable (output aliases an input)
+=== NMSE fv2_p1n1 (FUSE_V2=1, p1/n1/b1/ub1) ===
+ink2 verify gate: 384 patterns compared, max nmse 3.05e-13, 0 not comparable (output aliases an input)
+ink2 verify moe_situ: 192 patterns compared, max nmse 3.24e-14, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 192 patterns compared, max nmse 1.08e-14, 0 not comparable (output aliases an input)
+ink2 verify mix: 480 patterns compared, max nmse 1.04e-13, 0 not comparable (output aliases an input)
+=== NMSE fv2_p8n8 (FUSE_V2=1, p8/n8/b8/ub8) ===
+ink2 verify gate: 1056 patterns compared, max nmse 6.55e-05, 0 not comparable (output aliases an input)
+ink2 verify moe_situ: 528 patterns compared, max nmse 3.24e-14, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 528 patterns compared, max nmse 8.36e-15, 0 not comparable (output aliases an input)
+ink2 verify mix: 1320 patterns compared, max nmse 1.07e-13, 0 not comparable (output aliases an input)
+=== determinism D1: dflash2-only, ADAPTIVE=0, RLS=0, greedy, graphs OFF (x2) ===
+=== [cand_repeat 1/2] tag=dflash_a0_g0 sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_dflash_a0_g0_rep1_outputs.json] captured 2 non-empty outputs (lens=[692, 931])
+=== [cand_repeat 2/2] tag=dflash_a0_g0 sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_dflash_a0_g0_rep2_outputs.json] captured 2 non-empty outputs (lens=[692, 931])
+[dflash_a0_g0_rep] 2 independent server runs
+  run1 vs run2 prompt0: exact=True lens=692/692
+  run1 vs run2 prompt1: exact=True lens=931/931
+[dflash_a0_g0_rep] deterministic=True
+=== determinism D2: dflash2-only, ADAPTIVE=0, RLS=0, greedy, graphs ON (x2) ===
+=== [cand_repeat 1/2] tag=dflash_a0_g1 sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_dflash_a0_g1_rep1_outputs.json] captured 2 non-empty outputs (lens=[692, 931])
+=== [cand_repeat 2/2] tag=dflash_a0_g1 sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_dflash_a0_g1_rep2_outputs.json] captured 2 non-empty outputs (lens=[692, 931])
+[dflash_a0_g1_rep] 2 independent server runs
+  run1 vs run2 prompt0: exact=True lens=692/692
+  run1 vs run2 prompt1: exact=True lens=931/931
+[dflash_a0_g1_rep] deterministic=True
+=== determinism D3: dflash2-only, ADAPTIVE=1, RLS=0, greedy, graphs OFF (x2) ===
+=== [cand_repeat 1/2] tag=dflash_a1_g0 sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_dflash_a1_g0_rep1_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+=== [cand_repeat 2/2] tag=dflash_a1_g0 sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_dflash_a1_g0_rep2_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+[dflash_a1_g0_rep] 2 independent server runs
+  run1 vs run2 prompt0: exact=True lens=747/747
+  run1 vs run2 prompt1: exact=True lens=974/974
+[dflash_a1_g0_rep] deterministic=True
+ALL_EXIT=0

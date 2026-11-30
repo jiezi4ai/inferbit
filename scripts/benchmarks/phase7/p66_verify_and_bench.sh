@@ -54,6 +54,10 @@ read_pwr_w() {
 
 start_telemetry() {
   local outfile="$1"
+  # Make the sampled sysfs nodes explicit: MI50 exposes power1_input, 7900 XT exposes power1_average
+  local p0="${HWMON_MI50}/power1_average"; [[ -r "$p0" ]] || p0="${HWMON_MI50}/power1_input"
+  local p1="${HWMON_7900}/power1_average"; [[ -r "$p1" ]] || p1="${HWMON_7900}/power1_input"
+  echo "telemetry nodes: MI50=${p0} 7900XT=${p1} mi50_temp=${HWMON_MI50}/temp2_input 7900xt_temp=${HWMON_7900}/temp2_input" >&2
   echo "ts,mi50_vram_b,rx7900_vram_b,mi50_junc_c,mi50_mem_c,mi50_pwr_w,rx7900_junc_c,rx7900_mem_c,rx7900_pwr_w" > "$outfile"
   (
     while true; do
@@ -536,10 +540,16 @@ run_np() {
   run_np_case "128k_d_np4_p66" 4 131072 512 "0-19,23" 0 1
 }
 
+run_np_one() {
+  # Single targeted np case for A/B sweeps (power wall, ub, mode); env: NP_TAG/NP_N/NP_CTX/NP_UB/NP_FAST/NP_P66
+  run_np_case "${NP_TAG:-64k_d_np4_p66}" "${NP_N:-4}" "${NP_CTX:-65536}" "${NP_UB:-512}" "${NP_FAST:-0-20,23}" 0 "${NP_P66:-1}"
+}
+
 case "$MODE" in
   gate)    run_gate ;;
   e2e)     run_e2e ;;
   np)      run_np ;;
+  np_one)  run_np_one ;;
   np2_128) run_np_case "128k_d_np2_p65" 2 131072 512 "0-19,23" 0 0; run_np_case "128k_d_np2_p66" 2 131072 512 "0-19,23" 0 1 ;;
   all)     run_gate; run_e2e; run_np ;;
   *) echo "Usage: $0 [gate|e2e|np|np2_128|all]" >&2; exit 1 ;;

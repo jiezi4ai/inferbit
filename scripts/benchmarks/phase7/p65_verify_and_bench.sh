@@ -138,37 +138,57 @@ PYEOF
 }
 
 run_gate() {
-  echo "=== [G1-1] ISA Audit: DPP / ds_swizzle vs ds_bpermute in mmvq & ink2_moe_mmvq_situ ==="
-  python3 - "$OPT_DUAL/libggml-hip.so" "$ART_DIR/isa_dpp_audit.txt" << 'PYEOF'
-import subprocess, sys
-lib, out_path = sys.argv[1], sys.argv[2]
-cmd = ["/opt/rocm/lib/llvm/bin/llvm-objdump", "-d", lib]
-proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, errors="ignore")
-cur_sym = ""
-stats = {}
+  echo "=== [G1-1] ISA Audit: DPP / ds_swizzle vs ds_bpermute in mmvq & ink2_moe_mmvq_situ (per-arch fatbin) ==="
+  python3 - "$BUILD_DIR" "$ART_DIR/isa_dpp_audit.txt" << 'PYEOF'
+import os, subprocess, sys, tempfile
+build_dir, out_path = sys.argv[1], sys.argv[2]
+llvm = "/opt/rocm/lib/llvm/bin"
+objs = [
+    ("mmvq.cu.o", os.path.join(build_dir, "ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmvq.cu.o")),
+    ("mmvf.cu.o", os.path.join(build_dir, "ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmvf.cu.o")),
+]
 targets = ("mul_mat_vec_q", "ink2_moe_mmvq_situ", "mul_mat_vec_f")
-for line in proc.stdout:
-    if line.endswith(">:\n") and "<" in line:
-        sym = line.split("<", 1)[1].rsplit(">:", 1)[0]
-        cur_sym = sym if any(t in sym for t in targets) else ""
-        if cur_sym and cur_sym not in stats:
-            stats[cur_sym] = {"dpp": 0, "swizzle": 0, "bpermute": 0}
-    elif cur_sym:
-        if "dpp" in line:
-            stats[cur_sym]["dpp"] += 1
-        if "ds_swizzle" in line:
-            stats[cur_sym]["swizzle"] += 1
-        if "ds_bpermute" in line:
-            stats[cur_sym]["bpermute"] += 1
-proc.wait()
-tot_dpp = sum(v["dpp"] for v in stats.values())
-tot_swz = sum(v["swizzle"] for v in stats.values())
-tot_bpr = sum(v["bpermute"] for v in stats.values())
+lines, tot = [], {"dpp": 0, "swizzle": 0, "bpermute": 0}
+with tempfile.TemporaryDirectory() as td:
+    for name, obj in objs:
+        if not os.path.exists(obj):
+            lines.append(f"{name}: missing object {obj}")
+            continue
+        fb = os.path.join(td, name + ".fb")
+        subprocess.run([f"{llvm}/llvm-objcopy", "--dump-section", f".hip_fatbin={fb}", obj], check=True)
+        for arch in ("gfx906", "gfx1100"):
+            hsaco = os.path.join(td, f"{name}.{arch}.hsaco")
+            target = f"hipv4-amdgcn-amd-amdhsa--{arch}"
+            r = subprocess.run([f"{llvm}/clang-offload-bundler", "--unbundle", "--type=o",
+                                f"--targets={target}", f"--input={fb}", f"--output={hsaco}"],
+                               capture_output=True, text=True)
+            if r.returncode != 0 or not os.path.exists(hsaco):
+                lines.append(f"{name} [{arch}]: unbundle failed")
+                continue
+            dis = subprocess.run([f"{llvm}/llvm-objdump", "-d", f"--mcpu={arch}", hsaco],
+                                 capture_output=True, text=True, errors="ignore").stdout
+            stats, cur = {}, ""
+            matched = 0
+            for ln in dis.splitlines():
+                if ln.endswith(">:") and "<" in ln:
+                    sym = ln.split("<", 1)[1].rsplit(">:", 1)[0]
+                    cur = sym if any(t in sym for t in targets) else ""
+                    if cur:
+                        stats.setdefault(cur, {"dpp": 0, "swizzle": 0, "bpermute": 0})
+                elif cur:
+                    if "_dpp" in ln or "dpp" in ln: stats[cur]["dpp"] += 1
+                    if "ds_swizzle_b32" in ln:     stats[cur]["swizzle"] += 1
+                    if "ds_bpermute_b32" in ln:    stats[cur]["bpermute"] += 1
+            tot_dpp = sum(v["dpp"] for v in stats.values())
+            tot_swz = sum(v["swizzle"] for v in stats.values())
+            tot_bpr = sum(v["bpermute"] for v in stats.values())
+            for k in ("dpp", "swizzle", "bpermute"):
+                tot[k] += {"dpp": tot_dpp, "swizzle": tot_swz, "bpermute": tot_bpr}[k]
+            lines.append(f"{name:10s} [{arch:7s}]: kernels={len(stats):4d} dpp={tot_dpp:5d}, ds_swizzle={tot_swz:4d}, ds_bpermute={tot_bpr:4d}")
 with open(out_path, "w") as f:
-    f.write(f"Total matched kernels={len(stats)} | dpp={tot_dpp} | ds_swizzle={tot_swz} | ds_bpermute={tot_bpr}\n")
-    for k, v in sorted(stats.items())[:30]:
-        f.write(f"  dpp={v['dpp']:3d} swz={v['swizzle']:2d} bperm={v['bpermute']:2d}  {k[:120]}\n")
-print(f"ISA audit: matched={len(stats)} kernels, dpp={tot_dpp}, ds_swizzle={tot_swz}, ds_bpermute={tot_bpr}")
+    f.write("\n".join(lines) + "\n")
+print("\n".join(lines))
+print(f"ISA audit (fatbin): dpp={tot['dpp']}, ds_swizzle={tot['swizzle']}, ds_bpermute={tot['bpermute']}")
 PYEOF
 
   echo "=== [G1-2] test-backend-ops on ROCm0 (MI50) and ROCm1 (7900 XT) ==="
@@ -245,13 +265,25 @@ PYEOF
   LPID=$!
   wait_health_port "$LPID" "$PORT" "$ART_DIR/id_ref_server.log" "id_ref"
   python3 - "$PORT" "$ART_DIR/id_ref_outputs.json" << 'PYEOF'
-import json, sys, urllib.request
+import json, os, sys, urllib.request
 port, out_path = int(sys.argv[1]), sys.argv[2]
 prompts = [
     "Explain the memory hierarchy of AMD RDNA3 (gfx1100) vs GCN5 (gfx906) in 5 concise bullet points.",
     "Write a C++20 lock-free ring buffer template with acquire/release atomics and no heap allocations.",
 ]
+prompts = [p for p in prompts]
 outs = []
+if os.environ.get("ID_WARMUP", "0") == "1":
+    warm = [{"role": "user", "content": "Write a one-line haiku about PCIe latency."}]
+    payload = json.dumps({
+        "model": "inkling2", "messages": warm,
+        "temperature": 0.0, "top_k": 1, "seed": 7, "max_tokens": 16, "stream": False,
+        "cache_prompt": False, "chat_template_kwargs": {"reasoning_effort": "low"},
+    }).encode()
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=payload, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        r.read()
+    print("[identity] warm-up request done (first-inference effect excluded)")
 for p in prompts:
     payload = json.dumps({
         "model": "inkling2", "messages": [{"role": "user", "content": p}],
@@ -679,13 +711,25 @@ PYEOF
   LPID=$!
   wait_health_port "$LPID" "$PORT" "$ART_DIR/id_ref_server.log" "id_ref"
   python3 - "$PORT" "$ART_DIR/id_ref_outputs.json" << 'PYEOF'
-import json, sys, urllib.request
+import json, os, sys, urllib.request
 port, out_path = int(sys.argv[1]), sys.argv[2]
 prompts = [
     "Explain the memory hierarchy of AMD RDNA3 (gfx1100) vs GCN5 (gfx906) in 5 concise bullet points.",
     "Write a C++20 lock-free ring buffer template with acquire/release atomics and no heap allocations.",
 ]
+prompts = [p for p in prompts]
 outs = []
+if os.environ.get("ID_WARMUP", "0") == "1":
+    warm = [{"role": "user", "content": "Write a one-line haiku about PCIe latency."}]
+    payload = json.dumps({
+        "model": "inkling2", "messages": warm,
+        "temperature": 0.0, "top_k": 1, "seed": 7, "max_tokens": 16, "stream": False,
+        "cache_prompt": False, "chat_template_kwargs": {"reasoning_effort": "low"},
+    }).encode()
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=payload, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        r.read()
+    print("[identity] warm-up request done (first-inference effect excluded)")
 for p in prompts:
     payload = json.dumps({
         "model": "inkling2", "messages": [{"role": "user", "content": p}],
@@ -769,13 +813,25 @@ identity_capture() {
   # $1=server pid port tag env... ; writes $ART_DIR/id_ref_outputs.json when tag=ref
   local tag="$1"; local out="${ART_DIR}/id_${tag}_outputs.json"
   python3 - "$PORT" "$out" << 'PYEOF'
-import json, sys, urllib.request
+import json, os, sys, urllib.request
 port, out_path = int(sys.argv[1]), sys.argv[2]
 prompts = [
     "Explain the memory hierarchy of AMD RDNA3 (gfx1100) vs GCN5 (gfx906) in 5 concise bullet points.",
     "Write a C++20 lock-free ring buffer template with acquire/release atomics and no heap allocations.",
 ]
+prompts = [p for p in prompts]
 outs = []
+if os.environ.get("ID_WARMUP", "0") == "1":
+    warm = [{"role": "user", "content": "Write a one-line haiku about PCIe latency."}]
+    payload = json.dumps({
+        "model": "inkling2", "messages": warm,
+        "temperature": 0.0, "top_k": 1, "seed": 7, "max_tokens": 16, "stream": False,
+        "cache_prompt": False, "chat_template_kwargs": {"reasoning_effort": "low"},
+    }).encode()
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=payload, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        r.read()
+    print("[identity] warm-up request done (first-inference effect excluded)")
 for p in prompts:
     payload = json.dumps({
         "model": "inkling2", "messages": [{"role": "user", "content": p}],
@@ -832,8 +888,9 @@ _identity_start_cand() {
     GGML_CUDA_INK2_MOE_F16_Q=64 GGML_CUDA_INK2_MOE_RPB=4 \
     GGML_CUDA_INK2_MOE_LDS1_Q8=1 GGML_CUDA_INK2_MOE_MMVQ_SITU=1 GGML_CUDA_INK2_MOE_SITU_RPB=2 \
     "$OPT_DUAL/llama-server" -m "$MODEL_FP4Q8" -md "$MODEL_DFLASH2" -ngld 99 -devd ROCm0 \
-      --spec-type ngram-mod,draft-dflash2 --spec-ngram-mod-n-match 12 --spec-ngram-mod-n-min 3 --spec-ngram-mod-n-max 7 \
-      --spec-draft-sampling "$sampling" --spec-draft-n-max 7 --spec-draft-n-ubatch 64 \
+      --spec-type "${ID_SPEC_TYPE:-ngram-mod,draft-dflash2}" \
+      --spec-ngram-mod-n-match 12 --spec-ngram-mod-n-min 3 --spec-ngram-mod-n-max 7 \
+      --spec-draft-sampling "$sampling" --spec-draft-n-max "${ID_DRAFT_NMAX:-7}" --spec-draft-n-ubatch 64 \
       -ngl 99 -fa 1 -c 32768 -b 2048 -ub 1024 -np 1 --ctx-checkpoints 2 \
       --jinja --temp 0.0 --top-k 1 --host 127.0.0.1 --port "$PORT" > "$candlog" 2>&1 &
   LPID=$!

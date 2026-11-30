@@ -1,0 +1,26 @@
+=== H1: warm ref + warm full-stack candidate, exact compare ===
+[identity] warm-up request done (first-inference effect excluded)
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json] captured 2 non-empty outputs (lens=[718, 919])
+=== [identity warm_full] ambient toggles ===
+[identity] warm-up request done (first-inference effect excluded)
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_warm_full_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+[warm_full] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=207
+    ref : 'CN5 gfx906 (Vega 20/Radeon VII): memory hierarchy: L0? GCN h'
+    cand: 'CN5 gfx906 (Vega 20/10? Actually gfx906 = Vega 20/Radeon VII'
+  prompt1 first_diff_char=108
+    ref : 'o heap allocations. Provide code with fixed capacity, templa'
+    cand: 'o heap allocations. Need provide code. Need think through co'
+=== H2: warm ref + warm Phase 6.4 baseline candidate (P65/P66=0) ===
+[identity] reusing existing ref outputs: /home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ref_outputs.json
+=== [identity warm_base] ambient toggles ===
+[identity] warm-up request done (first-inference effect excluded)
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_warm_base_outputs.json] captured 2 non-empty outputs (lens=[673, 869])
+[warm_base] passed=False exact=[False, False] first64=[True, True]
+  prompt0 first_diff_char=186
+    ref : "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory"
+    cand: "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+  prompt1 first_diff_char=745
+    ref : 'must be > 0");\n\n    // Pad to avoid false sharing between pr'
+    cand: 'must be > 0");\n\n    alignas(64) std::atomic<std::size_t> hea'
+ALL_EXIT=0

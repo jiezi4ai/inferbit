@@ -1,0 +1,52 @@
+=== NMSE mt_off_p16n4 (GGML_CUDA_INK2_GATE_MT=0) ===
+ink2 verify gate: 672 patterns compared, max nmse 3.91e-05, 0 not comparable (output aliases an input)
+ink2 verify mix: 840 patterns compared, max nmse 1.13e-13, 0 not comparable (output aliases an input)
+=== NMSE mt_off_p8n8 (GGML_CUDA_INK2_GATE_MT=0) ===
+ink2 verify gate: 1056 patterns compared, max nmse 6.55e-05, 0 not comparable (output aliases an input)
+ink2 verify mix: 1320 patterns compared, max nmse 1.07e-13, 0 not comparable (output aliases an input)
+=== E1: ngram-mod only, greedy, adaptive=1/rls=0, graphs off (x3) ===
+=== [cand_repeat 1/3] tag=ngram_only sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ngram_only_rep1_outputs.json] captured 2 non-empty outputs (lens=[634, 965])
+=== [cand_repeat 2/3] tag=ngram_only sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ngram_only_rep2_outputs.json] captured 2 non-empty outputs (lens=[634, 965])
+=== [cand_repeat 3/3] tag=ngram_only sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_ngram_only_rep3_outputs.json] captured 2 non-empty outputs (lens=[634, 965])
+[ngram_only_rep] 3 independent server runs
+  run1 vs run2 prompt0: exact=True lens=634/634
+  run1 vs run2 prompt1: exact=True lens=965/965
+  run1 vs run3 prompt0: exact=True lens=634/634
+  run1 vs run3 prompt1: exact=True lens=965/965
+  run2 vs run3 prompt0: exact=True lens=634/634
+  run2 vs run3 prompt1: exact=True lens=965/965
+[ngram_only_rep] deterministic=True
+=== E2: combined ngram+dflash2, greedy, 6.4 baseline cfg, graphs off (x3) ===
+=== [cand_repeat 1/3] tag=comb_greedy sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_comb_greedy_rep1_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+=== [cand_repeat 2/3] tag=comb_greedy sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_comb_greedy_rep2_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+=== [cand_repeat 3/3] tag=comb_greedy sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_comb_greedy_rep3_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+[comb_greedy_rep] 3 independent server runs
+  run1 vs run2 prompt0: exact=True lens=747/747
+  run1 vs run2 prompt1: exact=True lens=974/974
+  run1 vs run3 prompt0: exact=True lens=747/747
+  run1 vs run3 prompt1: exact=True lens=974/974
+  run2 vs run3 prompt0: exact=True lens=747/747
+  run2 vs run3 prompt1: exact=True lens=974/974
+[comb_greedy_rep] deterministic=True
+=== E3: combined, probabilistic, 6.4 baseline cfg, graphs on (x3) ===
+=== [cand_repeat 1/3] tag=comb_prob sampling=probabilistic ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_comb_prob_rep1_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+=== [cand_repeat 2/3] tag=comb_prob sampling=probabilistic ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_comb_prob_rep2_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+=== [cand_repeat 3/3] tag=comb_prob sampling=probabilistic ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_comb_prob_rep3_outputs.json] captured 2 non-empty outputs (lens=[747, 974])
+[comb_prob_rep] 3 independent server runs
+  run1 vs run2 prompt0: exact=True lens=747/747
+  run1 vs run2 prompt1: exact=True lens=974/974
+  run1 vs run3 prompt0: exact=True lens=747/747
+  run1 vs run3 prompt1: exact=True lens=974/974
+  run2 vs run3 prompt0: exact=True lens=747/747
+  run2 vs run3 prompt1: exact=True lens=974/974
+[comb_prob_rep] deterministic=True
+ALL_EXIT=0

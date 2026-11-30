@@ -1,0 +1,43 @@
+=== NP4 repeat 1 (270W cap, 5Hz power/clock) ===
+
+=== [NP np4_rep1] np=4 ctx=65536 ub=512 fast=0-20,23 single=0 p66_mode=1 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{
+  "np": 4,
+  "mixed_wall_s": 25.698,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 51.45,
+  "mixed_avg_slot_tg": 19.95,
+  "pure_wall_s": 10.648,
+  "pure_agg_decode_tps": 114.37,
+  "pure_avg_slot_tg": 29.88,
+  "pure_accept_rate": 30.9
+}
+0.44.150.128 I slot print_timing: id  2 | task 126 |    graphs reused =        151
+0.44.150.129 I slot print_timing: id  2 | task 126 |   graph reallocs =         15    /     0        (same size) / (changed size)
+0.44.411.674 I slot print_timing: id  3 | task 123 |    graphs reused =        159
+0.44.411.675 I slot print_timing: id  3 | task 123 |   graph reallocs =         15    /     0        (same size) / (changed size)
+Telemetry [np_np4_rep1]: Peak VRAM MI50=3.13 GiB, 7900XT=18.08 GiB (OK) | MI50 max junc/mem=52.0/42.0C (OK) max_pwr=203.0W | 7900XT max junc/mem=75.0/76.0C max_pwr=349.0W
+=== NP4 repeat 2 ===
+
+=== [NP np4_rep2] np=4 ctx=65536 ub=512 fast=0-20,23 single=0 p66_mode=1 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{
+  "np": 4,
+  "mixed_wall_s": 25.693,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 51.48,
+  "mixed_avg_slot_tg": 19.98,
+  "pure_wall_s": 10.648,
+  "pure_agg_decode_tps": 114.33,
+  "pure_avg_slot_tg": 29.87,
+  "pure_accept_rate": 30.9
+}
+0.44.195.010 I slot print_timing: id  2 | task 126 |    graphs reused =        151
+0.44.195.010 I slot print_timing: id  2 | task 126 |   graph reallocs =         15    /     0        (same size) / (changed size)
+0.44.457.465 I slot print_timing: id  3 | task 124 |    graphs reused =        159
+0.44.457.465 I slot print_timing: id  3 | task 124 |   graph reallocs =         15    /     0        (same size) / (changed size)
+Telemetry [np_np4_rep2]: Peak VRAM MI50=3.13 GiB, 7900XT=18.08 GiB (OK) | MI50 max junc/mem=51.0/42.0C (OK) max_pwr=151.0W | 7900XT max junc/mem=78.0/76.0C max_pwr=378.0W
+ALL_EXIT=0

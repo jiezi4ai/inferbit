@@ -1,0 +1,21 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 20464 MiB):
+  Device 0: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+| model                          |       size |     params | backend    | ngl | n_batch | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  16.36 GiB |    26.07 B | ROCm       |  99 |      16 |       16 |   1 |            pp16 |         81.19 ± 0.00 |
+| inkling2 ?B Q4_K - Medium      |  16.36 GiB |    26.07 B | ROCm       |  99 |      16 |       16 |   1 |             tg4 |          8.69 ± 0.00 |
+ink2 verify moe_situ: 240 patterns compared, max nmse 4.32e-14, 0 not comparable (output aliases an input)
+ink2 verify q8group: 240 groups compared, max nmse 0
+ink2 verify situ: 8 patterns compared, max nmse 5.13e-15, 0 not comparable (output aliases an input)
+ink2 verify gate: 672 patterns compared, max nmse 3.91e-05, 0 not comparable (output aliases an input)
+ink2 verify dconv: 112 patterns compared, max nmse 5.57e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_in: 56 patterns compared, max nmse 0, 56 not comparable (output aliases an input)
+ink2 verify moe_situ: 88 patterns compared, max nmse 6.08e-15, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 336 patterns compared, max nmse 9.92e-15, 0 not comparable (output aliases an input)
+ink2 verify mix: 840 patterns compared, max nmse 1.13e-13, 0 not comparable (output aliases an input)
+ink2 verify relbias: 336 patterns compared, max nmse 0, 0 not comparable (output aliases an input)
+ink2 verify clip: 336 patterns compared, max nmse 1.16e-14, 0 not comparable (output aliases an input)
+ink2 verify clip: 672 patterns compared, max nmse 7.82e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_full: 616 patterns compared, max nmse 0, 616 not comparable (output aliases an input)
+
+build: e88d4ba (11)

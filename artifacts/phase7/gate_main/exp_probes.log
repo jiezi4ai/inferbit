@@ -1,0 +1,41 @@
+=== NMSE b1 (forced T=1, FUSE_V2=1) ===
+ink2 verify gate: 3552 patterns compared, max nmse 1.09e-12, 0 not comparable (output aliases an input)
+ink2 verify mix: 4440 patterns compared, max nmse 1.34e-13, 0 not comparable (output aliases an input)
+=== F1: exact earlier greedy config (all defaults ON), x4 ===
+=== [cand_repeat 1/4] tag=bgrep sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_bgrep_rep1_outputs.json] captured 2 non-empty outputs (lens=[701, 964])
+=== [cand_repeat 2/4] tag=bgrep sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_bgrep_rep2_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+=== [cand_repeat 3/4] tag=bgrep sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_bgrep_rep3_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+=== [cand_repeat 4/4] tag=bgrep sampling=greedy ===
+[/home/jiezi/Works/sandbox/inkling-2-mini-deployment/artifacts/phase7/p65_run/id_bgrep_rep4_outputs.json] captured 2 non-empty outputs (lens=[692, 964])
+[bgrep_rep] 4 independent server runs
+  run1 vs run2 prompt0: exact=False lens=701/692
+    first_diff_char=681: 'Us? Memory hierarchy: L0 instruction cache, L' vs 'Us? Memory hierarchy: L0 per SIMD? L'
+  run1 vs run2 prompt1: exact=True lens=964/964
+  run1 vs run3 prompt0: exact=False lens=701/692
+    first_diff_char=681: 'Us? Memory hierarchy: L0 instruction cache, L' vs 'Us? Memory hierarchy: L0 per SIMD? L'
+  run1 vs run3 prompt1: exact=True lens=964/964
+  run1 vs run4 prompt0: exact=False lens=701/692
+    first_diff_char=681: 'Us? Memory hierarchy: L0 instruction cache, L' vs 'Us? Memory hierarchy: L0 per SIMD? L'
+  run1 vs run4 prompt1: exact=True lens=964/964
+  run2 vs run3 prompt0: exact=True lens=692/692
+  run2 vs run3 prompt1: exact=True lens=964/964
+  run2 vs run4 prompt0: exact=True lens=692/692
+  run2 vs run4 prompt1: exact=True lens=964/964
+  run3 vs run4 prompt0: exact=True lens=692/692
+  run3 vs run4 prompt1: exact=True lens=964/964
+[bgrep_rep] deterministic=False
+=== F2: within-process repeat probe, 2 server processes ===
+[probe] lens=[704, 692, 692] identical_within_process=False
+  run0 vs run1: first_diff=587 ' Hmm.\n\nRDNA3 gfx1100 (Navi 31/32): has L0? RDNA ha' | ' Hmm.\n\nRDNA3 gfx1100: RDNA3 has L0/L1? RDNA has 12'
+  run0 vs run2: first_diff=587 ' Hmm.\n\nRDNA3 gfx1100 (Navi 31/32): has L0? RDNA ha' | ' Hmm.\n\nRDNA3 gfx1100: RDNA3 has L0/L1? RDNA has 12'
+[probe] lens=[692, 692, 692] identical_within_process=True
+[cross-process] identical=False lens=704/692
+  first_diff=587: 'B L2? Hmm.\n\nRDNA3 gfx1100 (Navi 31/32): has L0? RDNA has L0 ' | 'B L2? Hmm.\n\nRDNA3 gfx1100: RDNA3 has L0/L1? RDNA has 128KB L'
+=== F3: rewind probe PINNED=1/EQUAL=1 (3 save/restore iters) ===
+[rewind 1] exact=True first_diff=-1 lens=133/133 prompt_n=4 cache_n=17520
+[rewind 2] exact=True first_diff=-1 lens=133/133 prompt_n=4 cache_n=17520
+[rewind 3] exact=True first_diff=-1 lens=133/133 prompt_n=4 cache_n=17520
+ALL_EXIT=0

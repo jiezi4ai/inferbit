@@ -1,0 +1,35 @@
+{
+  "gate": "greedy_identity_single_gpu",
+  "tag": "warm_base",
+  "passed": false,
+  "results": [
+    {
+      "prompt_idx": 0,
+      "exact_match": false,
+      "first64_match": true,
+      "len_ref": 718,
+      "len_cand": 673
+    },
+    {
+      "prompt_idx": 1,
+      "exact_match": false,
+      "first64_match": true,
+      "len_ref": 919,
+      "len_cand": 869
+    }
+  ],
+  "mismatches": [
+    {
+      "prompt_idx": 0,
+      "first_diff_char": 186,
+      "ref_snippet": "'s recall details.\n\nGCN5 gfx906 (Vega 20/Radeon VII): memory",
+      "cand_snippet": "'s recall details.\n\nAMD GCN5 gfx906 (Vega 20/Radeon VII): me"
+    },
+    {
+      "prompt_idx": 1,
+      "first_diff_char": 745,
+      "ref_snippet": "must be > 0\");\n\n    // Pad to avoid false sharing between pr",
+      "cand_snippet": "must be > 0\");\n\n    alignas(64) std::atomic<std::size_t> hea"
+    }
+  ]
+}

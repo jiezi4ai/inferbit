@@ -1,0 +1,8 @@
+=== W1: warm-up then 3 measured, process 1 ===
+[probe] warmup len=628
+[probe] lens=[692, 692, 692] identical_within_process=True
+=== W2: warm-up then 3 measured, process 2 ===
+[probe] warmup len=621
+[probe] lens=[692, 692, 692] identical_within_process=True
+[warm cross-process] p1 lens=[692, 692, 692] p2 lens=[692, 692, 692]
+[warm cross-process] measured identical=True
