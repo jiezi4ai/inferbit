@@ -98,7 +98,7 @@ bash scripts/production/inkling2-dual-fp4q8-256k.sh
 | SSH 别名 / `NEWFRONTIER_HOST` | `lab-host` / `LAB_REMOTE_HOST` | 设为你的 SSH 别名（仅同步脚本使用） |
 | 文档与日志中的 `/home/<user>` | `/home/user` | 仅为占位，非真实路径 |
 
-> 远程机器只需保持相同的仓库布局并提供各自的 `.env`；脚本通过自身位置推导 `REPO_ROOT`，无需修改代码。
+> 详细说明见 [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)。远程机器只需保持相同的仓库布局并提供各自的 `.env`；脚本通过自身位置推导 `REPO_ROOT`，无需修改代码。
 
 ---
 
