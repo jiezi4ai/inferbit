@@ -1,0 +1,23 @@
+=== MATRIX np=1 dual t=0 (64k/128k/256k) ===
+
+=== [mx_64k_np1_dual_t0] ctx=65536 fast=0-21,23 kv=k8v4 swa_q8=1 single=0 temp=0.0 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{"task": "multi_needle_3depth", "prompt_n": 57378, "pp": 2094.3, "pred_n": 278, "tg": 128.55, "ms_per_step": 42.25, "mean_len": 5.45, "accept_rate": 66.4, "finish_reason": "stop", "content_len": 59, "reasoning_len": 687, "hits": {"a": true, "b": true, "g": true}, "reasoning_hits": {"a": true, "b": true, "g": true}}
+{"task": "high_entropy_summary", "prompt_n": 1012, "pp": 1363.98, "pred_n": 256, "tg": 65.03, "ms_per_step": 29.93, "mean_len": 1.95, "accept_rate": 31.5}
+{"task": "code_generation", "prompt_n": 1048, "pp": 958.49, "pred_n": 256, "tg": 86.49, "ms_per_step": 33.89, "mean_len": 2.94, "accept_rate": 43.2}
+Telemetry [mx_64k_np1_dual_t0]: Peak VRAM MI50=2.34 GiB, 7900XT=17.83 GiB (OK) | MI50 max junc/mem=52.0/40.0C (OK) max_pwr=205.0W | 7900XT max junc/mem=74.0/74.0C max_pwr=378.0W
+
+=== [mx_128k_np1_dual_t0] ctx=131072 fast=0-21,23 kv=k8v4 swa_q8=1 single=0 temp=0.0 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{"task": "multi_needle_3depth", "prompt_n": 113859, "pp": 1739.92, "pred_n": 285, "tg": 121.59, "ms_per_step": 44.07, "mean_len": 5.38, "accept_rate": 63.7, "finish_reason": "stop", "content_len": 59, "reasoning_len": 698, "hits": {"a": true, "b": true, "g": true}, "reasoning_hits": {"a": true, "b": true, "g": true}}
+{"task": "high_entropy_summary", "prompt_n": 1022, "pp": 1065.97, "pred_n": 256, "tg": 64.07, "ms_per_step": 32.36, "mean_len": 2.08, "accept_rate": 34.5}
+{"task": "code_generation", "prompt_n": 1058, "pp": 783.49, "pred_n": 256, "tg": 91.93, "ms_per_step": 37.48, "mean_len": 3.46, "accept_rate": 51.3}
+Telemetry [mx_128k_np1_dual_t0]: Peak VRAM MI50=2.34 GiB, 7900XT=18.65 GiB (OK) | MI50 max junc/mem=55.0/46.0C (OK) max_pwr=208.0W | 7900XT max junc/mem=79.0/82.0C max_pwr=352.0W
+
+=== [mx_256k_np1_dual_t0] ctx=262144 fast=0-19,23 kv=k8v4 swa_q8=1 single=0 temp=0.0 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{"task": "multi_needle_3depth", "prompt_n": 229491, "pp": 1204.46, "pred_n": 221, "tg": 101.01, "ms_per_step": 51.86, "mean_len": 5.26, "accept_rate": 64.2, "finish_reason": "stop", "content_len": 59, "reasoning_len": 475, "hits": {"a": true, "b": true, "g": true}, "reasoning_hits": {"a": true, "b": true, "g": true}}
+{"task": "high_entropy_summary", "prompt_n": 1025, "pp": 682.04, "pred_n": 256, "tg": 59.8, "ms_per_step": 40.23, "mean_len": 2.42, "accept_rate": 38.9}
+{"task": "code_generation", "prompt_n": 1061, "pp": 563.14, "pred_n": 256, "tg": 74.64, "ms_per_step": 44.37, "mean_len": 3.32, "accept_rate": 46.3}
+Telemetry [mx_256k_np1_dual_t0]: Peak VRAM MI50=5.00 GiB, 7900XT=18.19 GiB (OK) | MI50 max junc/mem=74.0/56.0C (OK) max_pwr=212.0W | 7900XT max junc/mem=81.0/86.0C max_pwr=421.0W
+NP1_DONE=143

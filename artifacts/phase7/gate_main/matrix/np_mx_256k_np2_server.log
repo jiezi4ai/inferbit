@@ -1,0 +1,18 @@
+0.01.668.505 I srv  llama_server: initializing ...
+0.01.668.516 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.01.669.334 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.671.202 I srv    load_model: loading model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.02.737.101 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.07.148.969 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 5432.91 MiB on device 1: cudaMalloc failed: out of memory
+0.07.148.972 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 5696820608
+0.07.148.973 E graph_reserve: failed to allocate compute buffers
+0.07.148.979 W sched_reserve: compute buffer allocation failed, retrying without pipeline parallelism
+0.07.189.189 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 3861.26 MiB on device 1: cudaMalloc failed: out of memory
+0.07.189.192 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 4048828928
+0.07.189.193 E graph_reserve: failed to allocate compute buffers
+0.07.192.489 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.07.192.493 E cmn  common_init_: failed to create context with model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.07.192.497 E cmn  common_init_: failed to create context with model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.07.192.500 E srv    load_model: failed to create_context with model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.07.192.502 I srv    operator(): operator(): cleaning up before exit...
+0.07.192.858 E srv  server_run_i: exiting due to model loading error

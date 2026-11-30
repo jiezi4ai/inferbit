@@ -375,6 +375,17 @@ PYEOF
   summarize_telemetry "$tag" "$tellog" "$reslog"
 }
 
+run_e2e_np1() {
+  # np=1, t=0 (max-speed) dual-GPU matrix for 64k/128k/256k
+  run_single_case "mx_64k_np1_dual_t0"  "0-21,23" 65536  "k8v4" 1 165000 "0.0" "1" 0
+  run_single_case "mx_128k_np1_dual_t0" "0-21,23" 131072 "k8v4" 1 330000 "0.0" "1" 0
+  run_single_case "mx_256k_np1_dual_t0" "0-19,23" 262144 "k8v4" 1 665000 "0.0" "1" 0
+}
+
+run_e2e_64k_single() {
+  run_single_case "mx_64k_np1_single_t0" "" 65536 "k8v4" 1 165000 "0.0" "1" 1
+}
+
 run_e2e() {
   run_single_case "p66_64k_single_f16swa_t0" ""        65536  "k8v4" 0 165000 "0.0" "1" 1
   run_single_case "p66_64k_single_q8swa_t0"  ""        65536  "k8v4" 1 165000 "0.0" "1" 1
@@ -550,7 +561,9 @@ case "$MODE" in
   e2e)     run_e2e ;;
   np)      run_np ;;
   np_one)  run_np_one ;;
+  e2e_np1) run_e2e_np1 ;;
+  e2e_64k_single) run_e2e_64k_single ;;
   np2_128) run_np_case "128k_d_np2_p65" 2 131072 512 "0-19,23" 0 0; run_np_case "128k_d_np2_p66" 2 131072 512 "0-19,23" 0 1 ;;
   all)     run_gate; run_e2e; run_np ;;
-  *) echo "Usage: $0 [gate|e2e|np|np2_128|all]" >&2; exit 1 ;;
+  *) echo "Usage: $0 [gate|e2e|e2e_np1|np|np_one|np2_128|all]" >&2; exit 1 ;;
 esac

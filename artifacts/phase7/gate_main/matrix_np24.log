@@ -1,0 +1,109 @@
+=== mx_64k_np2 np=2 ctx=65536 fast=0-21,23 ===
+
+=== [NP mx_64k_np2] np=2 ctx=65536 ub=512 fast=0-21,23 single=0 p66_mode=1 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{
+  "np": 2,
+  "mixed_wall_s": 13.292,
+  "mixed_total_prompt": 10388,
+  "mixed_total_pred": 512,
+  "mixed_agg_decode_tps": 64.33,
+  "mixed_avg_slot_tg": 34.61,
+  "pure_wall_s": 6.307,
+  "pure_agg_decode_tps": 94.15,
+  "pure_avg_slot_tg": 49.77,
+  "pure_accept_rate": 33.9
+}
+0.27.106.278 I slot print_timing: id  0 | task 107 |    graphs reused =        156
+0.27.106.278 I slot print_timing: id  0 | task 107 |   graph reallocs =          6    /     0        (same size) / (changed size)
+0.27.701.236 I slot print_timing: id  1 | task 106 |    graphs reused =        173
+0.27.701.237 I slot print_timing: id  1 | task 106 |   graph reallocs =          6    /     0        (same size) / (changed size)
+Telemetry [np_mx_64k_np2]: Peak VRAM MI50=1.93 GiB, 7900XT=18.95 GiB (OK) | MI50 max junc/mem=54.0/46.0C (OK) max_pwr=70.0W | 7900XT max junc/mem=75.0/76.0C max_pwr=300.0W
+=== mx_128k_np2 np=2 ctx=131072 fast=0-19,23 ===
+
+=== [NP mx_128k_np2] np=2 ctx=131072 ub=512 fast=0-19,23 single=0 p66_mode=1 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{
+  "np": 2,
+  "mixed_wall_s": 14.388,
+  "mixed_total_prompt": 10388,
+  "mixed_total_pred": 512,
+  "mixed_agg_decode_tps": 59.68,
+  "mixed_avg_slot_tg": 32.34,
+  "pure_wall_s": 7.227,
+  "pure_agg_decode_tps": 81.11,
+  "pure_avg_slot_tg": 41.13,
+  "pure_accept_rate": 28.8
+}
+0.29.490.084 I slot print_timing: id  0 | task 107 |    graphs reused =        168
+0.29.490.084 I slot print_timing: id  0 | task 107 |   graph reallocs =          6    /     0        (same size) / (changed size)
+0.29.713.427 I slot print_timing: id  1 | task 108 |    graphs reused =        175
+0.29.713.427 I slot print_timing: id  1 | task 108 |   graph reallocs =          6    /     0        (same size) / (changed size)
+Telemetry [np_mx_128k_np2]: Peak VRAM MI50=4.30 GiB, 7900XT=18.88 GiB (OK) | MI50 max junc/mem=63.0/49.0C (OK) max_pwr=142.0W | 7900XT max junc/mem=74.0/78.0C max_pwr=304.0W
+=== mx_64k_np4 np=4 ctx=65536 fast=0-20,23 ===
+
+=== [NP mx_64k_np4] np=4 ctx=65536 ub=512 fast=0-20,23 single=0 p66_mode=1 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{
+  "np": 4,
+  "mixed_wall_s": 24.922,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 61.84,
+  "mixed_avg_slot_tg": 20.57,
+  "pure_wall_s": 10.851,
+  "pure_agg_decode_tps": 111.97,
+  "pure_avg_slot_tg": 30.18,
+  "pure_accept_rate": 31.1
+}
+0.43.175.298 I slot print_timing: id  1 | task 114 |    graphs reused =        149
+0.43.175.298 I slot print_timing: id  1 | task 114 |   graph reallocs =         16    /     0        (same size) / (changed size)
+0.43.870.281 I slot print_timing: id  3 | task 116 |    graphs reused =        168
+0.43.870.282 I slot print_timing: id  3 | task 116 |   graph reallocs =         16    /     0        (same size) / (changed size)
+Telemetry [np_mx_64k_np4]: Peak VRAM MI50=3.10 GiB, 7900XT=19.00 GiB (OVER_REDLINE) | MI50 max junc/mem=62.0/51.0C (OK) max_pwr=205.0W | 7900XT max junc/mem=78.0/80.0C max_pwr=340.0W
+=== mx_128k_np4 np=4 ctx=131072 fast=0-19,23 ===
+
+=== [NP mx_128k_np4] np=4 ctx=131072 ub=512 fast=0-19,23 single=0 p66_mode=1 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+{
+  "np": 4,
+  "mixed_wall_s": 26.089,
+  "mixed_total_prompt": 21229,
+  "mixed_total_pred": 1024,
+  "mixed_agg_decode_tps": 58.66,
+  "mixed_avg_slot_tg": 19.5,
+  "pure_wall_s": 11.554,
+  "pure_agg_decode_tps": 104.51,
+  "pure_avg_slot_tg": 27.58,
+  "pure_accept_rate": 28.8
+}
+0.45.552.407 I slot print_timing: id  0 | task 115 |    graphs reused =        159
+0.45.552.407 I slot print_timing: id  0 | task 115 |   graph reallocs =         15    /     0        (same size) / (changed size)
+0.45.710.258 I slot print_timing: id  3 | task 117 |    graphs reused =        163
+0.45.710.258 I slot print_timing: id  3 | task 117 |   graph reallocs =         15    /     0        (same size) / (changed size)
+Telemetry [np_mx_128k_np4]: Peak VRAM MI50=4.29 GiB, 7900XT=18.80 GiB (OK) | MI50 max junc/mem=68.0/53.0C (OK) max_pwr=211.0W | 7900XT max junc/mem=79.0/82.0C max_pwr=334.0W
+=== mx_256k_np2 (feasibility probe) ===
+
+=== [NP mx_256k_np2] np=2 ctx=262144 ub=512 fast=0-19,23 single=0 p66_mode=1 ===
+telemetry nodes: MI50=/sys/class/drm/card1/device/hwmon/hwmon2/power1_input 7900XT=/sys/class/drm/card2/device/hwmon/hwmon3/power1_average mi50_temp=/sys/class/drm/card1/device/hwmon/hwmon2/temp2_input 7900xt_temp=/sys/class/drm/card2/device/hwmon/hwmon3/temp2_input
+ERROR [np_mx_256k_np2]: llama-server exited prematurely!
+0.01.668.505 I srv  llama_server: initializing ...
+0.01.668.516 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.01.669.334 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.671.202 I srv    load_model: loading model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.02.737.101 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.07.148.969 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 5432.91 MiB on device 1: cudaMalloc failed: out of memory
+0.07.148.972 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 5696820608
+0.07.148.973 E graph_reserve: failed to allocate compute buffers
+0.07.148.979 W sched_reserve: compute buffer allocation failed, retrying without pipeline parallelism
+0.07.189.189 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 3861.26 MiB on device 1: cudaMalloc failed: out of memory
+0.07.189.192 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 4048828928
+0.07.189.193 E graph_reserve: failed to allocate compute buffers
+0.07.192.489 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.07.192.493 E cmn  common_init_: failed to create context with model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.07.192.497 E cmn  common_init_: failed to create context with model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.07.192.500 E srv    load_model: failed to create_context with model '/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf'
+0.07.192.502 I srv    operator(): operator(): cleaning up before exit...
+0.07.192.858 E srv  server_run_i: exiting due to model loading error
+Telemetry [np_mx_256k_np2]: Peak VRAM MI50=3.35 GiB, 7900XT=16.66 GiB (OK) | MI50 max junc/mem=52.0/51.0C (OK) max_pwr=22.0W | 7900XT max junc/mem=57.0/74.0C max_pwr=106.0W
+MATRIX_DONE
