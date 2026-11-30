@@ -670,6 +670,14 @@ llama_model_inkling2::graph::graph(const llm_graph_params & params) : llm_graph_
             cb(inputs[0], "loop_q_inp", il);
         }
 
+        const bool three_norms = (is_swa && messages[0]) || !is_swa;
+        if (three_norms && !mix_row_cont) {
+            // flush pre-norm ops so the three RMS_NORM+MUL pairs form a contiguous subgraph for ink2_rms_norm3_mul
+            for (int j = 0; j < 3; ++j) {
+                ggml_build_forward_expand(gf, inputs[j]);
+            }
+        }
+
         if (is_swa && messages[0]) {
             for (int j = 0; j < 3; ++j) {
                 inputs[j] = build_norm(inputs[j], layer.attn_norm, nullptr, LLM_NORM_RMS, il);
@@ -681,6 +689,12 @@ llama_model_inkling2::graph::graph(const llm_graph_params & params) : llm_graph_
             inputs[0] = build_norm(inputs[0], layer.attn_q_inp_norm, nullptr, LLM_NORM_RMS, il);
             inputs[1] = build_norm(inputs[1], layer.attn_k_inp_norm, nullptr, LLM_NORM_RMS, il);
             inputs[2] = build_norm(inputs[2], layer.attn_v_inp_norm, nullptr, LLM_NORM_RMS, il);
+        }
+
+        if (three_norms && !mix_row_cont) {
+            for (int j = 0; j < 3; ++j) {
+                ggml_build_forward_expand(gf, inputs[j]);
+            }
         }
 
         // self-attention

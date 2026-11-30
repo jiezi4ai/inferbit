@@ -900,7 +900,7 @@ bool ggml_cuda_flash_attn_ext_rdna3_gqa3_supported(int device, const ggml_tensor
 
     static const int max_q = []() {
         const char * e = getenv("GGML_CUDA_INK2_FA_GQA3_REG_MAX_Q");
-        return e ? atoi(e) : 8;
+        return e ? atoi(e) : 16;
     }();
     static const int min_kv = []() {
         const char * e = getenv("GGML_CUDA_INK2_FA_GQA3_REG_MIN_KV");
@@ -958,7 +958,8 @@ static void ggml_cuda_flash_attn_ext_rdna3_gqa3_launch(ggml_backend_cuda_context
     if (split_k == 0) {
         const int id  = ggml_cuda_get_device();
         const int nsm = ggml_cuda_info().devices[id].nsm;
-        const int n_tiles_dst = int(dst->src[1]->ne[2] * dst->src[0]->ne[3]);
+        const int n_q_tiles   = int((dst->src[0]->ne[1] + NQ - 1) / NQ);
+        const int n_tiles_dst = int(n_q_tiles * dst->src[1]->ne[2] * dst->src[0]->ne[3]);
         const int n_kv_tiles  = int((dst->src[1]->ne[1] + 31) / 32);
         if (n_tiles_dst > 0 && n_kv_tiles >= 64) {
             const int target_blocks = nsm * 4;

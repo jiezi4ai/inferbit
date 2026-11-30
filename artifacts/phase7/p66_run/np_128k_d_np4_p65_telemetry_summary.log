@@ -1,0 +1,2 @@
+Telemetry [np_128k_d_np4_p65]: Peak VRAM MI50=4.24 GiB, 7900XT=19.18 GiB (OVER_REDLINE) | MI50 max junc/mem=65.0/51.0C (OK) max_pwr=206.0W | 7900XT max junc/mem=79.0/82.0C max_pwr=369.0W
+Telemetry [np_128k_d_np4_p65]: Peak VRAM MI50=4.27 GiB, 7900XT=19.18 GiB (OVER_REDLINE) | MI50 max junc/mem=64.0/51.0C (OK) max_pwr=203.0W | 7900XT max junc/mem=77.0/82.0C max_pwr=369.0W

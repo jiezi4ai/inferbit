@@ -1,0 +1,30 @@
+{
+  "np": 2,
+  "wall_all_s": 13.071,
+  "total_prompt_tokens": 10388,
+  "total_pred_tokens": 512,
+  "agg_decode_tps": 67.62,
+  "avg_slot_tg": 35.38,
+  "slots": [
+    {
+      "name": "slot0_summary",
+      "wall_s": 12.446,
+      "prompt_n": 5066,
+      "pp": 1046.31,
+      "pred_n": 256,
+      "tg": 33.68,
+      "pred_ms": 7571.2,
+      "accept_rate": 33.3
+    },
+    {
+      "name": "slot1_codegen",
+      "wall_s": 13.07,
+      "prompt_n": 5322,
+      "pp": 1316.34,
+      "pred_n": 256,
+      "tg": 37.07,
+      "pred_ms": 6879.3,
+      "accept_rate": 26.0
+    }
+  ]
+}

@@ -2053,12 +2053,31 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         const int64_t t_draft_entry = adapt_rls_enabled ? ggml_time_us() : 0;
 
         int32_t batch_n_draft = 0;
+        int32_t n_active_drafting = 0;
+        for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
+            if (dparams[seq_id].drafting) {
+                n_active_drafting++;
+            }
+        }
+        static const bool np_sync_draft = []() {
+            const char * e = std::getenv("INKLING2_NP_SYNC_DRAFT");
+            return !(e && e[0] == '0');
+        }();
+        static const int32_t np_max_verify_tokens = []() {
+            const char * e = std::getenv("INKLING2_NP_MAX_VERIFY_TOKENS");
+            return e ? std::atoi(e) : 32;
+        }();
+        const bool np_uniform = (n_active_drafting > 1 && np_sync_draft);
+        const int32_t np_slot_draft_cap = (n_active_drafting > 1 && np_max_verify_tokens > 0)
+            ? std::max<int32_t>(params.n_min, (np_max_verify_tokens / n_active_drafting) - 1)
+            : 0;
+
         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
             auto & dp = dparams[seq_id];
             if (!dp.drafting) {
                 continue;
             }
-            if (adapt_enabled && adapt_cooldown[seq_id] > 0) {
+            if (adapt_enabled && !np_uniform && adapt_cooldown[seq_id] > 0) {
                 adapt_cooldown[seq_id]--;
                 continue;
             }
@@ -2066,8 +2085,11 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             if (dp.n_max > 0) {
                 n_draft = std::min(n_draft, dp.n_max);
             }
+            if (np_slot_draft_cap > 0) {
+                n_draft = std::min(n_draft, np_slot_draft_cap);
+            }
             const int32_t n_draft_cap = n_draft;
-            if (adapt_enabled && adapt_calls[seq_id] >= 6) {
+            if (adapt_enabled && !np_uniform && adapt_calls[seq_id] >= 6) {
                 const float alpha_hat = adapt_ema_hits[seq_id] / std::max(adapt_ema_trials[seq_id], 1e-3f);
                 if (adapt_rls_enabled && adapt_rls[seq_id].updates >= 4) {
                     auto & r = adapt_rls[seq_id];
@@ -2273,8 +2295,10 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             adapt_last_draft[seq_id] = (int32_t) result.size();
             if (adapt_rls_enabled && !result.empty()) {
                 auto & r = adapt_rls[seq_id];
-                r.t_step_beg = t_draft_entry;
-                if (dft_ms > 0.05 && dft_ms < 200.0) {
+                // Under concurrent multi-slot drafting (n_active > 1), elapsed step time reflects
+                // aggregate multi-slot verify latency; skip single-slot RLS update to avoid bias.
+                r.t_step_beg = (n_active_drafting == 1) ? t_draft_entry : 0;
+                if (n_active_drafting == 1 && dft_ms > 0.05 && dft_ms < 200.0) {
                     const double clamped_dft = std::min(3.0 * r.t_dft_ema, dft_ms);
                     r.t_dft_ema += 0.2 * (clamped_dft - r.t_dft_ema);
                 }

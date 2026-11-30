@@ -3960,6 +3960,35 @@ private:
             });
         }
 
+        // For hybrid recurrent-ISWA models (n_rs_seq > 0), split_equal(..., n_keep_tail = n_rs_seq + 1)
+        // serializes multi-slot batches whenever active decoding slots have unequal speculative lengths.
+        // Align all active text-decoding slots to the minimum draft length so they merge into one ubatch.
+        static const bool np_sync_draft = []() {
+            const char * e = std::getenv("INKLING2_NP_SYNC_DRAFT");
+            return !(e && e[0] == '0');
+        }();
+        if (np_sync_draft && generating.size() > 1 && llama_n_rs_seq(ctx_tgt) > 0) {
+            size_t min_draft = SIZE_MAX;
+            bool   all_text  = true;
+            for (const server_slot * sp : generating) {
+                if (!sp->inp_embd.empty()) {
+                    all_text = false;
+                    break;
+                }
+                min_draft = std::min(min_draft, sp->spec_draft.size());
+            }
+            if (all_text && min_draft != SIZE_MAX) {
+                for (server_slot * sp : generating) {
+                    if (sp->spec_draft.size() > min_draft) {
+                        sp->spec_draft.resize(min_draft);
+                    }
+                    if (sp->spec_draft_q.size() > min_draft) {
+                        sp->spec_draft_q.resize(min_draft);
+                    }
+                }
+            }
+        }
+
         // make checkpoints if needed
         iterate(drafting, [&](server_slot & slot) {
             auto & draft = slot.spec_draft;

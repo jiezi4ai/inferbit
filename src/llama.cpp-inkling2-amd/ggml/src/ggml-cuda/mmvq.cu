@@ -1805,7 +1805,7 @@ static __global__ void ink2_moe_mmvq_situ_kernel(
     constexpr int warp_size = ggml_cuda_get_physical_warp_size();
     constexpr vec_dot_q_cuda_t vec_dot_q_cuda = get_vec_dot_q_cuda(type);
 
-    const uint32_t token_idx = threadIdx.y;
+    const uint32_t token_idx = blockIdx.z * blockDim.y + threadIdx.y;
     if (token_idx >= ncols_dst) {
         return;
     }
@@ -1882,7 +1882,12 @@ bool ggml_cuda_ink2_moe_mmvq_situ_supported(
     const int cc = ggml_cuda_info().devices[device].cc;
     const int64_t K = src0->ne[0], M = src0->ne[1], n_experts = src0->ne[2];
     const int64_t n_used = ids->ne[0], n_tokens = src1->ne[2];
-    if (n_tokens < 1 || n_tokens > MMVQ_MAX_BATCH_SIZE || n_tokens > get_mmvq_mmid_max_batch(t, cc)) {
+    static const int max_b_situ = []() {
+        const char * e = getenv("GGML_CUDA_INK2_MOE_SITU_MAX_B");
+        return e ? atoi(e) : 15;
+    }();
+    const int max_b_eff = std::max(get_mmvq_mmid_max_batch(t, cc), max_b_situ);
+    if (n_tokens < 1 || n_tokens > max_b_eff) {
         return false;
     }
     if (K % ggml_blck_size(t) != 0 || K % QK8_1 != 0 || M % 2 != 0 ||
@@ -1936,8 +1941,11 @@ bool ggml_cuda_ink2_moe_mmvq_situ(
         return e ? atoi(e) : 0;
     }();
     const int rpb = (rpb_env == 1 || rpb_env == 2 || rpb_env == 4) ? rpb_env : 2;
-    const dim3 block_nums((uint32_t) ((n_ff + rpb - 1) / rpb), (uint32_t) n_used);
-    const dim3 block_dims((uint32_t) warp_size, (uint32_t) n_tokens);
+    const int max_b_block = std::max(1, get_mmvq_mmid_max_batch(src0->type, ggml_cuda_info().devices[ctx.device].cc));
+    const uint32_t tok_y  = (uint32_t) std::min<int64_t>(n_tokens, max_b_block);
+    const uint32_t grid_z = (uint32_t) ((n_tokens + tok_y - 1) / tok_y);
+    const dim3 block_nums((uint32_t) ((n_ff + rpb - 1) / rpb), (uint32_t) n_used, grid_z);
+    const dim3 block_dims((uint32_t) warp_size, tok_y);
     const ggml_cuda_kernel_launch_params lp = ggml_cuda_kernel_launch_params(block_nums, block_dims, 0, stream);
 
     const float * x_scale_d = x_scale ? (const float *) x_scale->data : nullptr;

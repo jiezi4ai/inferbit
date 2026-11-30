@@ -5913,6 +5913,79 @@ static int ggml_cuda_ink2_try_q8_group(ggml_backend_cuda_context * cuda_ctx, ggm
 
 static int ggml_cuda_ink2_try_fuse(ggml_backend_cuda_context * cuda_ctx, ggml_cgraph * cgraph, const int i) {
     const ggml_op op = cgraph->nodes[i]->op;
+    if (op == GGML_OP_RMS_NORM) {
+        static const bool fuse_v2 = []() {
+            const char * e = getenv("GGML_CUDA_INK2_FUSE_V2");
+            return !(e && e[0] == '0');
+        }();
+        if (fuse_v2 && i + 5 < cgraph->n_nodes) {
+            static const std::initializer_list<enum ggml_op> rms3_ops = {
+                GGML_OP_RMS_NORM, GGML_OP_MUL,
+                GGML_OP_RMS_NORM, GGML_OP_MUL,
+                GGML_OP_RMS_NORM, GGML_OP_MUL,
+            };
+            if (ggml_can_fuse_subgraph(cgraph, i, rms3_ops, { i + 1, i + 3, i + 5 })) {
+                const ggml_tensor * xs[3];
+                const ggml_tensor * ws[3];
+                ggml_tensor *       ds[3];
+                float eps0 = 0.0f;
+                memcpy(&eps0, cgraph->nodes[i]->op_params, sizeof(float));
+                const int64_t ncols0 = cgraph->nodes[i]->ne[0];
+                const int64_t nrows0 = ggml_nrows(cgraph->nodes[i]);
+                bool ok = (ncols0 % 4 == 0 && nrows0 > 0);
+                for (int b = 0; b < 3 && ok; ++b) {
+                    const ggml_tensor * rn = cgraph->nodes[i + 2 * b];
+                    ggml_tensor *       ml = cgraph->nodes[i + 2 * b + 1];
+                    float eps_b = 0.0f;
+                    memcpy(&eps_b, rn->op_params, sizeof(float));
+                    const ggml_tensor * x = rn->src[0];
+                    const ggml_tensor * w = (ml->src[0] == rn) ? ml->src[1] : ((ml->src[1] == rn) ? ml->src[0] : nullptr);
+                    ok = w != nullptr && eps_b == eps0 &&
+                         x->type == GGML_TYPE_F32 && w->type == GGML_TYPE_F32 && ml->type == GGML_TYPE_F32 &&
+                         ggml_is_contiguous(x) && ggml_is_contiguous(w) && ggml_is_contiguous(ml) &&
+                         x->ne[0] == ncols0 && ggml_nrows(x) == nrows0 &&
+                         ml->ne[0] == ncols0 && ggml_nrows(ml) == nrows0 &&
+                         w->ne[0] == ncols0 && ggml_nrows(w) == 1 &&
+                         ((uintptr_t) x->data % 16) == 0 && ((uintptr_t) w->data % 16) == 0 && ((uintptr_t) ml->data % 16) == 0;
+                    xs[b] = x;
+                    ws[b] = w;
+                    ds[b] = ml;
+                }
+                if (ok) {
+                    // Exact pointer-safe alias check: allow same-pointer in-place ds[b]==xs[b] in parallel mode,
+                    // and same-pointer earlier-input reuse ds[b]==xs[b2] (b2 < b) in sequential-per-row mode.
+                    const auto alias = [](const ggml_tensor * a, const ggml_tensor * b) {
+                        const char * a0 = (const char *) a->data;
+                        const char * b0 = (const char *) b->data;
+                        return a0 < b0 + ggml_nbytes(b) && b0 < a0 + ggml_nbytes(a);
+                    };
+                    bool need_seq = false;
+                    for (int b = 0; b < 3 && ok; ++b) {
+                        for (int b2 = 0; b2 < 3 && ok; ++b2) {
+                            if (b != b2 && alias(ds[b], ds[b2])) {
+                                ok = false;
+                            }
+                            if (alias(ds[b], ws[b2])) {
+                                ok = false;
+                            }
+                            if (alias(ds[b], xs[b2])) {
+                                if (ds[b]->data != xs[b2]->data || b2 > b) {
+                                    ok = false;
+                                } else if (b2 < b) {
+                                    need_seq = true;
+                                }
+                            }
+                        }
+                    }
+                    if (ok) {
+                        ggml_cuda_op_ink2_rms_norm3_mul(*cuda_ctx, xs, ws, ds, eps0, need_seq);
+                        return 5;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
     if (op == GGML_OP_MUL_MAT) {
         return ggml_cuda_ink2_try_q8_group(cuda_ctx, cgraph, i);
     }

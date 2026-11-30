@@ -4,8 +4,25 @@
 
 // wide FWHT blocks use one row per thread block with this many threads
 #define GGML_CUDA_FWHT_BLOCK_NT 256
+#ifndef GGML_HIP_SWIZZLE_SWAP4
+#define GGML_HIP_SWIZZLE_SWAP4 0x101F // lane ^ 4 within 32-lane group
+#endif
 
-template <int N, typename T>
+template <int H, int WARP_SZ, bool USE_DPP>
+static __device__ __forceinline__ float fwht_shfl_xor(const float val) {
+#if defined(GGML_USE_HIP)
+    if constexpr (USE_DPP && H <= 16 && WARP_SZ <= ggml_cuda_get_physical_warp_size()) {
+        if constexpr (H == 1)  { return ggml_hip_dpp_update<GGML_HIP_DPP_QUAD_PERM_1032>(val); }
+        if constexpr (H == 2)  { return ggml_hip_dpp_update<GGML_HIP_DPP_QUAD_PERM_2301>(val); }
+        if constexpr (H == 4)  { return ggml_hip_swizzle<GGML_HIP_SWIZZLE_SWAP4>(val); }
+        if constexpr (H == 8)  { return ggml_hip_dpp_update<GGML_HIP_DPP_ROW_ROR_8>(val); }
+        if constexpr (H == 16) { return ggml_hip_swizzle<GGML_HIP_SWIZZLE_SWAP16>(val); }
+    }
+#endif // defined(GGML_USE_HIP)
+    return ggml_cuda_shfl_xor(val, H, WARP_SZ);
+}
+
+template <int N, typename T, bool USE_DPP = true>
 __launch_bounds__(4*ggml_cuda_get_physical_warp_size(), 1)
 __global__ void fwht_cuda(const T * src, float * dst, const int64_t n_rows, const float scale) {
     constexpr int warp_size = ggml_cuda_get_physical_warp_size();
@@ -29,16 +46,23 @@ __global__ void fwht_cuda(const T * src, float * dst, const int64_t n_rows, cons
         reg[i] = ggml_cuda_cast<float>(src[i * warp_size + lane]) * scale;
     }
 
+    auto butterfly_stage = [&](auto h_tag) {
+        constexpr int h = decltype(h_tag)::value;
+        if constexpr (h < warp_size) {
 #pragma unroll
-    for (int h = 1; h < warp_size; h *= 2) {
-#pragma unroll
-        for (int j = 0; j < el_w; j++) {
-            const float val  = reg[j];
-            const float val2 = ggml_cuda_shfl_xor(val, h, warp_size);
-
-            reg[j] = (lane & h) == 0 ? val + val2 : val2 - val;
+            for (int j = 0; j < el_w; j++) {
+                const float val  = reg[j];
+                const float val2 = fwht_shfl_xor<h, warp_size, USE_DPP>(val);
+                reg[j] = (lane & h) == 0 ? val + val2 : val2 - val;
+            }
         }
-    }
+    };
+    butterfly_stage(std::integral_constant<int,  1>{});
+    butterfly_stage(std::integral_constant<int,  2>{});
+    butterfly_stage(std::integral_constant<int,  4>{});
+    butterfly_stage(std::integral_constant<int,  8>{});
+    butterfly_stage(std::integral_constant<int, 16>{});
+    butterfly_stage(std::integral_constant<int, 32>{});
 
 #pragma unroll
     for (int h = warp_size; h < N; h *= 2) {
@@ -65,7 +89,7 @@ __global__ void fwht_cuda(const T * src, float * dst, const int64_t n_rows, cons
 // Wide blocks: one row per thread block instead of per warp, so each thread keeps N/NT
 // values rather than N/32. Stages below the warp width still shuffle, those up to the
 // block width go through shared memory, and the rest stay in registers.
-template <int N, int NT, typename T>
+template <int N, int NT, typename T, bool USE_DPP = true>
 __launch_bounds__(NT, 1)
 __global__ void fwht_cuda_block(const T * src, float * dst, const int64_t n_rows, const float scale) {
     constexpr int warp_size = ggml_cuda_get_physical_warp_size();
@@ -94,15 +118,23 @@ __global__ void fwht_cuda_block(const T * src, float * dst, const int64_t n_rows
     }
 
     // stages within a warp: partner differs in the lane bits
+    auto butterfly_stage = [&](auto h_tag) {
+        constexpr int h = decltype(h_tag)::value;
+        if constexpr (h < warp_size) {
 #pragma unroll
-    for (int h = 1; h < warp_size; h *= 2) {
-#pragma unroll
-        for (int j = 0; j < NE; j++) {
-            const float val  = reg[j];
-            const float val2 = ggml_cuda_shfl_xor(val, h, warp_size);
-            reg[j] = (lane & h) == 0 ? val + val2 : val2 - val;
+            for (int j = 0; j < NE; j++) {
+                const float val  = reg[j];
+                const float val2 = fwht_shfl_xor<h, warp_size, USE_DPP>(val);
+                reg[j] = (lane & h) == 0 ? val + val2 : val2 - val;
+            }
         }
-    }
+    };
+    butterfly_stage(std::integral_constant<int,  1>{});
+    butterfly_stage(std::integral_constant<int,  2>{});
+    butterfly_stage(std::integral_constant<int,  4>{});
+    butterfly_stage(std::integral_constant<int,  8>{});
+    butterfly_stage(std::integral_constant<int, 16>{});
+    butterfly_stage(std::integral_constant<int, 32>{});
 
     // stages across warps: partner differs in the thread-index bits above the lane
 #pragma unroll
@@ -163,19 +195,27 @@ static bool ggml_cuda_op_fwht_impl(ggml_backend_cuda_context & ctx, const ggml_t
         ggml_cuda_kernel_launch_params(grid_dims, block_dims, 0, stream);
 
     const float scale = 1 / sqrtf(n);
+    static const bool use_dpp = []() {
+        const char * e = getenv("GGML_CUDA_INK2_FWHT_DPP");
+        return !(e && e[0] == '0');
+    }();
 
     switch (n) {
         case 64:
-            ggml_cuda_kernel_launch(fwht_cuda<64, T>, launch_params, src_d, dst_d, rows, scale);
+            if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda<64, T, true>,  launch_params, src_d, dst_d, rows, scale); }
+            else         { ggml_cuda_kernel_launch(fwht_cuda<64, T, false>, launch_params, src_d, dst_d, rows, scale); }
             return true;
         case 128:
-            ggml_cuda_kernel_launch(fwht_cuda<128, T>, launch_params, src_d, dst_d, rows, scale);
+            if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda<128, T, true>,  launch_params, src_d, dst_d, rows, scale); }
+            else         { ggml_cuda_kernel_launch(fwht_cuda<128, T, false>, launch_params, src_d, dst_d, rows, scale); }
             return true;
         case 256:
-            ggml_cuda_kernel_launch(fwht_cuda<256, T>, launch_params, src_d, dst_d, rows, scale);
+            if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda<256, T, true>,  launch_params, src_d, dst_d, rows, scale); }
+            else         { ggml_cuda_kernel_launch(fwht_cuda<256, T, false>, launch_params, src_d, dst_d, rows, scale); }
             return true;
         case 512:
-            ggml_cuda_kernel_launch(fwht_cuda<512, T>, launch_params, src_d, dst_d, rows, scale);
+            if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda<512, T, true>,  launch_params, src_d, dst_d, rows, scale); }
+            else         { ggml_cuda_kernel_launch(fwht_cuda<512, T, false>, launch_params, src_d, dst_d, rows, scale); }
             return true;
         default:
             break;
@@ -192,18 +232,22 @@ static bool ggml_cuda_op_fwht_impl(ggml_backend_cuda_context & ctx, const ggml_t
 
         switch (n) {
             case 1024:
-                ggml_cuda_kernel_launch(fwht_cuda_block<1024, nt, T>, launch_params_w, src_d, dst_d, rows, scale);
+                if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda_block<1024, nt, T, true>,  launch_params_w, src_d, dst_d, rows, scale); }
+                else         { ggml_cuda_kernel_launch(fwht_cuda_block<1024, nt, T, false>, launch_params_w, src_d, dst_d, rows, scale); }
                 return true;
             case 2048:
-                ggml_cuda_kernel_launch(fwht_cuda_block<2048, nt, T>, launch_params_w, src_d, dst_d, rows, scale);
+                if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda_block<2048, nt, T, true>,  launch_params_w, src_d, dst_d, rows, scale); }
+                else         { ggml_cuda_kernel_launch(fwht_cuda_block<2048, nt, T, false>, launch_params_w, src_d, dst_d, rows, scale); }
                 return true;
             case 4096:
-                ggml_cuda_kernel_launch(fwht_cuda_block<4096, nt, T>, launch_params_w, src_d, dst_d, rows, scale);
+                if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda_block<4096, nt, T, true>,  launch_params_w, src_d, dst_d, rows, scale); }
+                else         { ggml_cuda_kernel_launch(fwht_cuda_block<4096, nt, T, false>, launch_params_w, src_d, dst_d, rows, scale); }
                 return true;
 #if !defined(GGML_USE_MUSA)
             // 32 KB of shared memory, above the MUSA limit; falls back there
             case 8192:
-                ggml_cuda_kernel_launch(fwht_cuda_block<8192, nt, T>, launch_params_w, src_d, dst_d, rows, scale);
+                if (use_dpp) { ggml_cuda_kernel_launch(fwht_cuda_block<8192, nt, T, true>,  launch_params_w, src_d, dst_d, rows, scale); }
+                else         { ggml_cuda_kernel_launch(fwht_cuda_block<8192, nt, T, false>, launch_params_w, src_d, dst_d, rows, scale); }
                 return true;
 #endif // !defined(GGML_USE_MUSA)
             default:

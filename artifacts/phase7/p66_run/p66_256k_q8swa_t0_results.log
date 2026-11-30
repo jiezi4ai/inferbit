@@ -1,0 +1,4 @@
+{"task": "multi_needle_3depth", "prompt_n": 229491, "pp": 1202.81, "pred_n": 326, "tg": 95.88, "ms_per_step": 50.59, "mean_len": 4.87, "accept_rate": 57.2, "hits": {"a": true, "b": true, "g": true}}
+{"task": "high_entropy_summary", "prompt_n": 1025, "pp": 703.51, "pred_n": 256, "tg": 62.54, "ms_per_step": 44.32, "mean_len": 2.78, "accept_rate": 37.9}
+{"task": "code_generation", "prompt_n": 1061, "pp": 577.6, "pred_n": 256, "tg": 74.98, "ms_per_step": 43.05, "mean_len": 3.24, "accept_rate": 47.3}
+Telemetry [p66_256k_q8swa_t0]: Peak VRAM MI50=5.00 GiB, 7900XT=18.19 GiB (OK) | MI50 max junc/mem=76.0/59.0C (OK) max_pwr=211.0W | 7900XT max junc/mem=81.0/88.0C max_pwr=393.0W

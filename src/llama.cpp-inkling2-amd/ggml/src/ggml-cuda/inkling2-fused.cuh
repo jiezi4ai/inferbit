@@ -119,3 +119,9 @@ bool ggml_cuda_ink2_moe_f16_supported(int device, const ggml_tensor * src0, cons
         const ggml_tensor * dst, const ggml_tensor * x_scale, bool situ);
 bool ggml_cuda_ink2_moe_f16(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, const ggml_tensor * ids,
         ggml_tensor * dst, const ggml_tensor * x_scale, const float * situ = nullptr);
+
+// 3-way batched RMSNorm + scale MUL for Inkling-2 multi-input attention blocks (inputs[0..2]).
+// Fuses 3 consecutive (RMS_NORM, MUL) pairs (6 nodes) into 1 launch; single-pass register-cached for ncols == 2048.
+void ggml_cuda_op_ink2_rms_norm3_mul(ggml_backend_cuda_context & ctx,
+        const ggml_tensor * const x[3], const ggml_tensor * const w[3], ggml_tensor * const dst[3], float eps,
+        bool seq_branches = false);

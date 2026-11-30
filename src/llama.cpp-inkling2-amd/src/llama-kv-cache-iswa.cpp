@@ -121,6 +121,19 @@ llama_kv_cache_iswa::llama_kv_cache_iswa(
         }
     }
 
+    ggml_type type_k_swa = type_k;
+    ggml_type type_v_swa = type_v;
+    if (const char * e_swa = std::getenv("INKLING2_SWA_KV_Q8"); e_swa && e_swa[0] != '\0' && e_swa[0] != '0') {
+        if (v_trans) {
+            LLAMA_LOG_WARN("%s: INKLING2_SWA_KV_Q8=%s ignored because V cache is transposed (enable -fa 1)\n", __func__, e_swa);
+        } else {
+            type_k_swa = GGML_TYPE_Q8_0;
+            type_v_swa = GGML_TYPE_Q8_0;
+            LLAMA_LOG_INFO("%s: INKLING2_SWA_KV_Q8=%s -> SWA KV using %s/%s\n",
+                    __func__, e_swa, ggml_type_name(type_k_swa), ggml_type_name(type_v_swa));
+        }
+    }
+
     kv_base = std::make_unique<llama_kv_cache>(
             model, no_alloc, hparams, type_k_base, type_v_base,
             v_trans, offload, unified, size_base, n_seq_max,
@@ -129,7 +142,7 @@ llama_kv_cache_iswa::llama_kv_cache_iswa(
     LLAMA_LOG_INFO("%s: creating     SWA KV cache, size = %u cells\n", __func__, size_swa);
 
     kv_swa = std::make_unique<llama_kv_cache>(
-            model, no_alloc, hparams, type_k, type_v,
+            model, no_alloc, hparams, type_k_swa, type_v_swa,
             v_trans, offload, unified, size_swa, n_seq_max,
             hparams.n_swa, hparams.swa_type, mem_other_swa, filter_swa, reuse, share);
 }

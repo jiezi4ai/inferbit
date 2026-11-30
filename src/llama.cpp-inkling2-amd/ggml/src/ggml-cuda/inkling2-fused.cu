@@ -1870,7 +1870,7 @@ static __global__ void __launch_bounds__(INK2_MOE_NT, 2) ink2_moe_f16(
 
 bool ggml_cuda_ink2_moe_f16_supported(const int device, const ggml_tensor * src0, const ggml_tensor * src1, const ggml_tensor * ids,
         const ggml_tensor * dst, const ggml_tensor * x_scale, const bool situ) {
-    static const int min_tokens = []() { const char * e = getenv("GGML_CUDA_INK2_MOE_F16"); return e ? atoi(e) : 32; }();
+    static const int min_tokens = []() { const char * e = getenv("GGML_CUDA_INK2_MOE_F16"); return e ? atoi(e) : 16; }();
     // GGML_CUDA_INK2_MOE_F16_Q = minimum number of tokens for the Q8_0 / Q5_K experts (default 256: from there on faster than
     // MMQ, equal for Q5_K at 256), 0 keeps them on MMQ
     static const int min_tokens_q = []() { const char * e = getenv("GGML_CUDA_INK2_MOE_F16_Q"); return e ? atoi(e) : 256; }();
@@ -1955,4 +1955,113 @@ bool ggml_cuda_ink2_moe_f16(ggml_backend_cuda_context & ctx, const ggml_tensor *
     }
     CUDA_CHECK(cudaGetLastError());
     return true;
+}
+
+// 3-way batched RMSNorm + weight MUL (Phase 6.6-B1): collapses 3 adjacent (RMS_NORM, MUL) pairs into 1 launch.
+// For ncols == 2048 (Inkling-2-Mini n_embd), each of 256 threads holds 2 float4 in registers (single-pass read).
+struct ink2_rms_norm3_args {
+    const float * x[3];
+    const float * w[3];
+    float *       dst[3];
+};
+
+template <bool SEQ>
+__launch_bounds__(256, 2)
+static __global__ void ink2_rms_norm3_mul_kernel(
+        const ink2_rms_norm3_args args, const int ncols, const float eps) {
+    constexpr int warp_size = ggml_cuda_get_physical_warp_size();
+    constexpr int nwarps    = 256 / warp_size;
+    __shared__ float smem[8];
+
+    const int row     = (int) blockIdx.x;
+    const int tid     = (int) threadIdx.x;
+    const int lane    = tid & (warp_size - 1);
+    const int wid     = tid / warp_size;
+    const int ncols4  = ncols >> 2;
+    const int b_start = SEQ ? 0 : (int) blockIdx.y;
+    const int b_end   = SEQ ? 3 : b_start + 1;
+
+    for (int branch = b_start; branch < b_end; ++branch) {
+        const float4 * x4   = reinterpret_cast<const float4 *>(args.x[branch]   + (int64_t) row * ncols);
+        const float4 * __restrict__ w4 = reinterpret_cast<const float4 *>(args.w[branch]);
+        float4 *       dst4 = reinterpret_cast<float4 *>(args.dst[branch] + (int64_t) row * ncols);
+
+        if (ncols == 2048) {
+            const float4 v0 = x4[tid];
+            const float4 v1 = x4[tid + 256];
+            float sum = v0.x * v0.x + v0.y * v0.y + v0.z * v0.z + v0.w * v0.w
+                      + v1.x * v1.x + v1.y * v1.y + v1.z * v1.z + v1.w * v1.w;
+            sum = warp_reduce_sum<warp_size, true>(sum);
+            if (lane == 0) {
+                smem[wid] = sum;
+            }
+            __syncthreads();
+            if (wid == 0) {
+                float ws = (lane < nwarps) ? smem[lane] : 0.0f;
+                ws = warp_reduce_sum<warp_size, true>(ws);
+                if (lane == 0) {
+                    smem[0] = rsqrtf(ws / 2048.0f + eps);
+                }
+            }
+            __syncthreads();
+            const float inv = smem[0];
+            const float4 w0 = w4[tid];
+            const float4 w1 = w4[tid + 256];
+            dst4[tid]       = make_float4(v0.x * inv * w0.x, v0.y * inv * w0.y, v0.z * inv * w0.z, v0.w * inv * w0.w);
+            dst4[tid + 256] = make_float4(v1.x * inv * w1.x, v1.y * inv * w1.y, v1.z * inv * w1.z, v1.w * inv * w1.w);
+        } else {
+            float sum = 0.0f;
+            for (int j = tid; j < ncols4; j += 256) {
+                const float4 v = x4[j];
+                sum += v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w;
+            }
+            sum = warp_reduce_sum<warp_size, true>(sum);
+            if (lane == 0) {
+                smem[wid] = sum;
+            }
+            __syncthreads();
+            if (wid == 0) {
+                float ws = (lane < nwarps) ? smem[lane] : 0.0f;
+                ws = warp_reduce_sum<warp_size, true>(ws);
+                if (lane == 0) {
+                    smem[0] = rsqrtf(ws / (float) ncols + eps);
+                }
+            }
+            __syncthreads();
+            const float inv = smem[0];
+            for (int j = tid; j < ncols4; j += 256) {
+                const float4 v = x4[j];
+                const float4 w = w4[j];
+                dst4[j] = make_float4(v.x * inv * w.x, v.y * inv * w.y, v.z * inv * w.z, v.w * inv * w.w);
+            }
+        }
+        if constexpr (SEQ) {
+            if (branch + 1 < b_end) {
+                __syncthreads();
+            }
+        }
+    }
+}
+
+void ggml_cuda_op_ink2_rms_norm3_mul(ggml_backend_cuda_context & ctx,
+        const ggml_tensor * const x[3], const ggml_tensor * const w[3], ggml_tensor * const dst[3], const float eps,
+        const bool seq_branches) {
+    const int ncols = (int) x[0]->ne[0];
+    const int nrows = (int) ggml_nrows(x[0]);
+    GGML_ASSERT(ncols % 4 == 0 && nrows > 0);
+    ink2_rms_norm3_args args;
+    for (int b = 0; b < 3; ++b) {
+        args.x[b]   = (const float *) x[b]->data;
+        args.w[b]   = (const float *) w[b]->data;
+        args.dst[b] = (float *)       dst[b]->data;
+    }
+    const dim3 block(256, 1, 1);
+    if (seq_branches) {
+        const dim3 grid((uint32_t) nrows, 1, 1);
+        ink2_rms_norm3_mul_kernel<true><<<grid, block, 0, ctx.stream()>>>(args, ncols, eps);
+    } else {
+        const dim3 grid((uint32_t) nrows, 3, 1);
+        ink2_rms_norm3_mul_kernel<false><<<grid, block, 0, ctx.stream()>>>(args, ncols, eps);
+    }
+    CUDA_CHECK(cudaGetLastError());
 }

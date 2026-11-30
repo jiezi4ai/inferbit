@@ -1,0 +1,56 @@
+{
+  "np": 2,
+  "mixed_wall_s": 13.365,
+  "mixed_total_prompt": 10388,
+  "mixed_total_pred": 512,
+  "mixed_agg_decode_tps": 65.14,
+  "mixed_avg_slot_tg": 34.49,
+  "pure_wall_s": 7.29,
+  "pure_agg_decode_tps": 79.45,
+  "pure_avg_slot_tg": 41.41,
+  "pure_accept_rate": 25.5,
+  "slots": [
+    {
+      "name": "slot0_summary",
+      "wall_s": 12.989,
+      "prompt_n": 5066,
+      "pp": 994.98,
+      "pred_n": 256,
+      "tg": 32.44,
+      "pred_ms": 7859.9,
+      "accept_rate": 25.1
+    },
+    {
+      "name": "slot1_codegen",
+      "wall_s": 13.363,
+      "prompt_n": 5322,
+      "pp": 1314.84,
+      "pred_n": 256,
+      "tg": 36.55,
+      "pred_ms": 6976.3,
+      "accept_rate": 22.9
+    }
+  ],
+  "pure_slots": [
+    {
+      "name": "pure_slot0",
+      "wall_s": 6.741,
+      "prompt_n": 391,
+      "pp": 583.07,
+      "pred_n": 256,
+      "tg": 43.24,
+      "pred_ms": 5896.9,
+      "accept_rate": 28.1
+    },
+    {
+      "name": "pure_slot1",
+      "wall_s": 7.289,
+      "prompt_n": 379,
+      "pp": 565.01,
+      "pred_n": 256,
+      "tg": 39.57,
+      "pred_ms": 6444.4,
+      "accept_rate": 22.8
+    }
+  ]
+}
