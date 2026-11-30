@@ -60,6 +60,7 @@ flowchart LR
 - **自动化基准脚本**：`scripts/benchmarks/phase2/` ~ `scripts/benchmarks/phase7/`（含 [p65_verify_and_bench.sh](../scripts/benchmarks/phase7/p65_verify_and_bench.sh)、[p66_verify_and_bench.sh](../scripts/benchmarks/phase7/p66_verify_and_bench.sh)）
 - **质量门禁与单元测试**：[inferbit_quality_gate.py](../scripts/benchmarks/inferbit_quality_gate.py)、[test_inferbit_quality_gate.py](../tests/test_inferbit_quality_gate.py)
 - **原始日志与指标**：`artifacts/phase2/` ~ `artifacts/phase7/`（含 `p65_run/`、`p66_run/`、`llama-bench` 输出、ISA 审计、VRAM/温度遥测、KLD 对比、TTFT A/B 与 `-np 2/4` JSON）
+- **并发矩阵实测（64k/128k/256k × `-np 1/2/4`）**：[矩阵报告](Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.5_6.6_64k_128k_256k_并发矩阵实测报告_2026-11-30.md)、`artifacts/phase7/gate_main/matrix/`（含 5 Hz `pw_*.csv`：功耗/`sclk`/`gpu_busy_percent`/显存）
 - **历史早期脚本**：`scripts/legacy/`（Phase 1–2 原型补丁与监控脚本）
 - **核心工具脚本**：
   - [build_native_fp4_q8_gguf.py](../scripts/build_native_fp4_q8_gguf.py)：合成 `NativeFP4-Q8` 混合权重（含原子写入与校验）
