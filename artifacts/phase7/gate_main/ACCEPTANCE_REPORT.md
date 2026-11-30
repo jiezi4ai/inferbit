@@ -1,6 +1,6 @@
 # Phase 6.5 / 6.6 实机验收汇总（v2，2026-11-30）
 
-> **正式报告（含完整分析与勘误）**：[docs/...终版门禁复验与投机确定性归因报告](../docs/Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.5_6.6_终版门禁复验与投机确定性归因报告_2026-11-30.md)  
+> **正式报告（含完整分析与勘误）**：[docs/...终版门禁复验与投机确定性归因报告](../../../docs/Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.5_6.6_终版门禁复验与投机确定性归因报告_2026-11-30.md)  
 > **仓库**：`inferbit` @ `e88d4ba`　**设备**：MI50 32GB (gfx906) + RX 7900 XT 20GB (gfx1100)　**功耗墙**：195 W / 270 W  
 > **原始日志**：`artifacts/phase7/gate_main/*.log`、`artifacts/phase7/{p65_run,p66_run}/*`
 
@@ -29,3 +29,17 @@
 2. 跨路径一致性改为 logit-margin 判据，并记录 `Q=1`/`Q=2` 的 GQA3 Split-K、far-mode、MoE 分派差异。
 3. `gate` NMSE 增加绝对误差输出，确认 `T>1` 的 `3.9e-5` 是否为良性。
 4. 统一 p65/p66 的 KLD 金标口径后，再做跨版本比较。
+
+## 外部评审意见核实（二审）
+
+| 评审点 | 结论 | 证据位置 |
+| :--- | :---: | :--- |
+| ① 漂移不是 `dft_ms`/`atomicAdd` | **排除成立**，替代假设（DFlash2 状态/rocBLAS Split-K/HIP Graph）未获支持 | 报告 §4.5、§9.2；`exp_determinism_nmse.log`、`exp_mt_determinism2.log`、`exp_warmup.log` |
+| ② `gate` NMSE 异常 | **成立**，但“7 个数量级”属跨口径；与 `FUSE_V2`/`GATE_MT` 无关，仅 `T>1` | 报告 §3.2、§9.3；`nmse_*.log` |
+| ③ `rewind` 前缀级竞态 | **未复现**（3/3 逐字一致，`cache_n=17520`） | 报告 §5.2、§9.4；`probe_rewind.json` |
+| ④ KLD 跨口径 | **成立**，p66 已改对称金标 | 报告 §3.1、§9.5 |
+| ⑤ `p95` 与 `np4` 掉速 | **一半成立**：峰值真实，`p95` 为采样混叠，`np4` 由接受率驱动 | 报告 §6.1/6.2、§9.6；`pw_np4_rep*.csv` |
+| ⑥ 两层门禁 | **已采纳** | 报告 §7.2、§9.7 |
+
+> 完整逐条答复与实验矩阵见正式报告 [第九章](../../../docs/Inkling-2-Mini_Dual-AMD-Lab_阶段六Phase6.5_6.6_终版门禁复验与投机确定性归因报告_2026-11-30.md)。
+
