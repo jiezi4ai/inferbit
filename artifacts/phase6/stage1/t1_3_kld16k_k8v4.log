@@ -1,0 +1,51 @@
+0.18.312.377 I cmn          init: llama threadpool init, n_threads = 8
+0.18.533.592 I 
+0.18.533.655 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.20.128.704 I kl_divergence: computing over 3 chunks, n_ctx=16384, batch_size=2048, n_seq=1
+0.40.354.421 I kl_divergence: 20.23 seconds per pass - ETA 1.00 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+   1       2.7270 ±    0.0618       0.00217 ±    0.00164       0.00694 ±    0.00036     2.584 ±  0.136 %    97.497 ±  0.173 %
+   2       2.1509 ±    0.0302       0.00139 ±    0.00101       0.00558 ±    0.00020     2.406 ±  0.085 %    98.041 ±  0.108 %
+   3       2.0090 ±    0.0217       0.00106 ±    0.00083       0.00570 ±    0.00018     2.413 ±  0.064 %    98.059 ±  0.088 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   2.008990 ±   0.021667
+Mean PPL(base)                :   2.006852 ±   0.021628
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.70%
+Mean ln(PPL(Q)/PPL(base))     :   0.001065 ±   0.000834
+Mean PPL(Q)/PPL(base)         :   1.001065 ±   0.000835
+Mean PPL(Q)-PPL(base)         :   0.002138 ±   0.001676
+
+====== KL divergence statistics ======
+Mean    KLD:   0.005699 ±   0.000179
+Maximum KLD:   2.176147
+99.9%   KLD:   0.329247
+99.0%   KLD:   0.075756
+95.0%   KLD:   0.025573
+90.0%   KLD:   0.013707
+Median  KLD:   0.000145
+10.0%   KLD:   0.000000
+ 5.0%   KLD:   0.000000
+ 1.0%   KLD:  -0.000001
+ 0.1%   KLD:  -0.000003
+Minimum KLD:  -0.000026
+
+====== Token probability statistics ======
+Mean    Δp: -0.036 ± 0.015 %
+Maximum Δp: 38.579%
+99.9%   Δp: 17.031%
+99.0%   Δp:  7.208%
+95.0%   Δp:  2.501%
+90.0%   Δp:  0.987%
+75.0%   Δp:  0.032%
+Median  Δp:  0.000%
+25.0%   Δp: -0.039%
+10.0%   Δp: -1.053%
+ 5.0%   Δp: -2.613%
+ 1.0%   Δp: -7.805%
+ 0.1%   Δp: -21.372%
+Minimum Δp: -52.071%
+RMS Δp    :  2.413 ± 0.064 %
+Same top p: 98.059 ± 0.088 %
+

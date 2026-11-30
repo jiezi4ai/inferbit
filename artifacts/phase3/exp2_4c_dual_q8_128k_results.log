@@ -1,0 +1,2 @@
+[Dual_Q8_128k] 100k_needle: prompt_n=100096 pp=807.43 tok/s TTFT=123.97s | pred_n=128 tg=39.92 tok/s | needle_hit=False | reply='In distributed systems engineering, consensus protocols such as Paxos and Raft ensure fault-tolerant state machine replication across asynchronous network parti'
+Dual_Q8_128k Peak VRAM: MI50=25.63 GiB (27524661248 B), 7900XT=18.81 GiB (20193230848 B)

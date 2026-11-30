@@ -1,0 +1,27 @@
+0.01.674.215 I srv  llama_server: initializing ...
+0.01.674.226 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.01.675.067 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.676.905 I srv    load_model: loading model '/path/to/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf'
+0.09.600.286 I cmn          init: llama threadpool init, n_threads = 8
+0.09.798.433 I common_speculative_init_result: loading draft model '/path/to/models/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf'
+0.10.387.277 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.10.387.302 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.10.387.302 I common_speculative_impl_draft_dflash: - n_max=7, n_min=0, p_min=0.00
+0.10.387.303 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=200056, n_extract=4
+0.10.387.842 I init: DFlash target features via device buffer
+0.10.404.535 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.10.404.572 I srv  server_run_i: model loaded
+0.10.404.577 I srv  server_on_li: listening on http://127.0.0.1:18098
+0.10.556.202 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.10.556.235 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.14.134.262 I slot print_timing: id  0 | task 0 | n_gen =    180, tg =  59.19 t/s, tg_3s =  59.52 t/s
+0.17.147.133 I slot print_timing: id  0 | task 0 | n_gen =    315, tg =  52.01 t/s, tg_3s =  44.81 t/s
+0.20.147.977 I slot print_timing: id  0 | task 0 | n_gen =    450, tg =  49.68 t/s, tg_3s =  44.99 t/s
+0.21.438.690 I slot print_timing: id  0 | task 0 | prompt eval time =     553.70 ms /    53 tokens (   10.45 ms per token,    95.72 tokens per second)
+0.21.438.693 I slot print_timing: id  0 | task 0 |        eval time =   10328.73 ms /   512 tokens (   20.21 ms per token,    49.47 tokens per second)
+0.21.438.693 I slot print_timing: id  0 | task 0 |       total time =   10882.43 ms /   565 tokens
+0.21.438.697 I slot print_timing: id  0 | task 0 |    graphs reused =        164
+0.21.438.697 I slot print_timing: id  0 | task 0 |   graph reallocs =          3    /     0        (same size) / (changed size)
+0.21.438.702 I slot print_timing: id  0 | task 0 | draft acceptance = 0.29291 (  343 accepted /  1171 generated), mean len =  3.04
+0.21.438.747 I slot      release: id  0 | task 0 | stop processing: n_tokens = 564, truncated = 0
+0.21.450.224 I srv    operator(): operator(): cleaning up before exit...

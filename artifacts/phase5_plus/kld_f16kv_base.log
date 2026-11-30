@@ -1,0 +1,11 @@
+0.08.870.258 I cmn          init: llama threadpool init, n_threads = 8
+0.09.056.787 I 
+0.09.056.851 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.09.056.916 I perplexity: saving all logits to <workspace>/artifacts/phase5_plus/kld_f16kv_base.logits
+0.09.056.921 I perplexity: tokenizing the input ..
+0.09.092.529 I perplexity: tokenization took 35.605 ms
+0.09.092.550 I perplexity: calculating perplexity over 4 chunks, n_ctx=4096, batch_size=512, n_seq=1
+0.14.858.665 I perplexity: 4.87 seconds per pass - ETA 0.32 minutes
+[1]3.3785,[2]3.7800,[3]3.7962,[4]4.0083,
+0.28.818.383 I Final estimate: PPL = 4.0083 +/- 0.09927
+

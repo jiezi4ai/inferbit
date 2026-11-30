@@ -1,0 +1,56 @@
+{
+  "vram_max_bytes": 20486139904,
+  "vram_max_mib": 19537.1,
+  "needle_hit": true,
+  "results": [
+    {
+      "label": "depth~2110",
+      "prompt_n": 2210,
+      "prompt_ms": 4746.2,
+      "pp_tok_s": 465.64,
+      "predicted_n": 128,
+      "tg_tok_s": 37.68,
+      "wall_s": 8.1,
+      "content_head": " 【日志 00022】登山队的行程日志记录了海拔三千二百米处的露营体验与天气变化。城市轨道交通的新运行图使早高峰的平均候车时间有所缩短。质控小组用抽样的方式复核了上周的工单处理时效数据。族谱整理的公开图录完成排版，将在社区文化节上展出。 【",
+      "depth": 2110,
+      "prompt_tokens_actual": 2210
+    },
+    {
+      "label": "depth~16096",
+      "prompt_n": 16217,
+      "prompt_ms": 42925.0,
+      "pp_tok_s": 377.8,
+      "predicted_n": 128,
+      "tg_tok_s": 32.87,
+      "wall_s": 46.8,
+      "content_head": " 【日志 00158】新能源场站的日发电量创出投运以来的单日最高纪录。咖啡研磨度对萃取时间的影响在多次杯测中得到了验证。版本发布说明里列出了十七项缺陷修复与四项性能改进。登山队的行程日志记录了海拔三千二百米处的露营体验与天气变化。项目组决定",
+      "depth": 16096,
+      "prompt_tokens_actual": 16217
+    },
+    {
+      "label": "depth~64019",
+      "prompt_n": 64019,
+      "prompt_ms": 224612.7,
+      "pp_tok_s": 285.02,
+      "predicted_n": 128,
+      "tg_tok_s": 26.97,
+      "wall_s": 229.4,
+      "content_head": "高校的通识课程改革方案在教师代表大会上获得原则性通过。 【日志 00626】步行廊道的供暖费用调整方案已在居民代表会上征求意见。气象台预报未来三天以多云为主，局部地区傍晚有短时小雨。 【日志 00627】客服中心的知识库完成了第二轮结构化整",
+      "depth": 64019,
+      "prompt_tokens_actual": 64019
+    },
+    {
+      "label": "needle@64000",
+      "prompt_n": 64108,
+      "predicted_n": 764,
+      "wall_s": 261.2,
+      "depth": 64000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": true,
+      "needle_in_reasoning": true,
+      "answer_head": "ZEPHYR-7749-月桂叶",
+      "content_len": 15,
+      "reasoning_len": 2580
+    }
+  ]
+}

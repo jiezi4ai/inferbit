@@ -1,0 +1,13 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 53216 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+  Device 1: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 3205.68 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 3361395712
+graph_reserve: failed to allocate compute buffers
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 792.36 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 830853120
+graph_reserve: failed to allocate compute buffers
+llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+llama_bench: error: failed to create context with model '/path/to/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf'
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |

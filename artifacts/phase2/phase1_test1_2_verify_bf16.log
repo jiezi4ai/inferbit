@@ -1,0 +1,20 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           pp256 |        197.64 ± 0.00 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |            tg24 |         10.34 ± 0.00 |
+ink2 verify gate: 2400 patterns compared, max nmse 1.39e-12, 0 not comparable (output aliases an input)
+ink2 verify relbias: 1200 patterns compared, max nmse 0, 0 not comparable (output aliases an input)
+ink2 verify q8group: 1200 groups compared, max nmse 0
+ink2 verify gate_tail: 192 patterns compared, max nmse 2.39e-15, 0 not comparable (output aliases an input)
+ink2 verify dconv: 432 patterns compared, max nmse 7.73e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_in: 216 patterns compared, max nmse 0, 216 not comparable (output aliases an input)
+ink2 verify situ: 1296 patterns compared, max nmse 1.62e-14, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 1296 patterns compared, max nmse 9.6e-15, 0 not comparable (output aliases an input)
+ink2 verify mix: 3240 patterns compared, max nmse 1.6e-13, 0 not comparable (output aliases an input)
+ink2 verify clip: 1296 patterns compared, max nmse 1.39e-14, 0 not comparable (output aliases an input)
+ink2 verify clip: 2592 patterns compared, max nmse 8.68e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_full: 2376 patterns compared, max nmse 0, 2376 not comparable (output aliases an input)
+
+build: b9a7f70 (10)

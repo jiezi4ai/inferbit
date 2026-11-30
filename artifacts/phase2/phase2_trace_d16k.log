@@ -1,0 +1,151 @@
+=== TRACE BASELINE d16384 ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |    tg4 @ d16384 |         19.39 ± 0.00 |
+ink2 trace: 1637 launches in the last large graph, 48774 us timed
+ink2 trace:    88      8033 us    91.3 us each  FUSED MUL_MAT_ID x4 nvfp4
+ink2 trace:    48      4982 us   103.8 us each  FLASH_ATTN_EXT
+ink2 trace:   105      4528 us    43.1 us each  MUL_MAT q8_0
+ink2 trace:   154      2896 us    18.8 us each  FUSED RMS_NORM x2
+ink2 trace:    96      2411 us    25.1 us each  FUSED CONCAT x11
+ink2 trace:    96      1713 us    17.8 us each  FUSED MUL x9
+ink2 trace:    28      1644 us    58.7 us each  FUSED MUL_MAT x3 q8_0
+ink2 trace:    88      1577 us    17.9 us each  FUSED CONCAT x6
+ink2 trace:    96      1556 us    16.2 us each  SET_ROWS
+ink2 trace:    48      1547 us    32.2 us each  FUSED SIGMOID x4
+ink2 trace:    88      1422 us    16.2 us each  FUSED CONCAT x5
+ink2 trace:    64      1362 us    21.3 us each  MUL_MAT bf16
+ink2 trace:    20      1317 us    65.8 us each  FUSED MUL_MAT x5 q8_0
+ink2 trace:    38      1200 us    31.6 us each  FUSED CONCAT x7
+ink2 trace:    48      1199 us    25.0 us each  FUSED PAD x9
+ink2 trace:    34      1179 us    34.7 us each  FUSED CONCAT x9
+ink2 trace:    36      1076 us    29.9 us each  FUSED CONCAT x8
+ink2 trace:    48      1018 us    21.2 us each  MUL_MAT f32
+ink2 trace:    48       984 us    20.5 us each  FUSED MUL x8
+ink2 trace:    49       901 us    18.4 us each  GET_ROWS
+ink2 trace:    48       847 us    17.6 us each  RMS_NORM
+ink2 trace:    48       808 us    16.8 us each  FUSED SQR x8
+ink2 trace:    48       796 us    16.6 us each  FUSED SCALE x9
+ink2 trace:    48       763 us    15.9 us each  FUSED SUM_ROWS x4
+ink2 trace:    48       749 us    15.6 us each  FUSED SIGMOID x2
+ink2 trace:    12       463 us    38.6 us each  FUSED CONCAT x10
+ink2 trace:    16       432 us    27.0 us each  FUSED SSM_CONV x15
+ink2 trace:     4       414 us   103.5 us each  MUL_MAT_ID q5_K
+ink2 trace:     4       290 us    72.5 us each  MUL_MAT_ID q8_0
+ink2 trace:    16       288 us    18.0 us each  MUL
+ink2 trace:    16       247 us    15.4 us each  FUSED CONCAT x2
+ink2 trace:     3        46 us    15.3 us each  SCALE
+ink2 trace:     1        20 us    20.0 us each  FUSED SCALE x3
+ink2 trace:     1        20 us    20.0 us each  CPY
+ink2 trace:     1        16 us    16.0 us each  CLAMP
+ink2 trace:     1        15 us    15.0 us each  LOG
+ink2 trace:     1        15 us    15.0 us each  FILL
+ink2 trace:     1         0 us     0.0 us each  CONT
+
+build: b9a7f70 (10)
+=== TRACE FAR_VEC d16384 ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |    tg4 @ d16384 |         22.22 ± 0.00 |
+ink2 trace: 1666 launches in the last large graph, 41991 us timed
+ink2 trace:    88      7590 us    86.2 us each  FUSED MUL_MAT_ID x4 nvfp4
+ink2 trace:   105      4047 us    38.5 us each  MUL_MAT q8_0
+ink2 trace:     8      2538 us   317.2 us each  FLASH_ATTN_EXT_BANDED
+ink2 trace:    40      2531 us    63.3 us each  FLASH_ATTN_EXT
+ink2 trace:   154      2174 us    14.1 us each  FUSED RMS_NORM x2
+ink2 trace:    96      1934 us    20.1 us each  FUSED CONCAT x11
+ink2 trace:    28      1522 us    54.4 us each  FUSED MUL_MAT x3 q8_0
+ink2 trace:    48      1312 us    27.3 us each  FUSED SIGMOID x4
+ink2 trace:    96      1282 us    13.4 us each  FUSED MUL x9
+ink2 trace:    20      1229 us    61.5 us each  FUSED MUL_MAT x5 q8_0
+ink2 trace:    88      1215 us    13.8 us each  FUSED CONCAT x6
+ink2 trace:    88      1165 us    13.2 us each  FUSED CONCAT x5
+ink2 trace:    96      1138 us    11.9 us each  SET_ROWS
+ink2 trace:    38      1042 us    27.4 us each  FUSED CONCAT x7
+ink2 trace:    64      1022 us    16.0 us each  MUL_MAT bf16
+ink2 trace:    34      1011 us    29.7 us each  FUSED CONCAT x9
+ink2 trace:    56      1009 us    18.0 us each  MUL_MAT f32
+ink2 trace:    36       929 us    25.8 us each  FUSED CONCAT x8
+ink2 trace:    40       753 us    18.8 us each  FUSED PAD x9
+ink2 trace:    48       725 us    15.1 us each  FUSED MUL x8
+ink2 trace:    49       677 us    13.8 us each  GET_ROWS
+ink2 trace:    48       639 us    13.3 us each  RMS_NORM
+ink2 trace:    48       598 us    12.5 us each  FUSED SQR x8
+ink2 trace:    48       592 us    12.3 us each  FUSED SCALE x9
+ink2 trace:    48       557 us    11.6 us each  FUSED SUM_ROWS x4
+ink2 trace:    48       541 us    11.3 us each  FUSED SIGMOID x2
+ink2 trace:    12       401 us    33.4 us each  FUSED CONCAT x10
+ink2 trace:     4       394 us    98.5 us each  MUL_MAT_ID q5_K
+ink2 trace:    16       294 us    18.4 us each  FUSED SSM_CONV x15
+ink2 trace:     4       270 us    67.5 us each  MUL_MAT_ID q8_0
+ink2 trace:    16       212 us    13.2 us each  MUL
+ink2 trace:    16       193 us    12.1 us each  FUSED CONCAT x2
+ink2 trace:    16       184 us    11.5 us each  CONCAT
+ink2 trace:     8       116 us    14.5 us each  PAD
+ink2 trace:     3        33 us    11.0 us each  SCALE
+ink2 trace:     2        24 us    12.0 us each  CLAMP
+ink2 trace:     2        22 us    11.0 us each  LOG
+ink2 trace:     2        21 us    10.5 us each  FILL
+ink2 trace:     1        16 us    16.0 us each  FUSED SCALE x3
+ink2 trace:     1        15 us    15.0 us each  SUB
+ink2 trace:     1        13 us    13.0 us each  REPEAT
+ink2 trace:     1        11 us    11.0 us each  CPY
+ink2 trace:     1         0 us     0.0 us each  CONT
+
+build: b9a7f70 (10)
+=== TRACE FAR_TILE d16384 ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |    tg4 @ d16384 |         22.21 ± 0.00 |
+ink2 trace: 1666 launches in the last large graph, 41939 us timed
+ink2 trace:    88      7582 us    86.2 us each  FUSED MUL_MAT_ID x4 nvfp4
+ink2 trace:   105      4044 us    38.5 us each  MUL_MAT q8_0
+ink2 trace:    40      2563 us    64.1 us each  FLASH_ATTN_EXT
+ink2 trace:     8      2415 us   301.9 us each  FLASH_ATTN_EXT_BANDED
+ink2 trace:   154      2192 us    14.2 us each  FUSED RMS_NORM x2
+ink2 trace:    96      1927 us    20.1 us each  FUSED CONCAT x11
+ink2 trace:    28      1521 us    54.3 us each  FUSED MUL_MAT x3 q8_0
+ink2 trace:    48      1318 us    27.5 us each  FUSED SIGMOID x4
+ink2 trace:    96      1269 us    13.2 us each  FUSED MUL x9
+ink2 trace:    20      1232 us    61.6 us each  FUSED MUL_MAT x5 q8_0
+ink2 trace:    88      1223 us    13.9 us each  FUSED CONCAT x6
+ink2 trace:    88      1163 us    13.2 us each  FUSED CONCAT x5
+ink2 trace:    96      1156 us    12.0 us each  SET_ROWS
+ink2 trace:    38      1050 us    27.6 us each  FUSED CONCAT x7
+ink2 trace:    64      1032 us    16.1 us each  MUL_MAT bf16
+ink2 trace:    56      1012 us    18.1 us each  MUL_MAT f32
+ink2 trace:    34      1003 us    29.5 us each  FUSED CONCAT x9
+ink2 trace:    36       927 us    25.8 us each  FUSED CONCAT x8
+ink2 trace:    48       735 us    15.3 us each  FUSED MUL x8
+ink2 trace:    40       734 us    18.4 us each  FUSED PAD x9
+ink2 trace:    49       677 us    13.8 us each  GET_ROWS
+ink2 trace:    48       634 us    13.2 us each  RMS_NORM
+ink2 trace:    48       599 us    12.5 us each  FUSED SCALE x9
+ink2 trace:    48       597 us    12.4 us each  FUSED SQR x8
+ink2 trace:    48       565 us    11.8 us each  FUSED SUM_ROWS x4
+ink2 trace:    48       551 us    11.5 us each  FUSED SIGMOID x2
+ink2 trace:    12       398 us    33.2 us each  FUSED CONCAT x10
+ink2 trace:     4       393 us    98.2 us each  MUL_MAT_ID q5_K
+ink2 trace:    16       295 us    18.4 us each  FUSED SSM_CONV x15
+ink2 trace:     4       273 us    68.2 us each  MUL_MAT_ID q8_0
+ink2 trace:    16       216 us    13.5 us each  MUL
+ink2 trace:    16       189 us    11.8 us each  FUSED CONCAT x2
+ink2 trace:    16       182 us    11.4 us each  CONCAT
+ink2 trace:     8       122 us    15.2 us each  PAD
+ink2 trace:     3        33 us    11.0 us each  SCALE
+ink2 trace:     2        23 us    11.5 us each  CLAMP
+ink2 trace:     2        22 us    11.0 us each  LOG
+ink2 trace:     2        20 us    10.0 us each  FILL
+ink2 trace:     1        14 us    14.0 us each  SUB
+ink2 trace:     1        14 us    14.0 us each  FUSED SCALE x3
+ink2 trace:     1        13 us    13.0 us each  REPEAT
+ink2 trace:     1        11 us    11.0 us each  CPY
+ink2 trace:     1         0 us     0.0 us each  CONT
+
+build: b9a7f70 (10)

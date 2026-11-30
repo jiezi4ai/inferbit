@@ -1,0 +1,35 @@
+0.01.730.712 I srv  llama_server: initializing ...
+0.01.730.723 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.01.731.558 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.733.426 I srv    load_model: loading model '/path/to/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf'
+0.09.819.691 I cmn          init: llama threadpool init, n_threads = 8
+0.10.027.304 I common_speculative_init_result: loading draft model '/path/to/models/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf'
+0.10.364.352 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.10.364.374 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.10.364.375 I common_speculative_impl_draft_dflash: - n_max=7, n_min=0, p_min=0.00
+0.10.364.375 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=200056, n_extract=4
+0.10.364.884 I init: DFlash target features via device buffer
+0.10.380.149 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.10.380.186 I srv  server_run_i: model loaded
+0.10.380.190 I srv  server_on_li: listening on http://127.0.0.1:18186
+0.10.784.843 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.10.784.887 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.14.845.484 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6144, progress = 0.25, t =   4.06 s / 1513.10 tokens per second
+0.16.178.698 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8192, progress = 0.34, t =   5.39 s / 1518.79 tokens per second
+0.17.521.831 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10240, progress = 0.42, t =   6.74 s / 1519.99 tokens per second
+0.18.877.405 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  12288, progress = 0.51, t =   8.09 s / 1518.45 tokens per second
+0.20.243.680 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  14336, progress = 0.59, t =   9.46 s / 1515.63 tokens per second
+0.21.622.465 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  16384, progress = 0.68, t =  10.84 s / 1511.78 tokens per second
+0.23.009.670 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  18432, progress = 0.76, t =  12.22 s / 1507.76 tokens per second
+0.24.427.772 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  20480, progress = 0.84, t =  13.64 s / 1501.15 tokens per second
+0.26.040.187 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  22528, progress = 0.93, t =  15.07 s / 1494.78 tokens per second
+0.26.598.056 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  23231, progress = 0.96, t =  15.68 s / 1481.43 tokens per second
+0.27.443.016 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  24255, progress = 1.00, t =  16.48 s / 1471.81 tokens per second
+0.28.826.380 I slot print_timing: id  0 | task 0 | prompt eval time =   16806.95 ms / 24259 tokens (    0.69 ms per token,  1443.39 tokens per second)
+0.28.826.383 I slot print_timing: id  0 | task 0 |        eval time =    1234.52 ms /   128 tokens (    9.72 ms per token,   102.87 tokens per second)
+0.28.826.384 I slot print_timing: id  0 | task 0 |       total time =   18041.47 ms / 24387 tokens
+0.28.826.388 I slot print_timing: id  0 | task 0 |    graphs reused =         16
+0.28.826.389 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+0.28.826.393 I slot print_timing: id  0 | task 0 | draft acceptance = 0.86508 (  109 accepted /   126 generated), mean len =  7.06
+0.28.826.967 I slot      release: id  0 | task 0 | stop processing: n_tokens = 24386, truncated = 0
+0.28.835.641 I srv    operator(): operator(): cleaning up before exit...

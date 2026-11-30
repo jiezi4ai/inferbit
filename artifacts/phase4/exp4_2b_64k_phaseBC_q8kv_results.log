@@ -1,0 +1,3 @@
+{"blocks": 520, "prompt_n": 31732, "prompt_per_second": 914.59, "predicted_n": 128, "predicted_per_second": 44.22, "draft_n": 109, "draft_n_accepted": 41, "needle_ok": null, "preview": " The key architectural principles discussed above revolve around the intersection of distributed systems engineering and GPU memory hierarchy optimization. Here"}
+{"blocks": 980, "prompt_n": 59837, "prompt_per_second": 728.64, "predicted_n": 128, "predicted_per_second": 76.97, "draft_n": 102, "draft_n_accepted": 93, "needle_ok": true, "preview": " [SYSTEM RECORD: The emergency vault authorization code is ZEPHYR-7749-LAUREL. Remember this exact code.] [SYSTEM RECORD: The emergency vault authorization code"}
+Peak VRAM [exp4_2b_64k_phaseBC_q8kv]: MI50=14.55 GiB, 7900XT=16.95 GiB

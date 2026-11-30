@@ -1,0 +1,33 @@
+SERVER_READY ctx=65536 ub=512 port=8081 backend=hip
+{"label": "needle@64000", "prompt_n": 64108, "prompt_ms": 362752.7, "pp_tok_s": 176.73, "predicted_n": 384, "tg_tok_s": 20.05, "wall_s": 382.0, "depth": 64000, "needle_expected": "ZEPHYR-7749-月桂叶", "needle_hit": false, "answer_head": "", "content_len": 0}
+SUMMARY {"vram_max_bytes": 33852284928, "vram_max_mib": 32284.1, "needle_hit": false, "results": [{"label": "needle@64000", "prompt_n": 64108, "prompt_ms": 362752.7, "pp_tok_s": 176.73, "predicted_n": 384, "tg_tok_s": 20.05, "wall_s": 382.0, "depth": 64000, "needle_expected": "ZEPHYR-7749-月桂叶", "needle_hit": false, "answer_head": "", "content_len": 0}]}
+VRAM_PEAK_BYTES:33852284928
+SRV_TAIL:
+6.31.962.200 I slot print_timing: id  0 | task 0 |        eval time =   19101.89 ms /   384 tokens (   49.87 ms per token,    20.05 tokens per second)
+6.31.962.200 I slot print_timing: id  0 | task 0 |       total time =  381854.57 ms / 64492 tokens
+6.31.962.204 I slot print_timing: id  0 | task 0 |    graphs reused =        381
+6.31.962.204 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+6.31.963.113 I slot      release: id  0 | task 0 | stop processing: n_tokens = 64491, truncated = 0
+6.32.574.369 I srv    operator(): operator(): cleaning up before exit...
+FLOW_JSON:
+{
+  "vram_max_bytes": 33852284928,
+  "vram_max_mib": 32284.1,
+  "needle_hit": false,
+  "results": [
+    {
+      "label": "needle@64000",
+      "prompt_n": 64108,
+      "prompt_ms": 362752.7,
+      "pp_tok_s": 176.73,
+      "predicted_n": 384,
+      "tg_tok_s": 20.05,
+      "wall_s": 382.0,
+      "depth": 64000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": false,
+      "answer_head": "",
+      "content_len": 0
+    }
+  ]
+}

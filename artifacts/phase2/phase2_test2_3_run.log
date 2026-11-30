@@ -1,0 +1,8 @@
+=== Test 2.3: llama-server -np 4 -kvu -c 32768 -b 2048 -ub 1024 --ctx-checkpoints 2 ===
+0.06.182.881 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+[short_np1] conc=1 prompt_tok=71 pred_tok=256 avg_stream_tg=39.9 tok/s agg_gen_tps=40.05 tok/s sum_tg=39.9 tok/s wall=6.922s
+[short_np2] conc=2 prompt_tok=139 pred_tok=512 avg_stream_tg=26.06 tok/s agg_gen_tps=52.32 tok/s sum_tg=52.12 tok/s wall=10.423s
+[short_np4] conc=4 prompt_tok=272 pred_tok=1024 avg_stream_tg=14.76 tok/s agg_gen_tps=59.22 tok/s sum_tg=59.03 tok/s wall=19.097s
+[ctx4k_np4] conc=4 prompt_tok=12152 pred_tok=1024 avg_stream_tg=8.96 tok/s agg_gen_tps=23.05 tok/s sum_tg=35.84 tok/s wall=63.201s
+VRAM_PEAK_MIB=19196.9
+TEST_2_3_DONE

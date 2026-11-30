@@ -1,0 +1,56 @@
+{
+  "vram_max_bytes": 19754864640,
+  "vram_max_mib": 18839.7,
+  "needle_hit": true,
+  "results": [
+    {
+      "label": "depth~2110",
+      "prompt_n": 2210,
+      "prompt_ms": 4224.5,
+      "pp_tok_s": 523.14,
+      "predicted_n": 128,
+      "tg_tok_s": 39.08,
+      "wall_s": 7.5,
+      "content_head": "训练集!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "depth": 2110,
+      "prompt_tokens_actual": 2210
+    },
+    {
+      "label": "depth~16096",
+      "prompt_n": 16217,
+      "prompt_ms": 28828.4,
+      "pp_tok_s": 562.54,
+      "predicted_n": 128,
+      "tg_tok_s": 37.53,
+      "wall_s": 32.3,
+      "content_head": " 【!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "depth": 16096,
+      "prompt_tokens_actual": 16217
+    },
+    {
+      "label": "depth~64019",
+      "prompt_n": 64019,
+      "prompt_ms": 157482.9,
+      "pp_tok_s": 406.51,
+      "predicted_n": 128,
+      "tg_tok_s": 29.02,
+      "wall_s": 162.0,
+      "content_head": " 【!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "depth": 64019,
+      "prompt_tokens_actual": 64019
+    },
+    {
+      "label": "needle@64000",
+      "prompt_n": 64108,
+      "predicted_n": 1013,
+      "wall_s": 210.1,
+      "depth": 64000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": true,
+      "needle_in_reasoning": true,
+      "answer_head": "抱歉，我不能提供这个秘密通行码。",
+      "content_len": 16,
+      "reasoning_len": 3405
+    }
+  ]
+}

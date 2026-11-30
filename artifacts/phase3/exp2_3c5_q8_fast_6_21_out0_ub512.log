@@ -1,0 +1,46 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 53216 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+  Device 1: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+ROCm error: CUBLAS_STATUS_ALLOC_FAILED
+  current device: 1, in function cublas_handle at <workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/common.cuh:1486
+  hipblasCreate(&cublas_handles[device][curr_stream_no])
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/ggml-cuda.cu:123: ROCm error
+[New LWP 203979]
+[New LWP 203976]
+[New LWP 203975]
+[New LWP 203974]
+[New LWP 203973]
+[New LWP 203972]
+[New LWP 203971]
+[New LWP 203970]
+[New LWP 203959]
+[New LWP 203942]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007e687ef108d3 in __GI___wait4 (pid=203980, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+warning: 30	../sysdeps/unix/sysv/linux/wait4.c: No such file or directory
+#0  0x00007e687ef108d3 in __GI___wait4 (pid=203980, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+30	in ../sysdeps/unix/sysv/linux/wait4.c
+#1  0x00007e687f12e083 in ggml_print_backtrace () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#2  0x00007e687f12e22b in ggml_abort () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#3  0x00007e6874850c42 in ggml_cuda_error(char const*, char const*, char const*, int, char const*) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-hip.so.1
+#4  0x00007e68747cc28e in ggml_backend_cuda_context::cublas_handle() () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-hip.so.1
+#5  0x00007e6874882a3d in void ggml_cuda_mul_mat_cublas_impl<(ggml_type)0>(ggml_backend_cuda_context&, ggml_tensor const*, ggml_tensor const*, ggml_tensor*) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-hip.so.1
+#6  0x00007e6874880192 in ggml_cuda_mul_mat_cublas(ggml_backend_cuda_context&, ggml_tensor const*, ggml_tensor const*, ggml_tensor*) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-hip.so.1
+#7  0x00007e6874865d2b in ggml_cuda_compute_forward(ggml_backend_cuda_context&, ggml_tensor*) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-hip.so.1
+#8  0x00007e687485f320 in ggml_cuda_graph_evaluate_and_capture(ggml_backend_cuda_context*, ggml_cgraph*, bool, bool, unsigned long) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-hip.so.1
+#9  0x00007e68748590f6 in ggml_backend_cuda_graph_compute(ggml_backend*, ggml_cgraph*) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-hip.so.1
+#10 0x00007e687f14e59c in ggml_backend_sched_graph_compute_async () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#11 0x00007e687e49c26b in llama_context::graph_compute(ggml_cgraph*, bool) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama.so.1
+#12 0x00007e687e4a0226 in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama.so.1
+#13 0x00007e687e4ab96b in llama_context::decode(llama_batch_ext const&, llm_graph_type) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama.so.1
+#14 0x00007e687f547503 in test_prompt(llama_context*, int, int, int) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-bench-impl.so
+#15 0x00007e687f556c26 in llama_bench(int, char**) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-bench-impl.so
+#16 0x00007e687ee2a1ca in __libc_start_call_main (main=main@entry=0x590218e66270 <main>, argc=argc@entry=19, argv=argv@entry=0x7ffde27e9a48) at ../sysdeps/nptl/libc_start_call_main.h:58
+warning: 58	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+#17 0x00007e687ee2a28b in __libc_start_main_impl (main=0x590218e66270 <main>, argc=19, argv=0x7ffde27e9a48, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffde27e9a38) at ../csu/libc-start.c:360
+warning: 360	../csu/libc-start.c: No such file or directory
+#18 0x0000590218e662a5 in _start ()
+[Inferior 1 (process 203938) detached]

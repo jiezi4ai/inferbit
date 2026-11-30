@@ -1,0 +1,2 @@
+{"blocks": 3850, "prompt_n": 234907, "prompt_per_second": 558.63, "predicted_n": 128, "predicted_per_second": 67.46, "draft_n": 130, "draft_n_accepted": 108, "accept_rate": 83.1, "needle_ok": false, "preview": "  In distributed systems engineering, consensus protocols such as Paxos and Raft ensure fault-tolerant state machine replication across asyn"}
+Telemetry [p1_q8_256k_6_17_23_q4kv]: Peak VRAM MI50=13.29 GiB, 7900XT=19.68 GiB (EXCEEDED_19G_REDLINE) | MI50 max junc/mem=99.0/78.0C | 7900XT max junc/mem=89.0/88.0C max_pwr=446.0W

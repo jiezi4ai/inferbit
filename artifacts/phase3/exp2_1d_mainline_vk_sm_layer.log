@@ -1,0 +1,19 @@
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = Radeon RX 7900 XT (RADV NAVI31) (radv) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+ggml_vulkan: 1 = AMD Instinct MI50/MI60 (RADV VEGA20) (radv) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: none
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa | ts           |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | ------------ | --------------: | -------------------: |
+| inkling2_loop ?B Q8_0          |  25.90 GiB |    26.07 B | Vulkan     |  99 |     1024 |   1 | 20.00/32.00  |           pp512 |        219.24 ± 0.00 |
+ggml_vulkan: Device memory allocation of size 4462338048 failed.
+ggml_vulkan: Requested buffer size exceeds device buffer size limit: ErrorOutOfDeviceMemory
+ggml_gallocr_reserve_n_impl: failed to allocate Vulkan1 buffer of size 20539660784
+graph_reserve: failed to allocate compute buffers
+| inkling2_loop ?B Q8_0          |  25.90 GiB |    26.07 B | Vulkan     |  99 |     1024 |   1 | 20.00/32.00  |          pp2048 |        243.50 ± 0.00 |
+ggml_vulkan: Device memory allocation of size 4512669696 failed.
+ggml_vulkan: Requested buffer size exceeds device buffer size limit: ErrorOutOfDeviceMemory
+ggml_gallocr_reserve_n_impl: failed to allocate Vulkan1 buffer of size 20589992432
+graph_reserve: failed to allocate compute buffers
+| inkling2_loop ?B Q8_0          |  25.90 GiB |    26.07 B | Vulkan     |  99 |     1024 |   1 | 20.00/32.00  |          pp4096 |        174.27 ± 0.00 |
+| inkling2_loop ?B Q8_0          |  25.90 GiB |    26.07 B | Vulkan     |  99 |     1024 |   1 | 20.00/32.00  |           tg128 |          2.83 ± 0.00 |
+
+build: e300919cc (12631)

@@ -1,0 +1,8 @@
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = Radeon RX 7900 XT (RADV NAVI31) (radv) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+ggml_vulkan: 1 = AMD Instinct MI50/MI60 (RADV VEGA20) (radv) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: none
+llama_model_load: error loading model: device Vulkan0 does not support split buffers
+llama_model_load_from_file_impl: failed to load model
+llama_bench: error: failed to load model '/path/to/models/Inkling-2-Mini/Inkling-2-Mini-Q8_0.gguf'
+| model                          |       size |     params | backend    | ngl |     sm |  fa | ts           |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | --: | ------------ | --------------: | -------------------: |

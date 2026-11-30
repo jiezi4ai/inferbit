@@ -1,0 +1,31 @@
+=== HYBRID PREFILL (GQA3_MAX_Q=32) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           pp512 |        592.10 ± 4.02 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |          pp2048 |        645.71 ± 3.07 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |          pp4096 |       627.96 ± 10.19 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |         pp16384 |       501.62 ± 15.11 |
+
+build: b9a7f70 (10)
+=== HYBRID DECODE (GQA3_MAX_Q=32, FAR_DECODE=2048) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           tg128 |         41.78 ± 0.92 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d16384 |         36.82 ± 0.49 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d65536 |         32.49 ± 0.31 |
+
+build: b9a7f70 (10)
+=== BASELINE DECODE (FAR_DECODE=0, same thermal state) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           tg128 |         41.02 ± 0.68 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d16384 |         35.22 ± 0.51 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d65536 |         28.07 ± 0.22 |
+
+build: b9a7f70 (10)

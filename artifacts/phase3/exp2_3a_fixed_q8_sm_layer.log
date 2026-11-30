@@ -1,0 +1,31 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 53216 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+  Device 1: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa | ts           |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | ------------ | --------------: | -------------------: |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 32.00/20.00  |           pp512 |       788.60 ± 48.43 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 32.00/20.00  |          pp2048 |        996.24 ± 4.27 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 32.00/20.00  |          pp4096 |        997.43 ± 1.88 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 32.00/20.00  |         pp16384 |       903.50 ± 35.26 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 32.00/20.00  |           tg128 |         46.42 ± 0.08 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 18.00/6.00   |           pp512 |        727.53 ± 3.77 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 18.00/6.00   |          pp2048 |        816.73 ± 2.55 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 18.00/6.00   |          pp4096 |        777.34 ± 4.32 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 18.00/6.00   |         pp16384 |       647.55 ± 11.77 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 18.00/6.00   |           tg128 |         41.19 ± 0.14 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00/15.00   |           pp512 |      1078.58 ± 12.34 |
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 6224.90 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 6527280128
+graph_reserve: failed to allocate compute buffers
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00/15.00   |          pp2048 |       1275.10 ± 9.77 |
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 6240.90 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 6544057344
+graph_reserve: failed to allocate compute buffers
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00/15.00   |          pp4096 |       1274.78 ± 2.19 |
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 6336.90 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 6644720640
+graph_reserve: failed to allocate compute buffers
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00/15.00   |         pp16384 |       1210.15 ± 6.83 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00/15.00   |           tg128 |         51.00 ± 0.00 |
+
+build: b9a7f70 (10)

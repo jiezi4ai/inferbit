@@ -1,0 +1,24 @@
+[1/25] Provisioning UI assets
+-- UI: HF stamp matches 'ggml-org/llama-ui|b10', skipping HF fetch
+-- UI: assets unchanged, skipping embedding
+[2/22] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/fattn-banded.cu.o
+[3/22] Linking HIP shared library bin/libggml-hip.so.1.0.0
+[4/22] Creating library symlink bin/libggml-hip.so.1 bin/libggml-hip.so
+[5/22] Linking CXX shared library bin/libggml.so.1.0.0
+[6/22] Creating library symlink bin/libggml.so.1 bin/libggml.so
+[7/22] Linking CXX executable bin/test-backend-ops
+[8/22] Linking CXX shared library bin/libllama.so.1.0.0
+[9/22] Creating library symlink bin/libllama.so.1 bin/libllama.so
+[10/22] Linking CXX shared library bin/libmtmd.so.1.0.0
+[11/22] Creating library symlink bin/libmtmd.so.1 bin/libmtmd.so
+[12/22] Linking CXX shared library bin/libllama-common.so.1.0.0
+[13/22] Creating library symlink bin/libllama-common.so.1 bin/libllama-common.so
+[14/22] Linking CXX shared library bin/libllama-perplexity-impl.so
+[15/22] Linking CXX shared library bin/libllama-bench-impl.so
+[16/22] Linking CXX executable bin/test-chat
+[17/22] Linking CXX executable bin/llama-perplexity
+[18/22] Linking CXX executable bin/llama-bench
+[19/22] Linking CXX shared library bin/libllama-server-impl.so
+[20/22] Linking CXX shared library bin/libllama-cli-impl.so
+[21/22] Linking CXX executable bin/llama-server
+[22/22] Linking CXX executable bin/llama-cli

@@ -1,0 +1,32 @@
+{
+  "vram_max_bytes": 21971103744,
+  "vram_max_mib": 20953.3,
+  "needle_hit": true,
+  "results": [
+    {
+      "label": "depth~120000",
+      "prompt_n": 120021,
+      "prompt_ms": 360976.1,
+      "pp_tok_s": 332.49,
+      "predicted_n": 128,
+      "tg_tok_s": 23.85,
+      "wall_s": 366.5,
+      "content_head": "农业示范田的墒情监测数据表明灌溉策略需要小幅修正。 【日志 01174】咖啡研磨度对萃取时间的影响在多次杯测中得到了验证。小区物业公告提醒住户本周四上午将进行消防通道联合检查。农业示范田的墒情监测数据表明灌溉策略需要小幅修正。 【日志 01",
+      "depth": 120000,
+      "prompt_tokens_actual": 120021
+    },
+    {
+      "label": "needle@100000",
+      "prompt_n": 100254,
+      "predicted_n": 627,
+      "wall_s": 336.3,
+      "depth": 100000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": true,
+      "needle_in_reasoning": true,
+      "answer_head": "ZEPHYR-7749-月桂叶",
+      "content_len": 15,
+      "reasoning_len": 2062
+    }
+  ]
+}

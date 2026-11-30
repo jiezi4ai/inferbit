@@ -1,0 +1,17 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 53216 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+  Device 1: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa | ts           |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | ------------ | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00         |           pp512 |        528.59 ± 1.32 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00         |          pp2048 |       542.08 ± 12.55 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00         |          pp4096 |       520.62 ± 10.89 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00         |         pp16384 |        471.59 ± 2.65 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 9.00         |           tg128 |         38.87 ± 0.08 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 15.00        |           pp512 |        509.00 ± 5.52 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 15.00        |          pp2048 |        514.49 ± 0.05 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 15.00        |          pp4096 |       509.34 ± 11.57 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 15.00        |         pp16384 |        468.63 ± 1.04 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 | 15.00        |           tg128 |         38.57 ± 0.15 |
+
+build: b9a7f70 (10)

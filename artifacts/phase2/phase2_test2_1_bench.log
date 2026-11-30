@@ -1,0 +1,20 @@
+=== BASELINE (dense decode: INKLING2_FAR_DECODE_MIN_KV=0) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           tg128 |         44.10 ± 0.09 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d16384 |         39.07 ± 0.84 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d65536 |         29.09 ± 0.24 |
+
+build: b9a7f70 (10)
+=== TEST 2.1 (fattn-vec far-mode decode: default) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           tg128 |         43.10 ± 0.33 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d16384 |         35.35 ± 0.45 |
+| inkling2 ?B Q4_K - Medium      |  15.41 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |  tg128 @ d65536 |         27.30 ± 0.30 |
+
+build: b9a7f70 (10)

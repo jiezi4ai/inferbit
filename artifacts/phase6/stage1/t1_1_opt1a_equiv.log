@@ -1,0 +1,31 @@
+Opt-1A Equivalence: same_text=False, same_tokens=False, n_tokens=128/128, first_diff_idx=68, max_top1_prob_diff=0.000000e+00
+--- OPT1A=0 ---
+
+
+sobes.tech AI
+
+Answer from AI
+
+FlashAttention uses the online softmax algorithm to compute attention in a numerically stable way when processing K/V blocks in parallel. The main idea is to maintain the running maximum and the sum of exponentials, updating them as new blocks are processed.
+
+Numerical stability is achieved by subtracting the current maximum from the exponentials, preventing overflow. When processing a new block, the maximum is updated, and the previous sum is rescaled accordingly.
+
+Example of a simplified C++20 snippet:
+
+```
+struct OnlineSoftmax {
+    float max_val = -INFINITY
+--- OPT1A=1 ---
+
+
+sobes.tech AI
+
+Answer from AI
+
+FlashAttention uses the online softmax algorithm to compute attention in a numerically stable way when processing K/V blocks in parallel. The main idea is to maintain the running maximum and the sum of exponentials, updating them as new blocks are processed.
+
+Numerical stability is achieved by:
+
+  • Keeping the current maximum m of the processed elements.
+  • For each new block, calculating the new maximum m_new = max(m, max(block)).
+  • Recalculating the sum of exponentials with the new maximum: sum = sum *

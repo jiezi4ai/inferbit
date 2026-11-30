@@ -1,0 +1,83 @@
+0.01.659.574 I llama_completion: llama backend init
+0.01.659.582 I llama_completion: load the model and apply lora adapter, if any
+0.06.305.931 I cmn          init: llama threadpool init, n_threads = 8
+0.06.768.176 I 
+0.06.768.233 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.768.233 I 
+0.06.768.778 I sampler seed: 4294967295
+0.06.768.784 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 1, top_p = 1.000, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.06.768.789 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+0.06.768.789 I generate: n_ctx = 4096, n_batch = 256, n_predict = 16, n_keep = 0
+0.06.768.789 I 
+
+
+```
+#include <iostream>
+#include <list>
+
+template
+
+0.08.796.601 I common_perf_print:    sampling time =       3.07 ms
+0.08.796.601 I common_perf_print:    samplers time =       1.08 ms /    28 tokens
+0.08.796.604 I common_perf_print:        load time =    4458.96 ms
+0.08.796.605 I common_perf_print: prompt eval time =     300.27 ms /    12 tokens (   25.02 ms per token,    39.96 tokens per second)
+0.08.796.606 I common_perf_print:        eval time =    1724.20 ms /    15 runs   (  114.95 ms per token,     8.70 tokens per second)
+0.08.796.606 I common_perf_print:       total time =    2028.43 ms /    27 tokens
+0.08.796.607 I common_perf_print: unaccounted time =       0.89 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.08.796.607 I common_perf_print:    graphs reused =         14
+0.08.796.607 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+ink2 verify situ: 48 patterns compared, max nmse 6.09e-15, 0 not comparable (output aliases an input)
+ink2 verify gate: 1632 patterns compared, max nmse 1.28e-05, 0 not comparable (output aliases an input)
+ink2 verify dconv: 272 patterns compared, max nmse 6.94e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_in: 136 patterns compared, max nmse 0, 136 not comparable (output aliases an input)
+ink2 verify moe_situ: 768 patterns compared, max nmse 4.21e-14, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 816 patterns compared, max nmse 1.13e-14, 0 not comparable (output aliases an input)
+ink2 verify mix: 2040 patterns compared, max nmse 1.21e-13, 0 not comparable (output aliases an input)
+ink2 verify relbias: 816 patterns compared, max nmse 0, 0 not comparable (output aliases an input)
+ink2 verify clip: 816 patterns compared, max nmse 1.17e-14, 0 not comparable (output aliases an input)
+ink2 verify clip: 1632 patterns compared, max nmse 7.6e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_full: 1530 patterns compared, max nmse 0, 1462 not comparable (output aliases an input)
+ink2 verify q8group: 768 groups compared, max nmse 0
+0.01.664.470 I llama_completion: llama backend init
+0.01.664.477 I llama_completion: load the model and apply lora adapter, if any
+0.06.291.297 I cmn          init: llama threadpool init, n_threads = 8
+0.06.730.590 I 
+0.06.730.649 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.730.650 I 
+0.06.731.204 I sampler seed: 4294967295
+0.06.731.210 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 1, top_p = 1.000, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.06.731.216 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+0.06.731.217 I generate: n_ctx = 4096, n_batch = 8, n_predict = 8, n_keep = 0
+0.06.731.217 I 
+ a + b; }
+
+int main
+
+0.07.749.562 I common_perf_print:    sampling time =       1.62 ms
+0.07.749.563 I common_perf_print:    samplers time =       0.55 ms /    19 tokens
+0.07.749.566 I common_perf_print:        load time =    4426.51 ms
+0.07.749.566 I common_perf_print: prompt eval time =     313.24 ms /    11 tokens (   28.48 ms per token,    35.12 tokens per second)
+0.07.749.567 I common_perf_print:        eval time =     703.36 ms /     7 runs   (  100.48 ms per token,     9.95 tokens per second)
+0.07.749.568 I common_perf_print:       total time =    1018.98 ms /    18 tokens
+0.07.749.568 I common_perf_print: unaccounted time =       0.76 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.07.749.569 I common_perf_print:    graphs reused =          6
+0.07.749.569 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+ink2 verify gate: 960 patterns compared, max nmse 3.22e-05, 0 not comparable (output aliases an input)
+ink2 verify dconv: 160 patterns compared, max nmse 4.58e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_in: 80 patterns compared, max nmse 0, 80 not comparable (output aliases an input)
+ink2 verify moe_situ: 480 patterns compared, max nmse 2.83e-14, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 480 patterns compared, max nmse 9.35e-15, 0 not comparable (output aliases an input)
+ink2 verify mix: 1200 patterns compared, max nmse 1.04e-13, 0 not comparable (output aliases an input)
+ink2 verify relbias: 480 patterns compared, max nmse 0, 0 not comparable (output aliases an input)
+ink2 verify clip: 480 patterns compared, max nmse 1e-14, 0 not comparable (output aliases an input)
+ink2 verify clip: 960 patterns compared, max nmse 6.93e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_full: 900 patterns compared, max nmse 0, 860 not comparable (output aliases an input)
+ink2 verify q8group: 480 groups compared, max nmse 0

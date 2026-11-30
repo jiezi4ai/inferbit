@@ -1,0 +1,4 @@
+{"task": "multi_needle_3depth", "prompt_n": 57378, "pp": 2250.8, "pred_n": 269, "tg": 124.36, "draft_n": 365, "draft_acc": 215, "accept_rate": 58.9, "hits": {"a": true, "b": true, "g": true}}
+{"task": "high_entropy_summary", "pred_n": 256, "tg": 70.35, "draft_n": 427, "draft_acc": 139, "accept_rate": 32.6}
+{"task": "code_generation", "pred_n": 256, "tg": 87.44, "draft_n": 408, "draft_acc": 173, "accept_rate": 42.4}
+Telemetry [p64_64k_single_k8v4_t0]: Peak VRAM MI50=0.01 GiB, 7900XT=18.91 GiB (OK) | MI50 max junc/mem=55.0/53.0C (OK) max_pwr=22.0W | 7900XT max junc/mem=84.0/84.0C max_pwr=372.0W

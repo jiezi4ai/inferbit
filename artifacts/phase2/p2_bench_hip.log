@@ -1,0 +1,15 @@
+=== Phase2 方案B llama-bench backend=hip card=card1 start 2026-11-22 21:37:10 ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | ROCm       |  99 |   1 |           pp512 |        463.54 ± 2.79 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | ROCm       |  99 |   1 |          pp2048 |        414.41 ± 0.46 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | ROCm       |  99 |   1 |          pp4096 |        392.09 ± 0.18 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | ROCm       |  99 |   1 |         pp16384 |        281.42 ± 8.69 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | ROCm       |  99 |   1 |           tg128 |         26.71 ± 0.02 |
+
+build: e300919cc (12631)
+BENCH_EXIT:0
+VRAM_PEAK_BYTES:27263041536
+=== done 2026-11-22 21:41:06 ===

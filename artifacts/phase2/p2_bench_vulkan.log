@@ -1,0 +1,15 @@
+=== Phase2 方案B llama-bench backend=vulkan card=card1 start 2026-11-22 22:19:00 ===
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Instinct MI50/MI60 (RADV VEGA20) (radv) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: none
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | Vulkan     |  99 |   1 |           pp512 |        402.69 ± 3.17 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | Vulkan     |  99 |   1 |          pp2048 |        337.47 ± 6.72 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | Vulkan     |  99 |   1 |          pp4096 |        285.12 ± 7.43 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | Vulkan     |  99 |   1 |         pp16384 |        222.48 ± 1.09 |
+| inkling2_loop ?B Q6_K          |  22.99 GiB |    26.07 B | Vulkan     |  99 |   1 |           tg128 |         25.04 ± 0.09 |
+
+build: e300919cc (12631)
+BENCH_EXIT:0
+VRAM_PEAK_BYTES:27054383104
+=== done 2026-11-22 22:24:07 ===

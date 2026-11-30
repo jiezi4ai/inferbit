@@ -1,0 +1,56 @@
+{
+  "vram_max_bytes": 19733696512,
+  "vram_max_mib": 18819.5,
+  "needle_hit": true,
+  "results": [
+    {
+      "label": "depth~2110",
+      "prompt_n": 2210,
+      "prompt_ms": 4213.3,
+      "pp_tok_s": 524.53,
+      "predicted_n": 128,
+      "tg_tok_s": 38.1,
+      "wall_s": 7.6,
+      "content_head": "航线恢复公告发布后，订票系统的瞬时请求量出现可控的峰值。 【日志 00022】城市轨道交通的新运行图使早高峰的平均候车时间有所缩短。深夜批处理任务在备用实例上执行成功，资源隔离效果符合预期。博物馆接待的导览组完成了对最新展品的解说脚本修订。",
+      "depth": 2110,
+      "prompt_tokens_actual": 2210
+    },
+    {
+      "label": "depth~16096",
+      "prompt_n": 16217,
+      "prompt_ms": 29408.9,
+      "pp_tok_s": 551.43,
+      "predicted_n": 128,
+      "tg_tok_s": 36.91,
+      "wall_s": 32.9,
+      "content_head": " 【日志 00158】质控小组用抽样的方式复核了上周的工单处理时效数据。城市轨道交通的新运行图使早高峰的平均候车时间有所缩短。仓储系统的库存对账差异率降至万分之三，达到历史最好水平。能源监测中心公布了上周的发电趋势报告。项目组决定将下一阶段",
+      "depth": 16096,
+      "prompt_tokens_actual": 16217
+    },
+    {
+      "label": "depth~64019",
+      "prompt_n": 64019,
+      "prompt_ms": 165949.2,
+      "pp_tok_s": 385.77,
+      "predicted_n": 128,
+      "tg_tok_s": 30.55,
+      "wall_s": 170.2,
+      "content_head": " 【日志 00626】审计报告中提到的流程改进建议已经被逐条列入待办清单。编辑部收到了若干关于长篇连载结构的读者来信，回应已安排在下一期刊出。航线恢复公告发布后，订票系统的瞬时请求量出现可控的峰值。 【日志 00627】图书馆新到的一批技术",
+      "depth": 64019,
+      "prompt_tokens_actual": 64019
+    },
+    {
+      "label": "needle@64000",
+      "prompt_n": 64108,
+      "predicted_n": 632,
+      "wall_s": 196.7,
+      "depth": 64000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": true,
+      "needle_in_reasoning": true,
+      "answer_head": "ZEPHYR-7749-月桂叶",
+      "content_len": 15,
+      "reasoning_len": 2191
+    }
+  ]
+}

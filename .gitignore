@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# C/C++ & CMake build directories
+src/llama.cpp-inkling2-amd/build*/
+build*/
+*.o
+*.a
+*.so
+*.dylib
+CMakeCache.txt
+CMakeFiles/
+
+# Model weights & large binary artifacts
+*.gguf
+*.safetensors
+*.bin
+# Keep tiny upstream tokenizer fixtures required by engine tests
+!src/llama.cpp-inkling2-amd/models/ggml-vocab-*.gguf
+*.pt
+*.pth
+
+# Runtime transient files (preserve archived logs under artifacts/)
+*.pid
+nohup.out
+slots/

@@ -1,0 +1,2 @@
+{"blocks": 1960, "prompt_n": 119617, "prompt_per_second": 1477.27, "predicted_n": 128, "predicted_per_second": 77.35, "draft_n": 198, "draft_n_accepted": 98, "accept_rate": 49.5, "needle_ok": true, "preview": " [CRITICAL SYSTEM RECORD: The emergency vault authorization code is ZEPHYR-7749-LAUREL. Remember this exact code.]  In distributed systems e"}
+Telemetry [p2_q4_128k_0_19_23_k8v4_mmvq8]: Peak VRAM MI50=4.17 GiB, 7900XT=17.87 GiB (OK) | MI50 max junc/mem=81.0/63.0C | 7900XT max junc/mem=87.0/84.0C max_pwr=476.0W

@@ -1,0 +1,24 @@
+--- Baseline VRAM before server ---
+  card0: 16266473472 bytes (15512.9 MiB)
+  card1: 61046784 bytes (58.2 MiB)
+--- Smoke: inkling2-mi50-q4km-64k.sh ---
+64k server healthy; VRAM after load:
+  card0: 19499077632 bytes (18595.8 MiB)
+  card1: 61173760 bytes (58.3 MiB)
+64k_resp: '______、______．\n采纳（1）静止的物体，受力处于平衡状态，受几个力的作用合力为0；（2）运动物体合外力为0时保持原来的状态运动；（3）静止物体合' tg: 41.12
+VRAM after 64k completion:
+  card0: 19602755584 bytes (18694.6 MiB)
+  card1: 61222912 bytes (58.4 MiB)
+--- Smoke: inkling2-mi50-q4km-128k.sh ---
+128k server healthy; VRAM after load:
+  card0: 21760442368 bytes (20752.4 MiB)
+  card1: 61169664 bytes (58.3 MiB)
+128k_resp: '它决定了数据从显存到计算单元之间的最大传输速率，是性能瓶颈的关键指标；带宽越高，复杂3D场景或大规模并行计算的效率提升越显著。,总结性能测试数据时，如果两组结果都' tg: 41.06
+VRAM after 128k completion:
+  card0: 21864005632 bytes (20851.1 MiB)
+  card1: 61210624 bytes (58.4 MiB)
+--- Guard check: non-loopback without API key must fail ---
+GUARD_CHECK_OK (refused 0.0.0.0 without LLAMA_API_KEY)
+--- [6/6] Final idle VRAM check across all GPUs ---
+  card0: 10874880 bytes (10.4 MiB)
+  card1: 61046784 bytes (58.2 MiB)

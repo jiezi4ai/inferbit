@@ -1,0 +1,137 @@
+0.01.717.387 I srv  llama_server: initializing ...
+0.01.717.398 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.01.718.206 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.720.046 I srv    load_model: loading model '/path/to/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf'
+0.07.082.356 I cmn          init: llama threadpool init, n_threads = 8
+0.07.253.285 I common_speculative_init_result: loading draft model '/path/to/models/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf'
+0.07.586.474 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.07.586.497 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.07.586.498 I common_speculative_impl_draft_dflash: - n_max=7, n_min=0, p_min=0.00
+0.07.586.498 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=200056, n_extract=4
+0.07.586.995 I init: DFlash target features via device buffer
+0.07.602.239 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.07.602.278 I srv  server_run_i: model loaded
+0.07.602.283 I srv  server_on_li: listening on http://127.0.0.1:18186
+0.08.410.164 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.08.410.326 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.12.020.876 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8192, progress = 0.03, t =   3.61 s / 2268.93 tokens per second
+0.12.937.835 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10240, progress = 0.04, t =   4.53 s / 2261.75 tokens per second
+0.13.870.005 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  12288, progress = 0.05, t =   5.46 s / 2250.70 tokens per second
+0.14.815.649 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  14336, progress = 0.06, t =   6.41 s / 2238.15 tokens per second
+0.15.775.257 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  16384, progress = 0.07, t =   7.36 s / 2224.61 tokens per second
+0.16.748.088 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  18432, progress = 0.08, t =   8.34 s / 2210.68 tokens per second
+0.17.735.374 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  20480, progress = 0.09, t =   9.33 s / 2196.25 tokens per second
+0.18.734.616 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  22528, progress = 0.10, t =  10.32 s / 2182.05 tokens per second
+0.19.750.691 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  24576, progress = 0.10, t =  11.34 s / 2167.13 tokens per second
+0.20.779.807 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  26624, progress = 0.11, t =  12.37 s / 2152.40 tokens per second
+0.21.825.567 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  28672, progress = 0.12, t =  13.42 s / 2137.28 tokens per second
+0.22.882.629 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  30720, progress = 0.13, t =  14.47 s / 2122.68 tokens per second
+0.23.953.296 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  32768, progress = 0.14, t =  15.54 s / 2108.23 tokens per second
+0.25.040.262 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  34816, progress = 0.15, t =  16.63 s / 2093.58 tokens per second
+0.26.138.471 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  36864, progress = 0.16, t =  17.73 s / 2079.41 tokens per second
+0.27.253.045 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  38912, progress = 0.17, t =  18.84 s / 2065.10 tokens per second
+0.28.380.587 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  40960, progress = 0.17, t =  19.97 s / 2051.05 tokens per second
+0.29.522.155 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  43008, progress = 0.18, t =  21.11 s / 2037.16 tokens per second
+0.30.678.764 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  45056, progress = 0.19, t =  22.27 s / 2023.32 tokens per second
+0.31.851.398 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  47104, progress = 0.20, t =  23.44 s / 2009.47 tokens per second
+0.33.039.030 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  49152, progress = 0.21, t =  24.63 s / 1995.72 tokens per second
+0.34.243.929 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  51200, progress = 0.22, t =  25.83 s / 1981.92 tokens per second
+0.35.461.535 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  53248, progress = 0.23, t =  27.05 s / 1968.42 tokens per second
+0.36.696.331 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  55296, progress = 0.24, t =  28.29 s / 1954.89 tokens per second
+0.37.945.355 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  57344, progress = 0.24, t =  29.53 s / 1941.56 tokens per second
+0.39.209.965 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  59392, progress = 0.25, t =  30.80 s / 1928.34 tokens per second
+0.40.489.003 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  61440, progress = 0.26, t =  32.08 s / 1915.29 tokens per second
+0.41.781.467 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  63488, progress = 0.27, t =  33.37 s / 1902.48 tokens per second
+0.43.090.094 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  65536, progress = 0.28, t =  34.68 s / 1889.75 tokens per second
+0.44.413.407 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  67584, progress = 0.29, t =  36.00 s / 1877.18 tokens per second
+0.45.753.401 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  69632, progress = 0.30, t =  37.34 s / 1864.66 tokens per second
+0.47.105.695 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  71680, progress = 0.31, t =  38.70 s / 1852.42 tokens per second
+0.48.471.461 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  73728, progress = 0.31, t =  40.06 s / 1840.39 tokens per second
+0.49.852.537 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  75776, progress = 0.32, t =  41.44 s / 1828.48 tokens per second
+0.51.249.936 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  77824, progress = 0.33, t =  42.84 s / 1816.64 tokens per second
+0.52.660.541 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  79872, progress = 0.34, t =  44.25 s / 1805.01 tokens per second
+0.54.086.658 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  81920, progress = 0.35, t =  45.68 s / 1793.49 tokens per second
+0.55.527.590 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  83968, progress = 0.36, t =  47.12 s / 1782.11 tokens per second
+0.56.983.260 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  86016, progress = 0.37, t =  48.57 s / 1770.86 tokens per second
+0.58.454.183 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  88064, progress = 0.37, t =  50.04 s / 1759.74 tokens per second
+0.59.937.215 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  90112, progress = 0.38, t =  51.53 s / 1748.84 tokens per second
+1.01.435.253 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  92160, progress = 0.39, t =  53.02 s / 1738.05 tokens per second
+1.02.950.932 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  94208, progress = 0.40, t =  54.54 s / 1727.30 tokens per second
+1.04.481.027 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  96256, progress = 0.41, t =  56.07 s / 1716.69 tokens per second
+1.06.024.011 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  98304, progress = 0.42, t =  57.61 s / 1706.26 tokens per second
+1.07.581.040 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 100352, progress = 0.43, t =  59.17 s / 1695.98 tokens per second
+1.09.149.326 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 102400, progress = 0.44, t =  60.74 s / 1685.90 tokens per second
+1.10.733.690 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 104448, progress = 0.44, t =  62.32 s / 1675.91 tokens per second
+1.12.334.573 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 106496, progress = 0.45, t =  63.92 s / 1665.97 tokens per second
+1.13.949.502 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 108544, progress = 0.46, t =  65.54 s / 1656.17 tokens per second
+1.15.578.652 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 110592, progress = 0.47, t =  67.17 s / 1646.49 tokens per second
+1.17.224.081 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 112640, progress = 0.48, t =  68.81 s / 1636.88 tokens per second
+1.18.881.580 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 114688, progress = 0.49, t =  70.47 s / 1627.44 tokens per second
+1.20.553.742 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 116736, progress = 0.50, t =  72.14 s / 1618.11 tokens per second
+1.22.254.504 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 118784, progress = 0.51, t =  73.84 s / 1608.58 tokens per second
+1.23.964.759 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 120832, progress = 0.51, t =  75.55 s / 1599.27 tokens per second
+1.25.682.268 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 122880, progress = 0.52, t =  77.27 s / 1590.23 tokens per second
+1.27.415.478 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 124928, progress = 0.53, t =  79.01 s / 1581.26 tokens per second
+1.29.162.731 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 126976, progress = 0.54, t =  80.75 s / 1572.41 tokens per second
+1.30.923.663 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 129024, progress = 0.55, t =  82.51 s / 1563.68 tokens per second
+1.32.700.751 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 131072, progress = 0.56, t =  84.29 s / 1555.01 tokens per second
+1.34.490.841 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 133120, progress = 0.57, t =  86.08 s / 1546.46 tokens per second
+1.36.295.571 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 135168, progress = 0.58, t =  87.89 s / 1538.01 tokens per second
+1.38.115.542 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 137216, progress = 0.58, t =  89.71 s / 1529.63 tokens per second
+1.39.949.369 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 139264, progress = 0.59, t =  91.54 s / 1521.36 tokens per second
+1.41.799.167 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 141312, progress = 0.60, t =  93.39 s / 1513.16 tokens per second
+1.43.659.890 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 143360, progress = 0.61, t =  95.25 s / 1505.10 tokens per second
+1.45.537.686 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 145408, progress = 0.62, t =  97.13 s / 1497.09 tokens per second
+1.47.426.960 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 147456, progress = 0.63, t =  99.02 s / 1489.20 tokens per second
+1.49.332.554 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 149504, progress = 0.64, t = 100.92 s / 1481.38 tokens per second
+1.51.251.194 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 151552, progress = 0.65, t = 102.84 s / 1473.66 tokens per second
+1.53.187.140 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 153600, progress = 0.65, t = 104.78 s / 1465.97 tokens per second
+1.55.136.098 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 155648, progress = 0.66, t = 106.73 s / 1458.39 tokens per second
+1.57.101.289 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 157696, progress = 0.67, t = 108.69 s / 1450.87 tokens per second
+1.59.081.325 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 159744, progress = 0.68, t = 110.67 s / 1443.41 tokens per second
+2.01.075.778 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 161792, progress = 0.69, t = 112.67 s / 1436.04 tokens per second
+2.03.086.113 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 163840, progress = 0.70, t = 114.68 s / 1428.72 tokens per second
+2.05.109.903 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 165888, progress = 0.71, t = 116.70 s / 1421.50 tokens per second
+2.07.147.359 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 167936, progress = 0.71, t = 118.74 s / 1414.35 tokens per second
+2.09.198.617 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 169984, progress = 0.72, t = 120.79 s / 1407.29 tokens per second
+2.11.264.241 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 172032, progress = 0.73, t = 122.85 s / 1400.30 tokens per second
+2.13.346.442 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 174080, progress = 0.74, t = 124.94 s / 1393.35 tokens per second
+2.15.443.929 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 176128, progress = 0.75, t = 127.03 s / 1386.47 tokens per second
+2.17.555.826 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 178176, progress = 0.76, t = 129.15 s / 1379.65 tokens per second
+2.19.681.523 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 180224, progress = 0.77, t = 131.27 s / 1372.91 tokens per second
+2.21.821.927 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 182272, progress = 0.78, t = 133.41 s / 1366.24 tokens per second
+2.23.975.561 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 184320, progress = 0.78, t = 135.57 s / 1359.64 tokens per second
+2.26.143.875 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 186368, progress = 0.79, t = 137.73 s / 1353.11 tokens per second
+2.28.327.908 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 188416, progress = 0.80, t = 139.92 s / 1346.62 tokens per second
+2.30.528.828 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 190464, progress = 0.81, t = 142.12 s / 1340.18 tokens per second
+2.32.742.812 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 192512, progress = 0.82, t = 144.33 s / 1333.81 tokens per second
+2.34.968.168 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 194560, progress = 0.83, t = 146.56 s / 1327.53 tokens per second
+2.37.211.538 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 196608, progress = 0.84, t = 148.80 s / 1321.28 tokens per second
+2.39.469.894 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 198656, progress = 0.85, t = 151.06 s / 1315.08 tokens per second
+2.41.740.318 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 200704, progress = 0.85, t = 153.33 s / 1308.97 tokens per second
+2.44.026.037 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 202752, progress = 0.86, t = 155.62 s / 1302.90 tokens per second
+2.46.325.688 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 204800, progress = 0.87, t = 157.92 s / 1296.90 tokens per second
+2.48.639.641 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 206848, progress = 0.88, t = 160.23 s / 1290.95 tokens per second
+2.50.969.602 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 208896, progress = 0.89, t = 162.56 s / 1285.05 tokens per second
+2.53.314.467 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 210944, progress = 0.90, t = 164.90 s / 1279.19 tokens per second
+2.55.675.805 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 212992, progress = 0.91, t = 167.27 s / 1273.38 tokens per second
+2.58.048.783 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 215040, progress = 0.92, t = 169.64 s / 1267.64 tokens per second
+3.00.435.546 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 217088, progress = 0.92, t = 172.03 s / 1261.95 tokens per second
+3.02.838.643 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 219136, progress = 0.93, t = 174.43 s / 1256.31 tokens per second
+3.05.257.930 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 221184, progress = 0.94, t = 176.85 s / 1250.70 tokens per second
+3.07.692.759 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 223232, progress = 0.95, t = 179.28 s / 1245.14 tokens per second
+3.10.140.522 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 225280, progress = 0.96, t = 181.73 s / 1239.64 tokens per second
+3.12.603.586 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 227328, progress = 0.97, t = 184.19 s / 1234.18 tokens per second
+3.15.080.628 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 229376, progress = 0.98, t = 186.67 s / 1228.78 tokens per second
+3.17.572.216 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 231424, progress = 0.99, t = 189.16 s / 1223.42 tokens per second
+3.20.316.041 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 233472, progress = 0.99, t = 191.67 s / 1218.08 tokens per second
+3.20.894.229 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 233879, progress = 1.00, t = 192.39 s / 1215.68 tokens per second
+3.22.278.581 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens = 234903, progress = 1.00, t = 193.64 s / 1213.11 tokens per second
+3.24.199.085 I slot print_timing: id  0 | task 0 | prompt eval time =  194041.21 ms / 234907 tokens (    0.83 ms per token,  1210.60 tokens per second)
+3.24.199.088 I slot print_timing: id  0 | task 0 |        eval time =    1747.52 ms /   128 tokens (   13.76 ms per token,    72.67 tokens per second)
+3.24.199.088 I slot print_timing: id  0 | task 0 |       total time =  195788.73 ms / 235035 tokens
+3.24.199.092 I slot print_timing: id  0 | task 0 |    graphs reused =         26
+3.24.199.093 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+3.24.199.096 I slot print_timing: id  0 | task 0 | draft acceptance = 0.49485 (   96 accepted /   194 generated), mean len =  4.10
+3.24.202.162 I slot      release: id  0 | task 0 | stop processing: n_tokens = 235034, truncated = 0
+3.24.219.240 I srv    operator(): operator(): cleaning up before exit...

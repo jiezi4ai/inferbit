@@ -1,0 +1,6 @@
+[MI50_Single_Q8_64k] warmup: prompt_n=256 pp=339.74 tok/s TTFT=0.75s | pred_n=128 tg=44.84 tok/s | needle_hit=False
+[MI50_Single_Q8_64k] 2k: prompt_n=2086 pp=703.31 tok/s TTFT=2.97s | pred_n=128 tg=42.46 tok/s | needle_hit=False
+[MI50_Single_Q8_64k] 16k: prompt_n=16360 pp=664.19 tok/s TTFT=24.63s | pred_n=128 tg=37.89 tok/s | needle_hit=False
+[MI50_Single_Q8_64k] 32k: prompt_n=32708 pp=550.36 tok/s TTFT=59.43s | pred_n=128 tg=33.79 tok/s | needle_hit=False
+[MI50_Single_Q8_64k] 64k_needle: prompt_n=63801 pp=451.41 tok/s TTFT=141.34s | pred_n=128 tg=31.53 tok/s | needle_hit=True
+MI50_Single_Q8_64k Peak VRAM: MI50=28.80 GiB (30924206080 B)

@@ -1,0 +1,15 @@
+0.01.706.020 I srv  llama_server: initializing ...
+0.01.706.032 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.01.706.862 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.708.712 I srv    load_model: loading model '/path/to/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf'
+0.02.783.819 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.09.666.739 I cmn          init: llama threadpool init, n_threads = 8
+0.09.854.462 I common_speculative_init_result: loading draft model '/path/to/models/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf'
+0.10.174.539 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 812.88 MiB on device 1: cudaMalloc failed: out of memory
+0.10.174.543 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 852368512
+0.10.174.543 E graph_reserve: failed to allocate compute buffers
+0.10.175.923 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.10.175.926 E common_speculative_init_result: failed to create MTP context
+0.10.175.931 E srv    load_model: failed to create MTP context
+0.10.175.936 I srv    operator(): operator(): cleaning up before exit...
+0.10.176.355 E srv  server_run_i: exiting due to model loading error

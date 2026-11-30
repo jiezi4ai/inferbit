@@ -1,0 +1,32 @@
+{
+  "vram_max_bytes": 22822891520,
+  "vram_max_mib": 21765.6,
+  "needle_hit": true,
+  "results": [
+    {
+      "label": "depth~120000",
+      "prompt_n": 120021,
+      "prompt_ms": 502806.5,
+      "pp_tok_s": 238.7,
+      "predicted_n": 128,
+      "tg_tok_s": 22.78,
+      "wall_s": 508.6,
+      "content_head": "图书馆新到的一批技术史书籍记录了早期图形工作站的发展脉络。烘焙工作室的课程表更新后，周末场次报名更为踊跃。 【日志 01174】翻译组就术语表的若干歧义条目达成了最终裁定。电竞赛事的分区预选赛结果已在官网公示，申诉通道同步开放。研究笔记里详",
+      "depth": 120000,
+      "prompt_tokens_actual": 120021
+    },
+    {
+      "label": "needle@100000",
+      "prompt_n": 100254,
+      "predicted_n": 441,
+      "wall_s": 423.4,
+      "depth": 100000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": true,
+      "needle_in_reasoning": true,
+      "answer_head": "ZEPHYR-7749-月桂叶",
+      "content_len": 15,
+      "reasoning_len": 1416
+    }
+  ]
+}

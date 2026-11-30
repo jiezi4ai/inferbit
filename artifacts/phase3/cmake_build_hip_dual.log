@@ -1,0 +1,446 @@
+[1/313] Linking CXX shared library bin/libggml-cpu.so.1.0.0
+[2/313] Creating library symlink bin/libggml-cpu.so.1 bin/libggml-cpu.so
+[3/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/fp8.cu.o
+[4/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmf.cu.o
+[5/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mean.cu.o
+[6/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/fattn-tile.cu.o
+[7/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/im2col.cu.o
+[8/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/gated_delta_net.cu.o
+[9/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmq-few.cu.o
+[10/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/gla.cu.o
+[11/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/fwht.cu.o
+[12/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/gated-delta-net-mma.cu.o
+[13/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmid.cu.o
+[14/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/moe-weighted-reduction.cu.o
+[15/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/opt-step-adamw.cu.o
+[16/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/opt-step-sgd.cu.o
+[17/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/pad.cu.o
+[18/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/out-prod.cu.o
+[19/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/pad_reflect_1d.cu.o
+[20/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmq.cu.o
+[21/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/pool1d.cu.o
+[22/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/pool2d.cu.o
+[23/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/lightning-indexer.cu.o
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+   20 | static __global__ void lightning_indexer_kernel_mma(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  190 | static __global__ void lightning_indexer_kernel_vec(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+   20 | static __global__ void lightning_indexer_kernel_mma(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  336 | static __global__ void lightning_indexer_kernel_tile(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+48 warnings generated when compiling for gfx1100.
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+   20 | static __global__ void lightning_indexer_kernel_mma(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  190 | static __global__ void lightning_indexer_kernel_vec(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:190:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+   20 | static __global__ void lightning_indexer_kernel_mma(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:20:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  336 | static __global__ void lightning_indexer_kernel_tile(
+      |                        ^
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-cuda/lightning-indexer.cu:336:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+54 warnings generated when compiling for gfx906.
+[24/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/roll.cu.o
+[25/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/ggml-cuda.cu.o
+[26/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/scale.cu.o
+[27/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/norm.cu.o
+[28/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/set.cu.o
+[29/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/getrows.cu.o
+[30/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/sleep.cu.o
+[31/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/quantize.cu.o
+[32/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/snake.cu.o
+[33/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/softcap.cu.o
+[34/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/set-rows.cu.o
+[35/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/sum.cu.o
+[36/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/sumrows.cu.o
+[37/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/top-k-mask.cu.o
+[38/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/softmax.cu.o
+[39/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/top-k.cu.o
+[40/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/ssm-scan.cu.o
+[41/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/tri.cu.o
+[42/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/tsembd.cu.o
+[43/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/ssm-conv.cu.o
+[44/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/rope.cu.o
+[45/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/upscale.cu.o
+[46/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/wkv.cu.o
+[47/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/solve_tri.cu.o
+[48/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/topk-moe.cu.o
+[49/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/unary.cu.o
+[50/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq320-dv256.cu.o
+[51/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/inkling2-fused.cu.o
+[52/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq192-dv128.cu.o
+[53/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_1-ncols2_32.cu.o
+[54/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_1-ncols2_16.cu.o
+[55/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_1-ncols2_8.cu.o
+[56/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_16-ncols2_1.cu.o
+[57/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq40-dv40.cu.o
+[58/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/fattn.cu.o
+[59/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq112-dv112.cu.o
+[60/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_2-ncols2_32.cu.o
+[61/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq72-dv72.cu.o
+[62/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq80-dv80.cu.o
+[63/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_2-ncols2_16.cu.o
+[64/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq576-dv512.cu.o
+[65/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_2-ncols2_4.cu.o
+[66/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq96-dv96.cu.o
+[67/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_32-ncols2_1.cu.o
+[68/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq256-dv256.cu.o
+[69/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_4-ncols2_2.cu.o
+[70/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_64-ncols2_1.cu.o
+[71/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmvf.cu.o
+[72/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_8-ncols2_1.cu.o
+[73/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_4-ncols2_16.cu.o
+[74/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq64-dv64.cu.o
+[75/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/mmvq.cu.o
+[76/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq512-dv512.cu.o
+[77/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq1_s.cu.o
+[78/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_2-ncols2_8.cu.o
+[79/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_16-ncols2_2.cu.o
+[80/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq1_m.cu.o
+[81/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_4-ncols2_4.cu.o
+[82/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-tile-instance-dkq128-dv128.cu.o
+[83/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq1_xs.cu.o
+[84/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq1_xxs.cu.o
+[85/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq1_xxxs.cu.o
+[86/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_8-ncols2_2.cu.o
+[87/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols2_3.cu.o
+[88/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_8-ncols2_4.cu.o
+[89/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_4-ncols2_8.cu.o
+[90/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_16-ncols2_4.cu.o
+[91/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq2_s.cu.o
+[92/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq2_xs.cu.o
+[93/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq2_xxs.cu.o
+[94/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq3_s.cu.o
+[95/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq3_xxs.cu.o
+[96/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq4_nl.cu.o
+[97/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-iq4_xs.cu.o
+[98/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_32-ncols2_2.cu.o
+[99/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q1_0.cu.o
+[100/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q2_0.cu.o
+[101/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_1.cu.o
+[102/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_10.cu.o
+[103/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q3_k.cu.o
+[104/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_11.cu.o
+[105/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_12.cu.o
+[106/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-mxfp4.cu.o
+[107/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q4_0.cu.o
+[108/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q4_1.cu.o
+[109/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_13.cu.o
+[110/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_14.cu.o
+[111/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q5_0.cu.o
+[112/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q5_1.cu.o
+[113/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_15.cu.o
+[114/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q2_k.cu.o
+[115/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-nvfp4.cu.o
+[116/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q4_k.cu.o
+[117/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_2.cu.o
+[118/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_3.cu.o
+[119/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_16.cu.o
+[120/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_4.cu.o
+[121/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-mma-f16-instance-ncols1_8-ncols2_8.cu.o
+[122/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q5_k.cu.o
+[123/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_5.cu.o
+[124/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o
+[125/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o
+[126/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_6.cu.o
+[127/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+[128/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+[129/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_7.cu.o
+[130/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_8.cu.o
+[131/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+[132/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+[133/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmf-instance-ncols_9.cu.o
+[134/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+[135/313] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.o
+[136/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+[137/313] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+[138/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+[139/313] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+[140/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q6_k.cu.o
+[141/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+[142/313] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.o
+[143/313] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.o
+[144/313] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+[145/313] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.o
+[146/313] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.o
+[147/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+[148/313] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.o
+[149/313] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+[150/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/mmq-instance-q8_0.cu.o
+[151/313] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.o
+[152/313] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+[153/313] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+[154/313] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+[155/313] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+[156/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-vec-instance-f16-f16.cu.o
+[157/313] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+[158/313] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+[159/313] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+[160/313] Building CXX object src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+[161/313] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+[162/313] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+[163/313] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.o
+[164/313] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+[165/313] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/hash.cpp.o
+[166/313] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+[167/313] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+[168/313] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/sha1/sha1.c.o
+[169/313] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/sha256/sha256.c.o
+[170/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-vec-instance-q8_0-q8_0.cu.o
+[171/313] Building CXX object common/CMakeFiles/llama-common-base.dir/build-info.cpp.o
+[172/313] Linking CXX static library common/libllama-common-base.a
+[173/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-vec-instance-q4_0-q4_0.cu.o
+[174/313] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+[175/313] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/xxhash/xxhash.c.o
+[176/313] Linking CXX static library vendor/hash/libvendor-hash.a
+[177/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.o
+[178/313] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+[179/313] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+[180/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.o
+[181/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.o
+[182/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-vec-instance-bf16-bf16.cu.o
+[183/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.o
+[184/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.o
+[185/313] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+[186/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.o
+[187/313] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+[188/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.o
+[189/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/harmony-xml.cpp.o
+[190/313] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+[191/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/inkling.cpp.o
+[192/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/k2-horizon.cpp.o
+[193/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.o
+[194/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.o
+[195/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.o
+[196/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.o
+[197/313] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.o
+[198/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/llm-jp-harmony.cpp.o
+[199/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.o
+[200/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.o
+[201/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.o
+[202/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-spark.cpp.o
+[203/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.o
+[204/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/translate-gemma.cpp.o
+[205/313] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+[206/313] Building CXX object common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.o
+[207/313] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.o
+[208/313] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+[209/313] Building CXX object common/CMakeFiles/llama-common.dir/console.cpp.o
+[210/313] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.o
+[211/313] Building CXX object common/CMakeFiles/llama-common.dir/file-lock.cpp.o
+[212/313] Building CXX object common/CMakeFiles/llama-common.dir/chat-tts-norm.cpp.o
+[213/313] Building CXX object common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.o
+[214/313] Building CXX object common/CMakeFiles/llama-common.dir/llguidance.cpp.o
+[215/313] Building CXX object common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.o
+[216/313] Building CXX object common/CMakeFiles/llama-common.dir/log.cpp.o
+[217/313] Building CXX object common/CMakeFiles/llama-common.dir/debug.cpp.o
+[218/313] Building CXX object common/CMakeFiles/llama-common.dir/ngram-mod.cpp.o
+[219/313] Building CXX object common/CMakeFiles/llama-common.dir/fit.cpp.o
+[220/313] Building CXX object common/CMakeFiles/llama-common.dir/json-schema.cpp.o
+[221/313] Building CXX object common/CMakeFiles/llama-common.dir/ngram-cache.cpp.o
+[222/313] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.o
+[223/313] Building CXX object common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.o
+[224/313] Building CXX object common/CMakeFiles/llama-common.dir/hf-cache.cpp.o
+[225/313] Building CXX object common/CMakeFiles/llama-common.dir/subproc.cpp.o
+[226/313] Building CXX object common/CMakeFiles/llama-common.dir/unicode.cpp.o
+[227/313] Building CXX object common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.o
+[228/313] Building CXX object common/CMakeFiles/llama-common.dir/trie.cpp.o
+[229/313] Building CXX object common/CMakeFiles/llama-common.dir/jinja/lexer.cpp.o
+[230/313] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.o
+[231/313] Building CXX object common/CMakeFiles/llama-common.dir/sampling.cpp.o
+[232/313] Building CXX object common/CMakeFiles/llama-common.dir/chat.cpp.o
+[233/313] Building CXX object common/CMakeFiles/llama-common.dir/jinja/string.cpp.o
+[234/313] Building CXX object common/CMakeFiles/llama-common.dir/download.cpp.o
+[235/313] Building CXX object tools/llama-bench/CMakeFiles/llama-bench.dir/main.cpp.o
+[236/313] Building CXX object common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.o
+[237/313] Building CXX object tools/perplexity/CMakeFiles/llama-perplexity.dir/main.cpp.o
+[238/313] Building CXX object common/CMakeFiles/llama-common.dir/json.cpp.o
+[239/313] Building CXX object common/CMakeFiles/llama-common.dir/jinja/parser.cpp.o
+[240/313] Building CXX object examples/speculative-simple/CMakeFiles/llama-speculative-simple.dir/speculative-simple.cpp.o
+[241/313] Building CXX object common/CMakeFiles/llama-common.dir/peg-parser.cpp.o
+[242/313] Building CXX object common/CMakeFiles/llama-common.dir/jinja/caps.cpp.o
+[243/313] Building CXX object common/CMakeFiles/llama-common.dir/jinja/runtime.cpp.o
+[244/313] Building CXX object common/CMakeFiles/llama-common.dir/preset.cpp.o
+[245/313] Building CXX object vendor/cpp-httplib/CMakeFiles/cpp-httplib.dir/httplib.cpp.o
+[246/313] Linking CXX static library vendor/cpp-httplib/libcpp-httplib.a
+[247/313] Building CXX object common/CMakeFiles/llama-common.dir/speculative.cpp.o
+[248/313] Building CXX object tools/perplexity/CMakeFiles/llama-perplexity-impl.dir/perplexity.cpp.o
+[249/313] Building CXX object common/CMakeFiles/llama-common.dir/jinja/value.cpp.o
+[250/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-chat.cpp.o
+[251/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-queue.cpp.o
+[252/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-stream.cpp.o
+[253/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_4_cxx.cxx.o
+[254/313] Building CXX object common/CMakeFiles/llama-common.dir/arg.cpp.o
+[255/313] Provisioning UI assets
+-- UI: downloading from b10: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b10/dist.tar.gz
+-- UI: download dist.tar.gz.sha256 from b10 failed: "SSL connect error.  If this is due to https certificate verification failure, one may set environment variable CMAKE_TLS_VERIFY=0 to suppress it."
+-- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+-- UI: download dist.tar.gz.sha256 from latest failed: "SSL connect error.  If this is due to https certificate verification failure, one may set environment variable CMAKE_TLS_VERIFY=0 to suppress it."
+-- UI: HF download failed
+CMake Warning at <workspace>/src/llama.cpp-inkling2-amd/scripts/ui-assets.cmake:613 (message):
+  UI: no assets available - building without an embedded UI.  In a
+  disconnected environment, download the pre-built UI from a llama.cpp
+  release at https://github.com/ggml-org/llama.cpp/releases and extract to
+  ui/apps/chat/dist.
+
+
+-- UI: embedded 0 assets
+[256/313] Building CXX object ui/apps/chat/CMakeFiles/llama-ui.dir/ui.cpp.o
+[257/313] Linking CXX static library ui/apps/chat/libllama-ui.a
+[258/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-task.cpp.o
+[259/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-mcp.cpp.o
+[260/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-slot-sched.cpp.o
+[261/313] Building CXX object tools/cli/CMakeFiles/llama-cli.dir/main.cpp.o
+[262/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-realtime.cpp.o
+[263/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-common.cpp.o
+[264/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-schema.cpp.o
+[265/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-decision.cpp.o
+[266/313] Building CXX object tools/llama-bench/CMakeFiles/llama-bench-impl.dir/llama-bench.cpp.o
+[267/313] Building CXX object tools/server/CMakeFiles/llama-server.dir/main.cpp.o
+[268/313] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli.cpp.o
+[269/313] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-client.cpp.o
+[270/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_1_cxx.cxx.o
+[271/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_2_cxx.cxx.o
+[272/313] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-connect.cpp.o
+[273/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_3_cxx.cxx.o
+[274/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/Unity/unity_0_cxx.cxx.o
+[275/313] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models-sched.cpp.o
+[276/313] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-context.cpp.o
+[277/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-tools.cpp.o
+[278/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-audio.cpp.o
+[279/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-image.cpp.o
+[280/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-video-ffmpeg.cpp.o
+[281/313] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+[282/313] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+[283/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-graph.cpp.o
+[284/313] Building CXX object tools/server/CMakeFiles/server-context.dir/server-context.cpp.o
+[285/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-gen.cpp.o
+[286/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+[287/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-subcontext.cpp.o
+[288/313] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+[289/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+[290/313] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-model.cpp.o
+[291/313] Building HIP object ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/__/ggml-cuda/template-instances/fattn-vec-instance-f8_e4m3-f8_e4m3.cu.o
+[292/313] Linking HIP shared library bin/libggml-hip.so.1.0.0
+[293/313] Creating library symlink bin/libggml-hip.so.1 bin/libggml-hip.so
+[294/313] Linking CXX shared library bin/libggml.so.1.0.0
+[295/313] Creating library symlink bin/libggml.so.1 bin/libggml.so
+[296/313] Linking CXX shared library bin/libllama.so.1.0.0
+[297/313] Creating library symlink bin/libllama.so.1 bin/libllama.so
+[298/313] Linking CXX shared library bin/libmtmd.so.1.0.0
+[299/313] Creating library symlink bin/libmtmd.so.1 bin/libmtmd.so
+[300/313] Linking CXX shared library bin/libllama-common.so.1.0.0
+[301/313] Creating library symlink bin/libllama-common.so.1 bin/libllama-common.so
+[302/313] Linking CXX static library tools/server/libserver-context.a
+[303/313] Linking CXX shared library bin/libllama-perplexity-impl.so
+[304/313] Linking CXX shared library bin/libllama-bench-impl.so
+[305/313] Linking CXX executable bin/llama-speculative-simple
+[306/313] Linking CXX executable bin/llama-perplexity
+[307/313] Linking CXX executable bin/llama-bench
+[308/313] Linking CXX shared library bin/libllama-server-impl.so
+[309/313] Building CXX object tests/CMakeFiles/test-backend-ops.dir/test-backend-ops.cpp.o
+[310/313] Linking CXX shared library bin/libllama-cli-impl.so
+[311/313] Linking CXX executable bin/llama-server
+[312/313] Linking CXX executable bin/test-backend-ops
+[313/313] Linking CXX executable bin/llama-cli

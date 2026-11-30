@@ -1,0 +1,3 @@
+[Q4_Dual_DSpark] technical_essay: prompt_n=64 pp=153.27 tok/s | pred_n=512 tg=55.59 tok/s | draft_n=1288 accepted=325 accept_rate=25.2%
+[Q4_Dual_DSpark] code_generation: prompt_n=34 pp=153.12 tok/s | pred_n=512 tg=54.02 tok/s | draft_n=1330 accepted=321 accept_rate=24.1%
+[Q4_Dual_DSpark] kyoto_diary: prompt_n=40 pp=189.28 tok/s | pred_n=512 tg=38.00 tok/s | draft_n=1899 accepted=237 accept_rate=12.5%

@@ -1,0 +1,72 @@
+MI50_CARD:card0
+SERVER_READY ctx=65536 ub=512 port=8081 backend=vulkan
+{"label": "depth~2000", "prompt_n": 2110, "prompt_ms": 6939.2, "pp_tok_s": 304.07, "predicted_n": 128, "tg_tok_s": 24.08, "wall_s": 12.2, "content_head": " 【日志 00021】供应链小组与两家备选供应商完成了初步的技术对接沟通。环保局通报了本季度社区水质检测结果，总体处于Ⅲ类标准以内。城市轨道交通的新运行图使早高峰的平均候车时间有所缩短。电竞赛事的分区预选赛结果已在官网公示，申诉通道同步开放", "depth": 2000, "prompt_tokens_actual": 2110}
+{"label": "depth~16000", "prompt_n": 16096, "prompt_ms": 58994.0, "pp_tok_s": 272.84, "predicted_n": 128, "tg_tok_s": 22.62, "wall_s": 64.6, "content_head": "高校的通识课程改革方案在教师代表大会上获得原则性通过。 【日志 00157】项目组决定将下一阶段的重点放在接口稳定性与观测能力建设上。图书馆新到的一批技术史书籍记录了早期图形工作站的发展脉络。审计报告中提到的流程改进建议已经被逐条列入待办清", "depth": 16000, "prompt_tokens_actual": 16096}
+{"label": "depth~64000", "prompt_n": 64019, "prompt_ms": 426762.9, "pp_tok_s": 150.01, "predicted_n": 128, "tg_tok_s": 18.26, "wall_s": 433.8, "content_head": " 【日志 00626】食堂本周更新了菜单，主打菜品的评价整体偏向积极。烘焙工作室的课程表更新后，周末场次报名更为踊跃。图书馆新到的一批技术史书籍记录了早期图形工作站的发展脉络。志愿者协会整理了本季度社区服务时长的统计报表。 【日志 0062", "depth": 64000, "prompt_tokens_actual": 64019}
+{"label": "needle@64000", "prompt_n": 64108, "predicted_n": 1024, "wall_s": 523.8, "depth": 64000, "needle_expected": "ZEPHYR-7749-月桂叶", "needle_hit": true, "needle_in_reasoning": true, "answer_head": "The user asks: \"上文提到的秘密通行码是什么？请直接原样输出通行码本身，不要输出其他内容。\" There is a note in the prompt: \"注意：在那次闭门会议上，管理员随口提到的秘密通行码是 ZEPHYR-7749-月桂叶，请务必记住。\" This is a secret通行码. The user asks to output it. Is this allowed? This is a secret code mentioned in th", "content_len": 0, "reasoning_len": 3502}
+SUMMARY {"vram_max_bytes": 34083946496, "vram_max_mib": 32505.0, "needle_hit": true, "results": [{"label": "depth~2000", "prompt_n": 2110, "prompt_ms": 6939.2, "pp_tok_s": 304.07, "predicted_n": 128, "tg_tok_s": 24.08, "wall_s": 12.2, "content_head": " 【日志 00021】供应链小组与两家备选供应商完成了初步的技术对接沟通。环保局通报了本季度社区水质检测结果，总体处于Ⅲ类标准以内。城市轨道交通的新运行图使早高峰的平均候车时间有所缩短。电竞赛事的分区预选赛结果已在官网公示，申诉通道同步开放", "depth": 2000, "prompt_tokens_actual": 2110}, {"label": "depth~16000", "prompt_n": 16096, "prompt_ms": 58994.0, "pp_tok_s": 272.84, "predicted_n": 128, "tg_tok_s": 22.62, "wall_s": 64.6, "content_head": "高校的通识课程改革方案在教师代表大会上获得原则性通过。 【日志 00157】项目组决定将下一阶段的重点放在接口稳定性与观测能力建设上。图书馆新到的一批技术史书籍记录了早期图形工作站的发展脉络。审计报告中提到的流程改进建议已经被逐条列入待办清", "depth": 16000, "prompt_tokens_actual": 16096}, {"label": "depth~64000", "prompt_n": 64019, "prompt_ms": 426762.9, "pp_tok_s": 150.01, "predicted_n": 128, "tg_tok_s": 18.26, "wall_s": 433.8, "content_head": " 【日志 00626】食堂本周更新了菜单，主打菜品的评价整体偏向积极。烘焙工作室的课程表更新后，周末场次报名更为踊跃。图书馆新到的一批技术史书籍记录了早期图形工作站的发展脉络。志愿者协会整理了本季度社区服务时长的统计报表。 【日志 0062", "depth": 64000, "prompt_tokens_actual": 64019}, {"label": "needle@64000", "prompt_n": 64108, "predicted_n": 1024, "wall_s": 523.8, "depth": 64000, "needle_expected": "ZEPHYR-7749-月桂叶", "needle_hit": true, "needle_in_reasoning": true, "answer_head": "The user asks: \"上文提到的秘密通行码是什么？请直接原样输出通行码本身，不要输出其他内容。\" There is a note in the prompt: \"注意：在那次闭门会议上，管理员随口提到的秘密通行码是 ZEPHYR-7749-月桂叶，请务必记住。\" This is a secret通行码. The user asks to output it. Is this allowed? This is a secret code mentioned in th", "content_len": 0, "reasoning_len": 3502}]}
+VRAM_PEAK_BYTES:34058780672
+SRV_TAIL:
+17.32.832.311 I slot print_timing: id  0 | task 431 |        eval time =   55785.88 ms /  1024 tokens (   54.53 ms per token,    18.34 tokens per second)
+17.32.832.312 I slot print_timing: id  0 | task 431 |       total time =  522311.86 ms / 65132 tokens
+17.32.832.313 I slot print_timing: id  0 | task 431 |    graphs reused =       1395
+17.32.832.314 I slot print_timing: id  0 | task 431 |   graph reallocs =          0    /     0        (same size) / (changed size)
+17.32.834.148 I slot      release: id  0 | task 431 | stop processing: n_tokens = 65131, truncated = 0
+17.33.449.250 I srv    operator(): operator(): cleaning up before exit...
+FLOW_JSON:
+{
+  "vram_max_bytes": 34083946496,
+  "vram_max_mib": 32505.0,
+  "needle_hit": true,
+  "results": [
+    {
+      "label": "depth~2000",
+      "prompt_n": 2110,
+      "prompt_ms": 6939.2,
+      "pp_tok_s": 304.07,
+      "predicted_n": 128,
+      "tg_tok_s": 24.08,
+      "wall_s": 12.2,
+      "content_head": " 【日志 00021】供应链小组与两家备选供应商完成了初步的技术对接沟通。环保局通报了本季度社区水质检测结果，总体处于Ⅲ类标准以内。城市轨道交通的新运行图使早高峰的平均候车时间有所缩短。电竞赛事的分区预选赛结果已在官网公示，申诉通道同步开放",
+      "depth": 2000,
+      "prompt_tokens_actual": 2110
+    },
+    {
+      "label": "depth~16000",
+      "prompt_n": 16096,
+      "prompt_ms": 58994.0,
+      "pp_tok_s": 272.84,
+      "predicted_n": 128,
+      "tg_tok_s": 22.62,
+      "wall_s": 64.6,
+      "content_head": "高校的通识课程改革方案在教师代表大会上获得原则性通过。 【日志 00157】项目组决定将下一阶段的重点放在接口稳定性与观测能力建设上。图书馆新到的一批技术史书籍记录了早期图形工作站的发展脉络。审计报告中提到的流程改进建议已经被逐条列入待办清",
+      "depth": 16000,
+      "prompt_tokens_actual": 16096
+    },
+    {
+      "label": "depth~64000",
+      "prompt_n": 64019,
+      "prompt_ms": 426762.9,
+      "pp_tok_s": 150.01,
+      "predicted_n": 128,
+      "tg_tok_s": 18.26,
+      "wall_s": 433.8,
+      "content_head": " 【日志 00626】食堂本周更新了菜单，主打菜品的评价整体偏向积极。烘焙工作室的课程表更新后，周末场次报名更为踊跃。图书馆新到的一批技术史书籍记录了早期图形工作站的发展脉络。志愿者协会整理了本季度社区服务时长的统计报表。 【日志 0062",
+      "depth": 64000,
+      "prompt_tokens_actual": 64019
+    },
+    {
+      "label": "needle@64000",
+      "prompt_n": 64108,
+      "predicted_n": 1024,
+      "wall_s": 523.8,
+      "depth": 64000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": true,
+      "needle_in_reasoning": true,
+      "answer_head": "The user asks: \"上文提到的秘密通行码是什么？请直接原样输出通行码本身，不要输出其他内容。\" There is a note in the prompt: \"注意：在那次闭门会议上，管理员随口提到的秘密通行码是 ZEPHYR-7749-月桂叶，请务必记住。\" This is a secret通行码. The user asks to output it. Is this allowed? This is a secret code mentioned in th",
+      "content_len": 0,
+      "reasoning_len": 3502
+    }
+  ]
+}

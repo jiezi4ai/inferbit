@@ -1,0 +1,31 @@
+# 定制推理引擎提交历史 (`llama.cpp-inkling2-amd`)
+
+本文件记录 `src/llama.cpp-inkling2-amd`（分支 `inkling2-amd`）基于上游 Unsloth `llama.cpp`（`b12568-mix-8eebad4`）所做的全部源码级优化提交，便于在开源仓库中按提交粒度追踪每一次架构与内核演进。
+
+## 提交演进序列（由新到旧）
+
+- `1748383` (2026-11-29) perf(hip): add RDNA3 register-level Split-K GQA=3 K8V4/K8V8 FA decode kernel (Opt-2A)
+- `4c82aa6` (2026-11-29) perf(inkling2): Phase 6.3 AVX2+FMA softmax, lazy sampler clone, ctx-aware DFlash2, and per-slot ngram-mod isolation
+- `01b70db` (2026-11-29) perf(inkling2): Phase 6.2 O(V+|q|) rejection sampling, survival-MLE adaptive DFlash2, ngram-mod SWA guard, lm_head pre-slice, and fused MMVQ SITU MoE
+- `49be92a` (2026-11-28) perf(cuda): skip truncated empty K/V tiles in Stream-K flash attention
+- `64ed096` (2026-11-27) perf(inkling2): add DFlash2 SWA tail-only prefill, adaptive backoff, and RDNA3 WMMA q_pos + single-read Q4/Q8 FA kernels
+- `ade9e9c` (2026-11-27) feat(inkling2): add Opt-1A global attention decoupling and AMD sparse MoE MMVQ n=8
+- `56a6b0e` (2026-11-27) feat(inkling2): port upstream v1.1.0/DFlash2 + Opt-1B implicit mask + Opt-1C+ occupancy + Opt-2B Q4_0/K8V4 KV
+- `a0ed9fc` (2026-11-24) perf(hip): use register-only vectorized loads and packed fp16 dequant in Q8_0 tile loader
+- `9c8045b` (2026-11-24) fix(hip): use compile-time constant trip count in Q8_0 tile loader
+- `4faccd0` (2026-11-24) feat(inkling2): add Phase A-C dual-GPU long-ctx optimizations and native Q8_0 KV
+- `b3fde9b` (2026-11-23) fix(model): map physical block id via loop_visit() in create_tensor for looped models
+- `9913b84` (2026-11-23) fix(meta): allow null src[5] in FLASH_ATTN_EXT_BANDED mirrored split state
+- `7c5cd66` (2026-11-23) feat(inkling2): enable dual-GPU sm-tensor, loop-coherent fast-dev split, and gfx1100 dyn-pos far-decode
+- `723ec0e` (2026-11-23) fix(hip): harden gfx906 far-pos and GQA=3 fattn-tile guards
+- `3d6f749` (2026-11-23) feat(hip): add gfx906 dynamic-pos far decode and native GQA=3 fattn-tile
+- `b9a7f70` (2026-11-21) docs : Inkling 2 Mini on AMD GPUs (README section, build and check scripts)
+- `dd75334` (2026-11-21) tests, llama-bench : Inkling 2 cases, batched generation, diagnostics
+- `ff9ed05` (2026-11-21) ggml-backend : staged input uploads on ROCm, no GPU wait before a CPU split
+- `df6e93e` (2026-11-21) speculative : cheaper DSpark drafting for Inkling 2
+- `d0f2067` (2026-11-21) ggml-cuda : fused kernels for the small-op patterns of Inkling 2
+- `998109d` (2026-11-21) llama : Inkling 2 attention through the far banded op, device-built masks
+- `b9afb73` (2026-11-21) ggml : far mode of FLASH_ATTN_EXT_BANDED on the HIP WMMA flash-attention kernel
+- `f9f3436` (2026-11-20) model : banded flash attention for the Inkling 2 relative bias
+- `f3ca3de` (2026-11-20) model : chunk the Inkling 2 relative-bias attention over query rows
+- `8a99999` (2026-11-20) Import the Unsloth llama.cpp release b12568-mix-8eebad4 (source archive)

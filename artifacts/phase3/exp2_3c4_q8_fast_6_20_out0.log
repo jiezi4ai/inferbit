@@ -1,0 +1,21 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 53216 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+  Device 1: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           pp512 |      1308.74 ± 21.22 |
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 5996.35 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 6287632384
+graph_reserve: failed to allocate compute buffers
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |          pp2048 |       1514.75 ± 5.28 |
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 6012.35 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 6304409600
+graph_reserve: failed to allocate compute buffers
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |          pp4096 |       1478.61 ± 1.29 |
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 6108.35 MiB on device 1: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 6405072896
+graph_reserve: failed to allocate compute buffers
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |         pp16384 |       1375.74 ± 2.46 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           tg128 |         53.16 ± 0.03 |
+
+build: b9a7f70 (10)

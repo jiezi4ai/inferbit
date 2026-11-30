@@ -1,0 +1,2 @@
+{"blocks": 1960, "prompt_n": 119617, "prompt_per_second": 1588.66, "predicted_n": 128, "predicted_per_second": 72.78, "draft_n": 176, "draft_n_accepted": 83, "accept_rate": 47.2, "needle_ok": true}
+Telemetry [p6_q4_128k_synth]: Peak VRAM MI50=4.17 GiB, 7900XT=16.41 GiB (OK) | MI50 max junc/mem=80.0/62.0C | 7900XT max junc/mem=87.0/88.0C max_pwr=357.0W

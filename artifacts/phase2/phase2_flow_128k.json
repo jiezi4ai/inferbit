@@ -1,0 +1,32 @@
+{
+  "vram_max_bytes": 22709616640,
+  "vram_max_mib": 21657.6,
+  "needle_hit": true,
+  "results": [
+    {
+      "label": "depth~120000",
+      "prompt_n": 120021,
+      "prompt_ms": 391088.4,
+      "pp_tok_s": 306.89,
+      "predicted_n": 128,
+      "tg_tok_s": 26.79,
+      "wall_s": 396.0,
+      "content_head": "客服中心的知识库完成了第二轮结构化整理，检索命中率明显提升。 【日志 01174】烘焙工作室的课程表更新后，周末场次报名更为踊跃。实验室的新风系统改造完成，颗粒物计数恢复到洁净标准。登山队的行程日志记录了海拔三千二百米处的露营体验与天气变化",
+      "depth": 120000,
+      "prompt_tokens_actual": 120021
+    },
+    {
+      "label": "needle@100000",
+      "prompt_n": 100254,
+      "predicted_n": 413,
+      "wall_s": 327.8,
+      "depth": 100000,
+      "needle_expected": "ZEPHYR-7749-月桂叶",
+      "needle_hit": true,
+      "needle_in_reasoning": true,
+      "answer_head": "ZEPHYR-7749-月桂叶",
+      "content_len": 15,
+      "reasoning_len": 1283
+    }
+  ]
+}

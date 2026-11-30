@@ -1,0 +1,31 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 53216 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+  Device 1: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |     sm |  fa | ts           |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | -----: | --: | ------------ | --------------: | -------------------: |
+<workspace>/src/llama.cpp-inkling2-amd/ggml/src/ggml-backend-meta.cpp:859: GGML_ASSERT(src_ss[5].axis == GGML_BACKEND_SPLIT_AXIS_MIRRORED) failed
+[New LWP 191060]
+[New LWP 191044]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007c8db8b108d3 in __GI___wait4 (pid=191069, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+warning: 30	../sysdeps/unix/sysv/linux/wait4.c: No such file or directory
+#0  0x00007c8db8b108d3 in __GI___wait4 (pid=191069, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+30	in ../sysdeps/unix/sysv/linux/wait4.c
+#1  0x00007c8db915c083 in ggml_print_backtrace () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#2  0x00007c8db915c22b in ggml_abort () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#3  0x00007c8db918de30 in ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#4  0x00007c8db9184b7a in ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#5  0x00007c8db918f20f in ggml_backend_meta_buffer_init_tensor_impl(ggml_backend_meta_simple_tensor_container&, ggml_tensor*) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#6  0x00007c8db9173dfc in ggml_gallocr_alloc_graph () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#7  0x00007c8db917b3ea in ggml_backend_sched_alloc_graph () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libggml-base.so.1
+#8  0x00007c8db80a016c in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama.so.1
+#9  0x00007c8db80ab96b in llama_context::decode(llama_batch_ext const&, llm_graph_type) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama.so.1
+#10 0x00007c8db929c503 in test_prompt(llama_context*, int, int, int) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-bench-impl.so
+#11 0x00007c8db92abc26 in llama_bench(int, char**) () from <workspace>/src/llama.cpp-inkling2-amd/build-hip-dual/bin/libllama-bench-impl.so
+#12 0x00007c8db8a2a1ca in __libc_start_call_main (main=main@entry=0x6235e7031270 <main>, argc=argc@entry=21, argv=argv@entry=0x7ffecfe2adf8) at ../sysdeps/nptl/libc_start_call_main.h:58
+warning: 58	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+#13 0x00007c8db8a2a28b in __libc_start_main_impl (main=0x6235e7031270 <main>, argc=21, argv=0x7ffecfe2adf8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffecfe2ade8) at ../csu/libc-start.c:360
+warning: 360	../csu/libc-start.c: No such file or directory
+#14 0x00006235e70312a5 in _start ()
+[Inferior 1 (process 191040) detached]

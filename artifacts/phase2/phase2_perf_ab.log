@@ -1,0 +1,69 @@
+=== PERF: GQA3_MAX_Q=0 (all ncols2=1) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+Testing 2 devices
+
+Backend 1/2: ROCm0
+  Device description: AMD Instinct MI50/MI60
+  Device memory: 32752 MB (32732 MB free)
+
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=26624,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                19 runs - 53470.53 us/run - 335.01 GFLOP/run - [1;34m  6.27 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=52224,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                10 runs - 104620.30 us/run - 657.13 GFLOP/run - [1;34m  6.28 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0,rot=1024):               348 runs -  2900.70 us/run -  25.77 GFLOP/run - [1;34m  8.88 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                336 runs -  2979.87 us/run -  25.77 GFLOP/run - [1;34m  8.65 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=4,n_kv=52224,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                 1092 runs -   946.69 us/run -   2.57 GFLOP/run - [1;34m  2.71 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=4,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0,rot=1024):                15904 runs -    64.53 us/run - 100.66 MFLOP/run - [1;34m  1.56 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=16384,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               3976 runs -   252.08 us/run - 201.33 MFLOP/run - [1;34m798.67 GFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=65536,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               1125 runs -   968.76 us/run - 805.31 MFLOP/run - [1;34m831.28 GFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=131072,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               567 runs -  1924.07 us/run -   1.61 GFLOP/run - [1;34m837.09 GFLOPS[0m
+  Backend ROCm0: [1;32mOK[0m
+Backend 2/2: CPU
+  Skipping
+2/2 backends passed
+[1;32mOK[0m
+=== PERF: GQA3_MAX_Q=32 (hybrid GQA=3 decode + ncols=64 prefill) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+Testing 2 devices
+
+Backend 1/2: ROCm0
+  Device description: AMD Instinct MI50/MI60
+  Device memory: 32752 MB (32732 MB free)
+
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=26624,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                19 runs - 53449.00 us/run - 335.01 GFLOP/run - [1;34m  6.27 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=52224,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                10 runs - 104558.70 us/run - 657.13 GFLOP/run - [1;34m  6.28 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0,rot=1024):               348 runs -  2900.44 us/run -  25.77 GFLOP/run - [1;34m  8.88 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                336 runs -  2981.58 us/run -  25.77 GFLOP/run - [1;34m  8.64 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=4,n_kv=52224,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                 2028 runs -   499.97 us/run -   2.57 GFLOP/run - [1;34m  5.13 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=4,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0,rot=1024):                23856 runs -    42.10 us/run - 100.66 MFLOP/run - [1;34m  2.39 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=16384,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               8449 runs -   119.24 us/run - 201.33 MFLOP/run - [1;34m  1.69 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=65536,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               2375 runs -   421.93 us/run - 805.31 MFLOP/run - [1;34m  1.91 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=131072,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):              1260 runs -   823.06 us/run -   1.61 GFLOP/run - [1;34m  1.96 TFLOPS[0m
+  Backend ROCm0: [1;32mOK[0m
+Backend 2/2: CPU
+  Skipping
+2/2 backends passed
+[1;32mOK[0m
+=== PERF: FAR_VEC=1 (fattn-vec for n_q=1) ===
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+Testing 2 devices
+
+Backend 1/2: ROCm0
+  Device description: AMD Instinct MI50/MI60
+  Device memory: 32752 MB (32732 MB free)
+
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=26624,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                19 runs - 53313.11 us/run - 335.01 GFLOP/run - [1;34m  6.28 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=52224,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                10 runs - 104447.20 us/run - 657.13 GFLOP/run - [1;34m  6.29 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0,rot=1024):               348 runs -  2889.18 us/run -  25.77 GFLOP/run - [1;34m  8.92 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1024,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                340 runs -  2962.54 us/run -  25.77 GFLOP/run - [1;34m  8.70 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=4,n_kv=52224,rel_extent=1025,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0):                 2028 runs -   500.87 us/run -   2.57 GFLOP/run - [1;34m  5.12 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=4,n_kv=2048,rel_extent=1025,mask_kind=2,kv_type=f16,rel_type=f32,strided=0,far_pad=0,rot=1024):                23856 runs -    42.11 us/run - 100.66 MFLOP/run - [1;34m  2.39 TFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=16384,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               3479 runs -   311.79 us/run - 201.33 MFLOP/run - [1;34m645.71 GFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=65536,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               1000 runs -  1140.98 us/run - 805.31 MFLOP/run - [1;34m705.80 GFLOPS[0m
+  FLASH_ATTN_EXT_BANDED(d=128,n_head=24,n_head_kv=8,n_q=1,n_kv=131072,rel_extent=2049,mask_kind=1,kv_type=f16,rel_type=f32,strided=0,far_pad=0,dyn_pos=1):               504 runs -  2232.58 us/run -   1.61 GFLOP/run - [1;34m721.41 GFLOPS[0m
+  Backend ROCm0: [1;32mOK[0m
+Backend 2/2: CPU
+  Skipping
+2/2 backends passed
+[1;32mOK[0m

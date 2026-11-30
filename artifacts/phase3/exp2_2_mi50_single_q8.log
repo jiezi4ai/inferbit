@@ -1,0 +1,11 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Instinct MI50/MI60, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           pp512 |        703.24 ± 6.06 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |          pp2048 |        858.20 ± 1.70 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |          pp4096 |        839.86 ± 1.00 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |         pp16384 |       680.39 ± 27.59 |
+| inkling2 ?B Q8_0               |  25.85 GiB |    26.07 B | ROCm       |  99 |     1024 |   1 |           tg128 |         40.64 ± 0.14 |
+
+build: b9a7f70 (10)

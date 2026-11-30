@@ -1,0 +1,3 @@
+SWA_TAIL_ONLY Equivalence: exact_text_match=True | len=592 vs 592
+  tail=0: pp=1416.64 t/s, tg=108.63 t/s, draft=109/124
+  tail=1: pp=1443.39 t/s, tg=102.87 t/s, draft=109/126

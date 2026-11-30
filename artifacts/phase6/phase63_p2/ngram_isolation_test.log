@@ -1,0 +1,2 @@
+{"isolated": {"isolate": 1, "same_slot_draft_n": 0, "other_slot_draft_n": 0, "same_slot_acc": 0, "other_slot_acc": 0}, "shared_legacy": {"isolate": 0, "same_slot_draft_n": 7, "other_slot_draft_n": 7, "same_slot_acc": 4, "other_slot_acc": 4}}
+NGRAM_ISOLATION_VERIFIED_OK

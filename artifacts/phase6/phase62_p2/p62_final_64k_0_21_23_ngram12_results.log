@@ -1,0 +1,2 @@
+{"mode": "64k_synth_temp0", "prompt_n": 58617, "pp": 2133.14, "pred_n": 128, "tg": 144.76, "draft_n": 143, "draft_acc": 106, "accept_rate": 74.1, "needle_ok": true}
+Telemetry [p62_final_64k_0_21_23_ngram12]: Peak VRAM MI50=2.22 GiB, 7900XT=18.15 GiB (OK) | MI50 max junc/mem=65.0/51.0C (OK) max_pwr=209.0W | 7900XT max junc/mem=79.0/80.0C max_pwr=365.0W

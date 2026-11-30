@@ -1,0 +1,3 @@
+[Check] Verified 144 loop gate tensors: non_zero_low16 = 0 (100% lossless)
+[Check] File size reduction: 54.00 MiB (56623104 bytes)
+[Done] Wrote /path/to/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf (25.8568 GiB) in 40.7s
