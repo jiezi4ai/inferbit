@@ -33,12 +33,14 @@ HWMON_7900="$(ls -d "${DEV_7900}"/hwmon/hwmon* 2>/dev/null | head -n 1 || true)"
 
 LPID=""
 MON_PID=""
-KLD_GOLD="${REPO_ROOT}/artifacts/phase7/p66_probe/kld16k_gold.logits"
-KLD_CORPUS="${REPO_ROOT}/artifacts/phase7/p66_probe/kld16k_corpus.txt"
+KLD_GOLD="${KLD_GOLD:-${ART_DIR}/.tmp_kld16k_gold.logits}"
+KLD_CORPUS="${KLD_CORPUS:-${ART_DIR}/.tmp_kld16k_corpus.txt}"
+KLD_CLEANUP_TMP=0
 
 cleanup() {
   if [[ -n "$MON_PID" ]]; then kill "$MON_PID" 2>/dev/null || true; MON_PID=""; fi
   if [[ -n "$LPID" ]]; then kill "$LPID" 2>/dev/null || true; wait "$LPID" 2>/dev/null || true; LPID=""; fi
+  if [[ "$KLD_CLEANUP_TMP" == "1" ]]; then rm -f "$KLD_GOLD" "$KLD_CORPUS"; fi
 }
 trap cleanup EXIT
 
@@ -86,8 +88,12 @@ wait_health() {
 }
 
 summarize_telemetry() {
-  local tag="$1" tellog="$2" reslog="$3"
-  python3 - "$tag" "$tellog" << 'PYEOF' | tee -a "$reslog"
+  local tag="$1" tellog="$2" reslog="$3" write_mode="${4:-append}"
+  local tee_flags=(-a)
+  if [[ "$write_mode" == "overwrite" ]]; then
+    tee_flags=()
+  fi
+  python3 - "$tag" "$tellog" << 'PYEOF' | tee "${tee_flags[@]}" "$reslog"
 import csv, sys
 tag, path = sys.argv[1], sys.argv[2]
 max_v0 = max_v1 = 0
@@ -188,6 +194,42 @@ PYEOF
   grep -E "ink2 verify" "$ART_DIR/verify_p66_nmse.log" || true
 
   echo "=== [G2-5] 16K Decode KLD Gate (F16 SWA & SWA Q8_0 via INKLING2_SWA_KV_Q8=1) ==="
+  if [[ ! -s "$KLD_CORPUS" || ! -s "$KLD_GOLD" ]]; then
+    KLD_CLEANUP_TMP=1
+    python3 - "$PUBLIC_SRC" "$KLD_CORPUS" << 'PYEOF'
+import glob, os, sys
+src, out = sys.argv[1], sys.argv[2]
+files = [
+    os.path.join(src, "README.md"),
+    *sorted(glob.glob(os.path.join(src, "docs", "**", "*.md"), recursive=True)),
+    os.path.join(src, "src", "llama-context.cpp"),
+    os.path.join(src, "src", "llama-kv-cache.cpp"),
+]
+buf, total = [], 0
+for p in files:
+    if not os.path.isfile(p): continue
+    with open(p, errors="ignore") as f: txt = f.read()
+    buf.append(f"\n// === FILE: {os.path.relpath(p, src)} ===\n" + txt)
+    total += len(txt)
+    if total >= 230000: break
+with open(out, "w") as f:
+    f.write("\n".join(buf))
+print(f"Built 16K KLD corpus: {out} ({os.path.getsize(out)} bytes)")
+PYEOF
+    rm -f "$KLD_GOLD"
+    # Match decode-path -b 8 -ub 8 on gold base so candidate and reference use symmetric batching
+    INKLING2_FAST_DEV_LAYERS="6-17,23" \
+    INKLING2_GLOBAL_ATTN_FAST_DEV="1" \
+    INKLING2_OUTPUT_DEV="1" \
+    INKLING2_GLOBAL_KV_Q8="0" \
+    INKLING2_SWA_KV_Q8="0" \
+    INKLING2_IMPLICIT_CAUSAL_MASK="1" \
+    "$OPT_DUAL/llama-perplexity" \
+      -m "$MODEL_Q8" -f "$KLD_CORPUS" \
+      -ngl 99 -fa 1 -c 16384 -b 8 -ub 8 --chunks 1 \
+      --kl-divergence-base "$KLD_GOLD" \
+      > "$ART_DIR/kld16k_base_q8_f16.log" 2>&1
+  fi
   python3 "$REPO_ROOT/scripts/benchmarks/inferbit_quality_gate.py" kld \
     --bin "$OPT_DUAL/llama-perplexity" --model "$MODEL_FP4Q8" --corpus "$KLD_CORPUS" \
     --kld-base "$KLD_GOLD" --kv-mode k8v4 --hip-visible-devices 1 \
@@ -293,8 +335,22 @@ def fmt(task, resp, extra=None):
 
 r1 = chat([{"role": "system", "content": "You are a precise systems engineer auditing a C++ codebase."},
            {"role": "user", "content": doc + "\n\nList the three exact AUDIT_MARKER codes (ALPHA, BETA, GAMMA) found in the codebase above, one per line."}], 384)
-c1 = (r1["choices"][0]["message"].get("content") or "") + (r1["choices"][0]["message"].get("reasoning_content") or "")
-print(json.dumps(fmt("multi_needle_3depth", r1, {"hits": {"a": "COBALT-1094-VORTEX" in c1, "b": "QUARTZ-5528-MERIDIAN" in c1, "g": "AMBER-9317-SOLSTICE" in c1}})))
+msg1 = r1["choices"][0]["message"]
+content1 = msg1.get("content") or ""
+reason1 = msg1.get("reasoning_content") or ""
+finish1 = r1["choices"][0].get("finish_reason")
+non_empty_c1 = bool(content1.strip())
+print(json.dumps(fmt("multi_needle_3depth", r1, {
+    "finish_reason": finish1,
+    "content_len": len(content1),
+    "reasoning_len": len(reason1),
+    "hits": {
+        "a": non_empty_c1 and ("COBALT-1094-VORTEX" in content1),
+        "b": non_empty_c1 and ("QUARTZ-5528-MERIDIAN" in content1),
+        "g": non_empty_c1 and ("AMBER-9317-SOLSTICE" in content1),
+    },
+    "reasoning_hits": {"a": "COBALT-1094-VORTEX" in reason1, "b": "QUARTZ-5528-MERIDIAN" in reason1, "g": "AMBER-9317-SOLSTICE" in reason1},
+})))
 
 r2 = chat([{"role": "system", "content": "You are a precise systems engineer auditing a C++ codebase."},
            {"role": "user", "content": doc + "\n\nWrite a concise 5-point technical summary of the memory management, KV cache, and context lifecycle architecture shown in the source files above."}], 256)
@@ -458,7 +514,7 @@ PYEOF
   fi
   grep -E "graphs reused|graph reallocs" "$srvlog" | tail -n 4 || true
   stop_server
-  summarize_telemetry "np_${tag}" "$tellog" "${ART_DIR}/np_${tag}_telemetry_summary.log"
+  summarize_telemetry "np_${tag}" "$tellog" "${ART_DIR}/np_${tag}_telemetry_summary.log" overwrite
 }
 
 run_np() {

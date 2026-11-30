@@ -1832,9 +1832,11 @@ static __global__ void ink2_moe_mmvq_situ_kernel(
 
 #pragma unroll
         for (int i = 0; i < c_rows_per_block; ++i) {
-            const int64_t row_off = (int64_t) i * stride_row_x + kbx;
-            tmp_g[i] += vec_dot_q_cuda(vx_ptr, y_blk, kbx_gate + row_off, kqs);
-            tmp_u[i] += vec_dot_q_cuda(vx_ptr, y_blk, kbx_up   + row_off, kqs);
+            if (c_rows_per_block == 1 || row0 + i < n_ff) {
+                const int64_t row_off = (int64_t) i * stride_row_x + kbx;
+                tmp_g[i] += vec_dot_q_cuda(vx_ptr, y_blk, kbx_gate + row_off, kqs);
+                tmp_u[i] += vec_dot_q_cuda(vx_ptr, y_blk, kbx_up   + row_off, kqs);
+            }
         }
     }
 

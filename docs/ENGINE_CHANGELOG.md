@@ -4,8 +4,11 @@
 
 ## 提交演进序列（由新到旧）
 
-- `00c5665` (2026-11-30, 仓库 `eb4df88`) perf(phase6.6): add fwht DPP, 3-way RMSNorm fusion, SWA Q8_0, WMMA16, and np draft sync
-- `14b49db` (2026-11-30, 仓库 `1422551`) perf(inkling2): Phase 6.5 HIP DPP, ON_DEVICE fix, RLS discrete tiers, async pinned ckpt, and ngram compete
+### 本项目定制优化提交（`3d6f749` 起）
+
+- *(audit-hardening, 2026-11-30)* fix(engine): guard `ink2_moe_mmvq_situ_kernel` row bounds (`mmvq.cu`), sync speculative controller state on multi-slot draft truncation (`common_speculative_truncate_last_draft`), finalize pending async checkpoints before reuse lookup (`server-context.cpp`), harden `INKLING2_FAST_DEV_LAYERS` parser (`llama-model.cpp`), and add `LLM_ARCH_INKLING2` guard + unified KV log (`llama-kv-cache-iswa.cpp`)
+- `00c5665` (2026-11-30, 仓库 `eb4df88`) perf(phase6.6): add fwht DPP, 3-way RMSNorm fusion, SWA Q8_0, WMMA16, and np draft sync *(门禁状态：16K KLD PASS；仓库内旧版 `verify_p66_nmse.log`/`trace_fv2_*.log` 产自 `14b49db`，生产脚本已通过 `INKLING2_ENABLE_P65_P66=0` 默认守卫，待实机复跑终版校验并归档后转正)*
+- `14b49db` (2026-11-30, 仓库 `1422551`) perf(inkling2): Phase 6.5 HIP DPP, ON_DEVICE fix, RLS discrete tiers, async pinned ckpt, and ngram compete *(门禁状态：16K KLD / ctest / test-backend-ops PASS；`gate_p65_identity` 与 `ttft_*_on` `rewind_exact_match` 待二分复验闭环，生产默认已通过 `INKLING2_ENABLE_P65_P66=0` 隔离)*
 - `1748383` (2026-11-29) perf(hip): add RDNA3 register-level Split-K GQA=3 K8V4/K8V8 FA decode kernel (Opt-2A)
 - `4c82aa6` (2026-11-29) perf(inkling2): Phase 6.3 AVX2+FMA softmax, lazy sampler clone, ctx-aware DFlash2, and per-slot ngram-mod isolation
 - `01b70db` (2026-11-29) perf(inkling2): Phase 6.2 O(V+|q|) rejection sampling, survival-MLE adaptive DFlash2, ngram-mod SWA guard, lm_head pre-slice, and fused MMVQ SITU MoE
@@ -21,6 +24,9 @@
 - `7c5cd66` (2026-11-23) feat(inkling2): enable dual-GPU sm-tensor, loop-coherent fast-dev split, and gfx1100 dyn-pos far-decode
 - `723ec0e` (2026-11-23) fix(hip): harden gfx906 far-pos and GQA=3 fattn-tile guards
 - `3d6f749` (2026-11-23) feat(hip): add gfx906 dynamic-pos far decode and native GQA=3 fattn-tile
+
+### 上游 AMD 分支基线提交（`Makdok/llama.cpp-inkling2-amd`, `8a99999` ~ `b9a7f70`）
+
 - `b9a7f70` (2026-11-21) docs : Inkling 2 Mini on AMD GPUs (README section, build and check scripts)
 - `dd75334` (2026-11-21) tests, llama-bench : Inkling 2 cases, batched generation, diagnostics
 - `ff9ed05` (2026-11-21) ggml-backend : staged input uploads on ROCm, no GPU wait before a CPU split

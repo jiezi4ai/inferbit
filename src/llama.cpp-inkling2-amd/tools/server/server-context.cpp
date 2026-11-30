@@ -3981,6 +3981,9 @@ private:
                 for (server_slot * sp : generating) {
                     if (sp->spec_draft.size() > min_draft) {
                         sp->spec_draft.resize(min_draft);
+                        if (spec) {
+                            common_speculative_truncate_last_draft(spec.get(), sp->id, min_draft);
+                        }
                     }
                     if (sp->spec_draft_q.size() > min_draft) {
                         sp->spec_draft_q.resize(min_draft);
@@ -4317,6 +4320,8 @@ private:
                                     SLT_WRN(slot, "%s\n", st1.str().c_str());
                                 }
 
+                                // Ensure any pending async pinned-memory checkpoint has finalized before reuse lookup/load.
+                                checkpoint_finish();
                                 auto reuse = slot.prompt.get_reuse(n_past, has_new_tokens, n_swa_reuse, pos_min);
 
                                 if (reuse.ckpt) {

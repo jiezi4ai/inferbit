@@ -36,7 +36,7 @@
 ## 二、RDNA3 专用优化引擎中转、编译与 `inkling2_loop` 架构兼容改造
 
 ### 2.1 海外仓库中转与针对 `gfx1100` 构建
-1. 在本机 `WhiteNight` 克隆 `https://github.com/Makdok/llama.cpp-inkling2-amd.git`（分支 `inkling2-amd`，提交 `b9a7f70`），并通过 `rsync` 同步至 `Dual-AMD-Lab:<workspace>/src/llama.cpp-inkling2-amd`。
+1. 在本机 `local-host` 克隆 `https://github.com/Makdok/llama.cpp-inkling2-amd.git`（分支 `inkling2-amd`，提交 `b9a7f70`），并通过 `rsync` 同步至 `Dual-AMD-Lab:<workspace>/src/llama.cpp-inkling2-amd`。
 2. 使用系统 `gcc/g++ 13` 作为宿主编译器、ROCm 6.3.3 `clang++` 作为 HIP 编译器，针对 `gfx1100` 构建 `build-hip-gfx1100`：
 ```bash
 cd <workspace>/src/llama.cpp-inkling2-amd

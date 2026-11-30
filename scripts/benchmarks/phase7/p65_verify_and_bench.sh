@@ -565,9 +565,25 @@ r1 = chat([
     {"role": "system", "content": "You are a precise systems engineer auditing a C++ codebase."},
     {"role": "user", "content": doc + "\n\nList the three exact AUDIT_MARKER codes (ALPHA, BETA, GAMMA) found in the codebase above, one per line."},
 ], 384)
-c1 = (r1["choices"][0]["message"].get("content") or "") + (r1["choices"][0]["message"].get("reasoning_content") or "")
+msg1 = r1["choices"][0]["message"]
+content1 = msg1.get("content") or ""
+reason1 = msg1.get("reasoning_content") or ""
+finish1 = r1["choices"][0].get("finish_reason")
+non_empty_c1 = bool(content1.strip())
 print(json.dumps(fmt("multi_needle_3depth", r1, {
-    "hits": {"a": "COBALT-1094-VORTEX" in c1, "b": "QUARTZ-5528-MERIDIAN" in c1, "g": "AMBER-9317-SOLSTICE" in c1},
+    "finish_reason": finish1,
+    "content_len": len(content1),
+    "reasoning_len": len(reason1),
+    "hits": {
+        "a": non_empty_c1 and ("COBALT-1094-VORTEX" in content1),
+        "b": non_empty_c1 and ("QUARTZ-5528-MERIDIAN" in content1),
+        "g": non_empty_c1 and ("AMBER-9317-SOLSTICE" in content1),
+    },
+    "reasoning_hits": {
+        "a": "COBALT-1094-VORTEX" in reason1,
+        "b": "QUARTZ-5528-MERIDIAN" in reason1,
+        "g": "AMBER-9317-SOLSTICE" in reason1,
+    },
 }), ensure_ascii=False))
 
 r2 = chat([

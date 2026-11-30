@@ -24,7 +24,7 @@ if ! [[ "$NP" =~ ^[1-9][0-9]*$ ]]; then
   exit 1
 fi
 
-if [ "$HOST" != "127.0.0.1" ] && [ "$HOST" != "localhost" ] && [ -z "${LLAMA_API_KEY:-}" ]; then
+if [ "$HOST" != "127.0.0.1" ] && [ "$HOST" != "localhost" ] && [ "$HOST" != "::1" ] && [ -z "${LLAMA_API_KEY:-}" ]; then
   echo "ERROR: Refusing to bind non-loopback host '$HOST' without LLAMA_API_KEY set." >&2
   exit 1
 fi
@@ -39,27 +39,39 @@ else
   CTX_CHECKPOINTS="${INKLING2_CTX_CHECKPOINTS:-2}"
 fi
 
+export HIP_VISIBLE_DEVICES="${HIP_VISIBLE_DEVICES:-0,1}"
 export INKLING2_FAST_DEV_LAYERS="${INKLING2_FAST_DEV_LAYERS:-$DEFAULT_FAST_LAYERS}"
 export INKLING2_GLOBAL_ATTN_FAST_DEV="${INKLING2_GLOBAL_ATTN_FAST_DEV:-1}"
-export INKLING2_OUTPUT_DEV="1"
+export INKLING2_OUTPUT_DEV="${INKLING2_OUTPUT_DEV:-1}"
+DRAFT_DEV="${INKLING2_DRAFT_DEV:-ROCm1}"
 export INKLING2_IMPLICIT_CAUSAL_MASK="${INKLING2_IMPLICIT_CAUSAL_MASK:-1}"
 export INKLING2_GLOBAL_KV_Q8="${INKLING2_GLOBAL_KV_Q8:-k8v4}"
-export INKLING2_SWA_KV_Q8="${INKLING2_SWA_KV_Q8:-1}"
+# Phase 6.4 verified baseline defaults; set INKLING2_ENABLE_P65_P66=1 to opt into experimental Phase 6.5/6.6 switches
+P65_DEFAULT="${INKLING2_ENABLE_P65_P66:-0}"
+if [ "$NP" -ge 2 ]; then
+  SWA_Q8_DEFAULT="1"
+  if [ -z "${INKLING2_SWA_KV_Q8:-}" ] && [ "$P65_DEFAULT" = "0" ]; then
+    echo "INFO: NP=$NP enables INKLING2_SWA_KV_Q8=1 as VRAM guardrail (override with INKLING2_SWA_KV_Q8=0)." >&2
+  fi
+else
+  SWA_Q8_DEFAULT="$P65_DEFAULT"
+fi
+export INKLING2_SWA_KV_Q8="${INKLING2_SWA_KV_Q8:-$SWA_Q8_DEFAULT}"
 export INKLING2_FAR_DECODE_MAX_Q="${INKLING2_FAR_DECODE_MAX_Q:-8}"
 export INKLING2_DFLASH_SWA_TAIL_ONLY="${INKLING2_DFLASH_SWA_TAIL_ONLY:-1}"
 export INKLING2_DFLASH2_ADAPTIVE="${INKLING2_DFLASH2_ADAPTIVE:-1}"
 export INKLING2_DFLASH2_CTX_AWARE="${INKLING2_DFLASH2_CTX_AWARE:-1}"
-export INKLING2_DFLASH2_RLS="${INKLING2_DFLASH2_RLS:-1}"
+export INKLING2_DFLASH2_RLS="${INKLING2_DFLASH2_RLS:-$P65_DEFAULT}"
 export INKLING2_DFLASH2_GREEDY_P_MIN="${INKLING2_DFLASH2_GREEDY_P_MIN:-0.0}"
 export INKLING2_NGRAM_ISOLATE="${INKLING2_NGRAM_ISOLATE:-1}"
-export INKLING2_NGRAM_COMPETE="${INKLING2_NGRAM_COMPETE:-1}"
+export INKLING2_NGRAM_COMPETE="${INKLING2_NGRAM_COMPETE:-$P65_DEFAULT}"
 export INKLING2_DSPARK_ADAPTIVE="${INKLING2_DSPARK_ADAPTIVE:-1}"
-export INKLING2_SERVER_CKPT_EQUAL="${INKLING2_SERVER_CKPT_EQUAL:-1}"
-export INKLING2_SERVER_CKPT_PINNED="${INKLING2_SERVER_CKPT_PINNED:-1}"
+export INKLING2_SERVER_CKPT_EQUAL="${INKLING2_SERVER_CKPT_EQUAL:-$P65_DEFAULT}"
+export INKLING2_SERVER_CKPT_PINNED="${INKLING2_SERVER_CKPT_PINNED:-$P65_DEFAULT}"
 export INKLING2_NP_SYNC_DRAFT="${INKLING2_NP_SYNC_DRAFT:-1}"
 export INKLING2_NP_MAX_VERIFY_TOKENS="${INKLING2_NP_MAX_VERIFY_TOKENS:-32}"
-export GGML_CUDA_INK2_FWHT_DPP="${GGML_CUDA_INK2_FWHT_DPP:-1}"
-export GGML_CUDA_INK2_FUSE_V2="${GGML_CUDA_INK2_FUSE_V2:-1}"
+export GGML_CUDA_INK2_FWHT_DPP="${GGML_CUDA_INK2_FWHT_DPP:-$P65_DEFAULT}"
+export GGML_CUDA_INK2_FUSE_V2="${GGML_CUDA_INK2_FUSE_V2:-$P65_DEFAULT}"
 export GGML_CUDA_INK2_MMA_FAR_MIN_Q="${GGML_CUDA_INK2_MMA_FAR_MIN_Q:-4}"
 export GGML_CUDA_INK2_MOE_F16="${GGML_CUDA_INK2_MOE_F16:-16}"
 export GGML_CUDA_INK2_MOE_F16_Q="${GGML_CUDA_INK2_MOE_F16_Q:-64}"
@@ -86,7 +98,7 @@ case "$DRAFTER" in
   dflash2_ngram)
     DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
-      -md "$DRAFT_MODEL" -ngld 99 -devd ROCm1
+      -md "$DRAFT_MODEL" -ngld 99 -devd "$DRAFT_DEV"
       --spec-type ngram-mod,draft-dflash2
       --spec-ngram-mod-n-match "${INKLING2_NGRAM_MATCH:-12}"
       --spec-ngram-mod-n-min "${INKLING2_NGRAM_MIN:-3}"
@@ -99,7 +111,7 @@ case "$DRAFTER" in
   dflash2)
     DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
-      -md "$DRAFT_MODEL" -ngld 99 -devd ROCm1
+      -md "$DRAFT_MODEL" -ngld 99 -devd "$DRAFT_DEV"
       --spec-type draft-dflash2
       --spec-draft-sampling "${INKLING2_DRAFT_SAMPLING:-probabilistic}"
       --spec-draft-n-max "${INKLING2_DRAFT_N_MAX:-7}"
@@ -109,7 +121,7 @@ case "$DRAFTER" in
   dspark)
     DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
-      -md "$DRAFT_MODEL" -ngld 99 -devd ROCm1
+      -md "$DRAFT_MODEL" -ngld 99 -devd "$DRAFT_DEV"
       --spec-type draft-dspark
       --spec-draft-sampling "${INKLING2_DRAFT_SAMPLING:-probabilistic}"
       --spec-draft-n-max "${INKLING2_DRAFT_N_MAX:-3}"

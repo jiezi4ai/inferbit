@@ -18,8 +18,10 @@ import build_native_fp4_q8_gguf as builder  # noqa: E402
 GGML_TYPE_F32 = 0
 GGML_TYPE_Q8_0 = 8
 GGML_TYPE_Q5_K = 13
+GGML_TYPE_IQ4_XS = 23
 GGML_TYPE_BF16 = 30
-GGML_TYPE_NVFP4 = 39
+GGML_TYPE_TQ2_0 = 35
+GGML_TYPE_NVFP4 = 40
 
 
 def _pack_str(text: str) -> bytes:
@@ -161,3 +163,37 @@ def test_rejects_missing_or_non_q8_donor_tensor(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="expected Q8_0"):
         builder.build_hybrid_gguf(str(base_path), str(donor_path), str(out_path))
+
+
+def test_grafts_iq_and_tq_sub_q8_tensors(tmp_path: Path) -> None:
+    base_path = tmp_path / "base_iq.gguf"
+    donor_path = tmp_path / "donor_iq.gguf"
+    out_path = tmp_path / "out_iq.gguf"
+
+    q8_payload = bytes((i * 23 + 1) % 251 for i in range(8 * 34))
+    nvfp4_payload = bytes((i * 5) % 251 for i in range(128))
+
+    _write_synthetic_gguf(
+        base_path,
+        [
+            ("blk.0.ffn_gate_up_exps.weight", (256,), GGML_TYPE_NVFP4, nvfp4_payload),
+            ("blk.21.ffn_gate_up_exps.weight", (256,), GGML_TYPE_IQ4_XS, b"\x03" * 136),
+            ("blk.22.ffn_gate_up_exps.weight", (256,), GGML_TYPE_TQ2_0, b"\x04" * 66),
+        ],
+    )
+    _write_synthetic_gguf(
+        donor_path,
+        [
+            ("blk.0.ffn_gate_up_exps.weight", (256,), GGML_TYPE_Q8_0, q8_payload),
+            ("blk.21.ffn_gate_up_exps.weight", (256,), GGML_TYPE_Q8_0, q8_payload),
+            ("blk.22.ffn_gate_up_exps.weight", (256,), GGML_TYPE_Q8_0, q8_payload),
+        ],
+    )
+
+    grafted = builder.build_hybrid_gguf(str(base_path), str(donor_path), str(out_path))
+    assert grafted == ["blk.21.ffn_gate_up_exps.weight", "blk.22.ffn_gate_up_exps.weight"]
+
+    out_idx = builder.parse_gguf_header(str(out_path))
+    assert out_idx.by_name["blk.0.ffn_gate_up_exps.weight"].ttype == GGML_TYPE_NVFP4
+    assert out_idx.by_name["blk.21.ffn_gate_up_exps.weight"].ttype == GGML_TYPE_Q8_0
+    assert out_idx.by_name["blk.22.ffn_gate_up_exps.weight"].ttype == GGML_TYPE_Q8_0

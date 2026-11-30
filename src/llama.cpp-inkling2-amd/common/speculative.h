@@ -96,6 +96,9 @@ int32_t common_speculative_swa_prefill_window(const common_speculative * spec);
 // generate drafts for the sequences specified with `common_speculative_get_draft_params`
 void common_speculative_draft(common_speculative * spec);
 
+// synchronize internal draft length tracking after an external truncation (e.g. multi-slot draft alignment)
+void common_speculative_truncate_last_draft(common_speculative * spec, llama_seq_id seq_id, size_t new_len);
+
 // informs the speculative context that n_accepted tokens were accepted by the target model
 void common_speculative_accept(common_speculative * spec, llama_seq_id, uint16_t n_accepted);
 

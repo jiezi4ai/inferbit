@@ -21,7 +21,8 @@ def convert_gguf_loop_gates_to_bf16(src_path: str, dst_path: str) -> None:
 
     with open(src_path, "rb") as fin:
         magic, version, n_tensors, n_kv = struct.unpack("<4sIQQ", fin.read(24))
-        assert magic == b"GGUF", f"Invalid magic: {magic}"
+        if magic != b"GGUF":
+            raise ValueError(f"Invalid GGUF magic: {magic!r}")
 
         def read_str():
             n = struct.unpack("<Q", fin.read(8))[0]
@@ -40,6 +41,8 @@ def convert_gguf_loop_gates_to_bf16(src_path: str, dst_path: str) -> None:
                 else:
                     for _ in range(alen):
                         skip_val(atype)
+            else:
+                raise ValueError(f"Unsupported GGUF metadata type: {vtype}")
 
         alignment = 32
         for _ in range(n_kv):
@@ -47,6 +50,8 @@ def convert_gguf_loop_gates_to_bf16(src_path: str, dst_path: str) -> None:
             vtype = struct.unpack("<I", fin.read(4))[0]
             if k == "general.alignment" and vtype == 4:
                 alignment = struct.unpack("<I", fin.read(4))[0]
+                if alignment <= 0 or (alignment & (alignment - 1)) != 0:
+                    raise ValueError(f"Invalid general.alignment value: {alignment}")
             else:
                 skip_val(vtype)
 
@@ -69,6 +74,19 @@ def convert_gguf_loop_gates_to_bf16(src_path: str, dst_path: str) -> None:
         header_end = fin.tell()
         data_start = (header_end + alignment - 1) // alignment * alignment
         src_DataLen = src_size - data_start
+        if src_DataLen < 0:
+            raise ValueError(f"Truncated GGUF file: size={src_size} < data_start={data_start}")
+
+        # Verify tensor offsets are monotonically non-decreasing and within file bounds
+        prev_offset = 0
+        for t in tensors:
+            off = t["old_offset"]
+            if off < prev_offset or off > src_DataLen:
+                raise ValueError(
+                    f"Non-monotonic or out-of-bounds tensor offset for {t['name']}: "
+                    f"offset={off}, prev={prev_offset}, data_len={src_DataLen}"
+                )
+            prev_offset = off
 
         fin.seek(0)
         header_buf = bytearray(fin.read(data_start))
@@ -88,18 +106,34 @@ def convert_gguf_loop_gates_to_bf16(src_path: str, dst_path: str) -> None:
 
             is_loop_ctrl = ("_ctrl_" in t["name"]) and t["ttype"] == GGML_TYPE_F32
             if is_loop_ctrl:
-                assert ne * 4 == old_span, f"Unexpected span for {t['name']}: {old_span} vs {ne*4}"
+                expected_nbytes = ne * 4
+                if old_span < expected_nbytes:
+                    raise ValueError(
+                        f"Unexpected span for {t['name']}: {old_span} < {expected_nbytes}"
+                    )
                 fin.seek(data_start + t["old_offset"])
-                raw = fin.read(ne * 4)
+                raw = fin.read(expected_nbytes)
+                if len(raw) != expected_nbytes:
+                    raise ValueError(
+                        f"Unexpected EOF reading {t['name']}: got {len(raw)} of {expected_nbytes} bytes"
+                    )
                 u16 = array.array("H")
                 u16.frombytes(raw)
+                if sys.byteorder != "little":
+                    u16.byteswap()
                 low16 = u16[0::2]
                 nz = sum(1 for x in low16 if x != 0)
                 total_non_zero_low16 += nz
-                assert nz == 0, f"Tensor {t['name']} has {nz} non-zero lower 16-bit elements!"
+                if nz != 0:
+                    raise ValueError(
+                        f"Tensor {t['name']} has {nz} non-zero lower 16-bit elements!"
+                    )
 
+                hi16 = array.array("H", u16[1::2])
+                if sys.byteorder != "little":
+                    hi16.byteswap()
                 t["is_conv"] = True
-                t["bf16_bytes"] = u16[1::2].tobytes()
+                t["bf16_bytes"] = hi16.tobytes()
                 new_nbytes = ne * 2
                 new_span = (new_nbytes + alignment - 1) // alignment * alignment
                 t["new_span"] = new_span
@@ -122,36 +156,43 @@ def convert_gguf_loop_gates_to_bf16(src_path: str, dst_path: str) -> None:
         print(f"[Check] Verified {converted_count} loop gate tensors: non_zero_low16 = {total_non_zero_low16} (100% lossless)")
         print(f"[Check] File size reduction: {saved_bytes / (1024*1024):.2f} MiB ({saved_bytes} bytes)")
 
-        tmp_dst = dst_path + ".tmp"
-        with open(tmp_dst, "wb") as fout:
-            fout.write(header_buf)
-            chunk_size = 64 * 1024 * 1024
-            i = 0
-            while i < len(tensors):
-                t = tensors[i]
-                if t["is_conv"]:
-                    fout.write(t["bf16_bytes"])
-                    pad = t["new_span"] - len(t["bf16_bytes"])
-                    if pad > 0:
-                        fout.write(b"\x00" * pad)
-                    i += 1
-                else:
-                    # Coalesce contiguous non-converted tensors for fast streaming copy
-                    run_start = t["old_offset"]
-                    run_bytes = 0
-                    while i < len(tensors) and not tensors[i]["is_conv"]:
-                        run_bytes += tensors[i]["old_span"]
+        tmp_dst = f"{dst_path}.tmp.{os.getpid()}"
+        try:
+            with open(tmp_dst, "wb") as fout:
+                fout.write(header_buf)
+                chunk_size = 64 * 1024 * 1024
+                i = 0
+                while i < len(tensors):
+                    t = tensors[i]
+                    if t["is_conv"]:
+                        fout.write(t["bf16_bytes"])
+                        pad = t["new_span"] - len(t["bf16_bytes"])
+                        if pad > 0:
+                            fout.write(b"\x00" * pad)
                         i += 1
-                    fin.seek(data_start + run_start)
-                    rem = run_bytes
-                    while rem > 0:
-                        blk = fin.read(min(chunk_size, rem))
-                        if not blk:
-                            raise RuntimeError("Unexpected EOF while copying tensor data")
-                        fout.write(blk)
-                        rem -= len(blk)
-
-        os.replace(tmp_dst, dst_path)
+                    else:
+                        # Coalesce contiguous non-converted tensors for fast streaming copy
+                        run_start = t["old_offset"]
+                        run_bytes = 0
+                        while i < len(tensors) and not tensors[i]["is_conv"]:
+                            run_bytes += tensors[i]["old_span"]
+                            i += 1
+                        fin.seek(data_start + run_start)
+                        rem = run_bytes
+                        while rem > 0:
+                            blk = fin.read(min(chunk_size, rem))
+                            if not blk:
+                                raise RuntimeError("Unexpected EOF while copying tensor data")
+                            fout.write(blk)
+                            rem -= len(blk)
+            os.replace(tmp_dst, dst_path)
+        except Exception:
+            if os.path.exists(tmp_dst):
+                try:
+                    os.unlink(tmp_dst)
+                except OSError:
+                    pass
+            raise
         dt = time.time() - t0
         dst_size = os.path.getsize(dst_path)
         print(f"[Done] Wrote {dst_path} ({dst_size / (1024**3):.4f} GiB) in {dt:.1f}s")

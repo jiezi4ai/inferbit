@@ -152,7 +152,7 @@ E graph_reserve: failed to allocate compute buffers
    ```
    要点：HIP（非 Vulkan）、`-ub 512`（非 1024）、`-np 1`、F16 KV（64k 下 q8_0 KV 并不必要且精度受损）。
 2. **测试现场已恢复**：双卡显存归零（MI50 10.4 MiB / 7900XT ~58 MiB 空闲基线），无任何推理进程残留；sd-server/ComfyUI 在阶段一前置检查时即未驻留，无恢复项。
-3. **原始数据存档**：`WhiteNight:/home/user/sandbox/inkling-2-mini-deployment/artifacts/phase2/`（原 `../artifacts/phase2/`，含双后端 bench/flow/server/VRAM 日志与 128k 负样本全程日志）；可复用脚本归档于 `../scripts/benchmarks/phase2/`（`p2_bench.sh` / `p2_run.sh` / `p2_flow.py`，均含 PCI 自适应与 needle 修复），生产脚本镜像位于 `../scripts/production/`。
+3. **原始数据存档**：`local-host:/home/user/sandbox/inkling-2-mini-deployment/artifacts/phase2/`（原 `../artifacts/phase2/`，含双后端 bench/flow/server/VRAM 日志与 128k 负样本全程日志）；可复用脚本归档于 `../scripts/benchmarks/phase2/`（`p2_bench.sh` / `p2_run.sh` / `p2_flow.py`，均含 PCI 自适应与 needle 修复），生产脚本镜像位于 `../scripts/production/`。
 
 ---
 

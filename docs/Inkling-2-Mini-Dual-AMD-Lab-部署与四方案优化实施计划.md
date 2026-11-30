@@ -146,16 +146,16 @@ mv $DEST/ggml-org/Inkling-2-Mini-Q8_0.gguf $DEST/
 
 ---
 
-## 五、国外依赖/工具中转策略（WhiteNight → Dual-AMD-Lab）
+## 五、国外依赖/工具中转策略（local-host → Dual-AMD-Lab）
 
 网络实测结论：
-- 本机 `WhiteNight`（/home/user/sandbox 所在机器）直连 GitHub / HuggingFace 畅通，磁盘 817G 可用；
+- 本机 `local-host`（/home/user/sandbox 所在机器）直连 GitHub / HuggingFace 畅通，磁盘 817G 可用；
 - 主机 `Dual-AMD-Lab` 访问 modelscope.cn 正常（HTTP 302 → 200），访问国外源受限；
 - 本机 → 主机 SSH 通畅。
 
 中转流程（以 RDNA3/双卡优化引擎为例，本地镜像已统一收纳于 `inkling-2-mini-deployment/src/`）：
 ```bash
-# 1) 在本机 WhiteNight 上克隆海外仓库
+# 1) 在本机 local-host 上克隆海外仓库
 cd /home/user/sandbox/inkling-2-mini-deployment/src
 git clone --branch inkling2-amd https://github.com/Makdok/llama.cpp-inkling2-amd.git
 
@@ -333,7 +333,7 @@ HIP_VISIBLE_DEVICES=1 ./build-hip/bin/llama-server \
 | B | https://modelscope.cn/models/bartowski/thinkingmachines_Inkling-2-Mini-GGUF | thinkingmachines_Inkling-2-Mini-Q6_K.gguf (23.00G)<br>mmproj-...-Q8_0.gguf (0.32G，可选) |
 | C | https://modelscope.cn/models/ggml-org/Inkling-2-Mini-GGUF | Inkling-2-Mini-Q8_0.gguf (25.91G) |
 
-## 附录 B：海外中转源汇总（经 WhiteNight:/home/user/Download）
+## 附录 B：海外中转源汇总（经 local-host:/home/user/Download）
 
 | 内容 | 来源 | 用途 |
 | :--- | :--- | :--- |

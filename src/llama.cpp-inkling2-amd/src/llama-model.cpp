@@ -1876,8 +1876,18 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
             std::fill(phys_dev.begin(), phys_dev.end(), ld0);
             const char * p = fast_layers_env;
             while (*p) {
+                while (*p == ' ' || *p == '\t' || *p == ',') {
+                    ++p;
+                }
+                if (!*p) {
+                    break;
+                }
                 int s = -1, e = -1, n = 0;
                 if (sscanf(p, "%d-%d%n", &s, &e, &n) >= 2 && s >= 0 && e >= s) {
+                    if (s >= n_layer_phys || e >= n_layer_phys) {
+                        LLAMA_LOG_WARN("%s: INKLING2_FAST_DEV_LAYERS range %d-%d clamped to [0, %d)\n",
+                                __func__, s, e, n_layer_phys);
+                    }
                     for (int ip = s; ip <= e && ip < n_layer_phys; ++ip) {
                         phys_dev[ip] = ld1;
                     }
@@ -1886,10 +1896,9 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
                     phys_dev[s] = ld1;
                     p += n;
                 } else {
+                    LLAMA_LOG_WARN("%s: failed to parse INKLING2_FAST_DEV_LAYERS at '%s' (full='%s'); remaining tokens ignored\n",
+                            __func__, p, fast_layers_env);
                     break;
-                }
-                if (*p == ',') {
-                    ++p;
                 }
             }
             const char * out_dev_env = std::getenv("INKLING2_OUTPUT_DEV");

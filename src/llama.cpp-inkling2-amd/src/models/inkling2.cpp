@@ -410,6 +410,11 @@ llama_model_inkling2::graph::graph(const llm_graph_params & params) : llm_graph_
     }();
     const bool banded_std = inkling2_banded_enabled && cparams.flash_attn &&
         (n_tokens > n_tokens_banded_min || (inkling2_far_enabled && n_tokens >= n_tokens_far_min));
+    // Note (P1-2 architectural boundary): banded_decode_base requires ubatch.n_seqs == 1 because
+    // llama_kv_cache::get_n_kv_pos_contiguous() enforces sinfo.n_stream() == 1 && ubatch.n_seqs_unq == 1
+    // and ggml_flash_attn_ext_banded reshapes Q/rel_far with ne[3] == 1. Multi-slot (-np >= 2) verify
+    // batches (n_seqs >= 2, n_tokens <= 32) therefore fall back to the dense chunked relative-bias path
+    // until multi-stream contiguous KV tracking and ne[3] == n_stream banded FA kernels are co-implemented.
     const bool banded_decode_base = !banded_std && inkling2_banded_enabled && inkling2_far_enabled &&
         cparams.flash_attn && n_tokens >= 1 && n_tokens <= n_far_decode_max_q &&
         ubatch.n_seqs == 1 && n_kv_decode_far_min > 0;

@@ -24,9 +24,14 @@ GGML_TYPE_Q8_0 = 8
 QK8_0 = 32
 Q8_0_BLOCK_BYTES = 34
 
-# Legacy and K-quant types strictly below Q8_0 precision:
-# Q4_0(2), Q4_1(3), Q5_0(6), Q5_1(7), Q2_K(10), Q3_K(11), Q4_K(12), Q5_K(13), Q6_K(14)
-SUB_Q8_QUANT_TYPES: frozenset[int] = frozenset({2, 3, 6, 7, 10, 11, 12, 13, 14})
+# Legacy, K-quant, I-quant, and T-quant types strictly below Q8_0 precision
+# (intentionally excluding native NVFP4=40 and MXFP4=39 which are preserved):
+# Q4_0(2), Q4_1(3), Q5_0(6), Q5_1(7), Q2_K(10)..Q6_K(14),
+# IQ2_XXS(16)..IQ4_XS(23), IQ1_M(29), TQ1_0(34), TQ2_0(35),
+# Q1_0(41), Q2_0(42), IQ1_XS(64)..IQ1_XXXS(66)
+SUB_Q8_QUANT_TYPES: frozenset[int] = frozenset(
+    {2, 3, 6, 7, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 29, 34, 35, 41, 42, 64, 65, 66}
+)
 
 SCALAR_KV_SIZES: dict[int, int] = {
     0: 1,   # UINT8

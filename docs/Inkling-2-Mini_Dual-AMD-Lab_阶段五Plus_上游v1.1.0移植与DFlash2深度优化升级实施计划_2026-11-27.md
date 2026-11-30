@@ -121,7 +121,7 @@ flowchart LR
    - **选项 B（全量终极冲刺 · 约 5~6 天）**：在选项 A 基础上继续推进 **Component 5 ~ 6**（补全 `recurrent state` 隔离与融合绑定的 `Opt-1A` 8/8 全局迁快卡 + `PR #32065` few-row MMQ for `MUL_MAT_ID` + `Opt-2A` Split-Key `n_q=1..8` 核）；
    - **选项 C（选项 A + 周边补齐）**：顺手评测 ModelScope `UD-Q8_K_XL`（`21.30 GiB`）、补齐方案 D（7900 XT 单卡 + DFlash2）脚本及多模态 `mmproj` 验证。
 2. **`DFlash2` 权重获取与中转方式**：
-   - 官方 `incoai/Inkling-2-Mini-DFlash2`（`model.safetensors` `989 MB`）托管在 HuggingFace；按既有中转策略在**本机 `WhiteNight`** 下载、校验哈希并用打好 PR #33073 补丁的 `convert_hf_to_gguf.py` 转换为 `dflash2-Inkling-2-Mini-Q8_0.gguf`（`~0.52 GiB`）与 `F16` 对照版，再 `rsync` 至 `Dual-AMD-Lab:/path/to/models/Inkling-2-Mini/`。请确认是否同意该中转转换流程？
+   - 官方 `incoai/Inkling-2-Mini-DFlash2`（`model.safetensors` `989 MB`）托管在 HuggingFace；按既有中转策略在**本机 `local-host`** 下载、校验哈希并用打好 PR #33073 补丁的 `convert_hf_to_gguf.py` 转换为 `dflash2-Inkling-2-Mini-Q8_0.gguf`（`~0.52 GiB`）与 `F16` 对照版，再 `rsync` 至 `Dual-AMD-Lab:/path/to/models/Inkling-2-Mini/`。请确认是否同意该中转转换流程？
 3. **全局 4-bit KV 精度策略（Component 4 `Opt-2B`）**：
    - 由于仓库已原生内置 `fwht.cu` Hadamard 旋转（`n_rot_k=128, n_rot_v=64`），实现 **`Q4_0` 旋转全局 KV（省 ~47% 显存）** 与 **非对称 `K=Q8_0, V=Q4_0`（省 ~25% 显存）** 仅需同一套零缓冲 `block_q4_0` FlashAttn 加载器，几乎无额外工程成本。
    - 建议**同时支持 `INKLING2_GLOBAL_KV_Q8=q4_0`（对比 `n_rot_v=64` vs `128`）与 `k8v4`**，通过 235k 大海捞针 + `KLD < 0.008` 实测数据决定 256k 默认模式，您是否同意？

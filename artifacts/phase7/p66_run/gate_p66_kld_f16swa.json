@@ -1,6 +1,6 @@
 {
   "gate": "kld",
-  "model": "/home/jiezi/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf",
+  "model": "/home/user/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf",
   "kv_mode": "k8v4",
   "ctk": "f16",
   "ctv": "f16",

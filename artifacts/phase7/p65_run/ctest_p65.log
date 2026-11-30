@@ -1,4 +1,4 @@
-Test project /home/jiezi/Packages/llama.cpp-inkling2-amd/build-hip-dual
+Test project /home/user/Packages/llama.cpp-inkling2-amd/build-hip-dual
     Start 18: test-sampling
 1/4 Test #18: test-sampling .........................   Passed    1.05 sec
     Start 26: test-chat

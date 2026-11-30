@@ -215,6 +215,9 @@ struct common_speculative_impl {
 
     virtual void accept(llama_seq_id seq_id, uint16_t n_accepted, bool is_other) = 0;
 
+    // (optional) synchronize internal draft length bookkeeping after external truncation
+    virtual size_t truncate_last_draft(llama_seq_id /*seq_id*/, size_t /*new_len*/) { return 0; }
+
     // (optional) serialize/restore per-seq internal state (e.g. eagle3's deferred boundary).
     virtual bool get_state(llama_seq_id /*seq_id*/, std::vector<uint8_t> & /*data*/) const { return false; }
     virtual void set_state(llama_seq_id /*seq_id*/, const std::vector<uint8_t> & /*data*/) {}
@@ -1967,6 +1970,16 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         common_speculative_impl_draft_dflash::begin(seq_id, prompt);
     }
 
+    size_t truncate_last_draft(llama_seq_id seq_id, size_t new_len) override {
+        if (seq_id < 0 || seq_id >= (llama_seq_id) adapt_last_draft.size()) {
+            return 0;
+        }
+        const int32_t prev = adapt_last_draft[seq_id];
+        const int32_t next = std::min<int32_t>(prev, (int32_t) new_len);
+        adapt_last_draft[seq_id] = next;
+        return prev > next ? (size_t) (prev - next) : 0;
+    }
+
     void accept(llama_seq_id seq_id, uint16_t n_accepted, bool is_other) override {
         if (is_other || !adapt_enabled || seq_id < 0 || seq_id >= (llama_seq_id) n_seq) {
             return;
@@ -3349,6 +3362,17 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
         }
     }
 
+    size_t truncate_last_draft(llama_seq_id seq_id, size_t new_len) override {
+        if (seq_id < 0 || seq_id >= (llama_seq_id) sinfos.size()) {
+            return 0;
+        }
+        auto & sinfo = sinfos[seq_id];
+        const size_t prev = sinfo.n_draft_last;
+        const size_t next = std::min(prev, new_len);
+        sinfo.n_draft_last = next;
+        return prev > next ? (prev - next) : 0;
+    }
+
     void accept(llama_seq_id seq_id, uint16_t n_accepted, bool is_other) override {
         auto & sinfo = sinfos[seq_id];
 
@@ -4378,6 +4402,22 @@ void common_speculative_draft(common_speculative * spec) {
         if (dp.drafting) {
             dp.drafting = false;
         }
+    }
+}
+
+void common_speculative_truncate_last_draft(common_speculative * spec, llama_seq_id seq_id, size_t new_len) {
+    if (spec == nullptr || seq_id < 0 || (size_t) seq_id >= spec->impl_last.size()) {
+        return;
+    }
+
+    common_speculative_impl * impl = spec->impl_last[seq_id];
+    if (impl == nullptr) {
+        return;
+    }
+
+    const size_t dropped = impl->truncate_last_draft(seq_id, new_len);
+    if (dropped > 0) {
+        impl->n_gen_tokens -= std::min(impl->n_gen_tokens, dropped);
     }
 }
 

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -32,12 +33,13 @@ DEFAULT_PERPLEXITY_BIN = os.environ.get(
 )
 
 PM = r"(?:±|\+/-)"
-KLD_RE = re.compile(rf"Mean\s+KLD\s*:\s*([0-9.eE+-]+)(?:\s*{PM}\s*([0-9.eE+-]+))?")
-MAX_KLD_RE = re.compile(r"Maximum\s+KLD\s*:\s*([0-9.eE+-]+)")
-TOP1_RE = re.compile(rf"Same\s+top\s+p\s*:\s*([0-9.]+)(?:\s*{PM}\s*([0-9.]+))?\s*%")
-PPL_Q_RE = re.compile(rf"Mean\s+PPL\(Q\)\s*:\s*([0-9.]+)(?:\s*{PM}\s*([0-9.]+))?")
-PPL_BASE_RE = re.compile(rf"Mean\s+PPL\(base\)\s*:\s*([0-9.]+)(?:\s*{PM}\s*([0-9.]+))?")
-PPL_FINAL_RE = re.compile(rf"Final\s+estimate:\s*PPL\s*=\s*([0-9.]+)(?:\s*{PM}\s*([0-9.]+))?")
+NUM = r"(?:[+-]?(?:inf(?:inity)?|nan|[0-9]+(?:\.[0-9]*)?(?:e[+-]?[0-9]+)?|\.[0-9]+(?:e[+-]?[0-9]+)?))"
+KLD_RE = re.compile(rf"Mean\s+KLD\s*:\s*({NUM})(?:\s*{PM}\s*({NUM}))?", re.IGNORECASE)
+MAX_KLD_RE = re.compile(rf"Maximum\s+KLD\s*:\s*({NUM})", re.IGNORECASE)
+TOP1_RE = re.compile(rf"Same\s+top\s+p\s*:\s*({NUM})(?:\s*{PM}\s*({NUM}))?\s*%", re.IGNORECASE)
+PPL_Q_RE = re.compile(rf"Mean\s+PPL\(Q\)\s*:\s*({NUM})(?:\s*{PM}\s*({NUM}))?", re.IGNORECASE)
+PPL_BASE_RE = re.compile(rf"Mean\s+PPL\(base\)\s*:\s*({NUM})(?:\s*{PM}\s*({NUM}))?", re.IGNORECASE)
+PPL_FINAL_RE = re.compile(rf"Final\s+estimate:\s*PPL\s*=\s*({NUM})(?:\s*{PM}\s*({NUM}))?", re.IGNORECASE)
 
 
 def parse_perplexity_kld(output: str) -> dict[str, Any]:
@@ -119,21 +121,28 @@ def cmd_kld(args: argparse.Namespace) -> int:
         return 2
 
     passed = (
-        metrics["mean_kld"] < args.max_mean_kld
+        math.isfinite(metrics["mean_kld"])
+        and metrics["mean_kld"] < args.max_mean_kld
+        and math.isfinite(metrics["same_top1_pct"])
         and metrics["same_top1_pct"] >= args.min_top1
     )
+    if args.max_peak_kld is not None:
+        if "max_kld" not in metrics or not math.isfinite(metrics["max_kld"]) or metrics["max_kld"] > args.max_peak_kld:
+            passed = False
     report = {
         "gate": "kld",
         "model": args.model,
         "kv_mode": args.kv_mode,
         "ctk": args.ctk or "f16",
         "ctv": args.ctv or "f16",
+        "extra_env": list(args.extra_env or []),
         "ctx": args.ctx,
         "batch": args.batch,
         "ubatch": args.ubatch,
         "chunks": args.chunks,
         "thresholds": {
             "max_mean_kld": args.max_mean_kld,
+            "max_peak_kld": args.max_peak_kld,
             "min_top1_pct": args.min_top1,
         },
         "metrics": metrics,
@@ -147,18 +156,28 @@ def cmd_kld(args: argparse.Namespace) -> int:
     return 0 if passed else 1
 
 
-def query_greedy(url: str, prompt: str, max_tokens: int, seed: int, api_key: str | None) -> str:
+def query_greedy(
+    url: str,
+    prompt: str,
+    max_tokens: int,
+    seed: int,
+    api_key: str | None,
+    model_name: str = "inkling2",
+    reasoning_effort: str = "low",
+) -> str:
     base_url = validate_http_url(url)
-    payload = json.dumps({
-        "model": "inkling2",
+    body: dict[str, Any] = {
+        "model": model_name,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.0,
         "top_k": 1,
         "seed": seed,
         "max_tokens": max_tokens,
         "stream": False,
-        "chat_template_kwargs": {"reasoning_effort": "low"},
-    }).encode("utf-8")
+    }
+    if reasoning_effort:
+        body["chat_template_kwargs"] = {"reasoning_effort": reasoning_effort}
+    payload = json.dumps(body).encode("utf-8")
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
@@ -197,8 +216,14 @@ def cmd_identity(args: argparse.Namespace) -> int:
     mismatches = []
     results = []
     for idx, prompt in enumerate(prompts):
-        ref_out = query_greedy(args.ref_url, prompt, args.max_tokens, args.seed, api_key)
-        cand_out = query_greedy(args.cand_url, prompt, args.max_tokens, args.seed, api_key)
+        ref_out = query_greedy(
+            args.ref_url, prompt, args.max_tokens, args.seed, api_key,
+            model_name=args.model, reasoning_effort=args.reasoning_effort,
+        )
+        cand_out = query_greedy(
+            args.cand_url, prompt, args.max_tokens, args.seed, api_key,
+            model_name=args.model, reasoning_effort=args.reasoning_effort,
+        )
         first_diff = find_first_diff(ref_out, cand_out)
         exact = first_diff < 0
         if not exact:
@@ -232,11 +257,33 @@ def cmd_diff(args: argparse.Namespace) -> int:
     a = json.loads(Path(args.report_a).read_text(encoding="utf-8"))
     b = json.loads(Path(args.report_b).read_text(encoding="utf-8"))
     ma, mb = a.get("metrics", {}), b.get("metrics", {})
-    delta = {}
+    delta: dict[str, Any] = {}
+    warnings: list[str] = []
     for k in sorted(set(ma) | set(mb)):
         if k in ma and k in mb:
             delta[k] = {"a": ma[k], "b": mb[k], "diff": round(mb[k] - ma[k], 6)}
-    print(json.dumps({"report_a": args.report_a, "report_b": args.report_b, "delta": delta}, indent=2))
+        else:
+            missing_in = "report_b" if k in ma else "report_a"
+            warnings.append(f"Metric '{k}' missing in {missing_in}")
+    passed_a = a.get("passed")
+    passed_b = b.get("passed")
+    status_regressed = (passed_a is True and passed_b is False)
+    if status_regressed:
+        warnings.append("Gate status regressed: passed True -> False")
+    summary = {
+        "report_a": args.report_a,
+        "report_b": args.report_b,
+        "passed_a": passed_a,
+        "passed_b": passed_b,
+        "status_regressed": status_regressed,
+        "warnings": warnings,
+        "delta": delta,
+    }
+    print(json.dumps(summary, indent=2))
+    if warnings:
+        for w in warnings:
+            print(f"[diff] WARNING: {w}", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -260,6 +307,7 @@ def build_parser() -> argparse.ArgumentParser:
     pk.add_argument("--ubatch", type=int, default=8)
     pk.add_argument("--chunks", type=int, default=1)
     pk.add_argument("--max-mean-kld", type=float, default=0.008)
+    pk.add_argument("--max-peak-kld", type=float, default=None, help="Optional upper bound on Maximum KLD")
     pk.add_argument("--min-top1", type=float, default=97.0)
     pk.add_argument("--out", default="")
     pk.set_defaults(func=cmd_kld)
@@ -268,6 +316,8 @@ def build_parser() -> argparse.ArgumentParser:
     pi.add_argument("--ref-url", required=True, help="Reference server URL (e.g. http://127.0.0.1:8080)")
     pi.add_argument("--cand-url", required=True, help="Candidate server URL (e.g. http://127.0.0.1:8081)")
     pi.add_argument("--prompt-file", default="")
+    pi.add_argument("--model", default="inkling2", help="Model name sent in chat completion payload")
+    pi.add_argument("--reasoning-effort", default="low", help="chat_template_kwargs.reasoning_effort (empty to omit)")
     pi.add_argument("--max-tokens", type=int, default=256)
     pi.add_argument("--seed", type=int, default=42)
     pi.add_argument("--api-key", default=None)

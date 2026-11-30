@@ -94,43 +94,56 @@ llama_kv_cache_iswa::llama_kv_cache_iswa(
 
     ggml_type type_k_base = type_k;
     ggml_type type_v_base = type_v;
-    if (const char * e = std::getenv("INKLING2_GLOBAL_KV_Q8"); e && e[0] != '\0' && e[0] != '0') {
-        if (v_trans) {
-            LLAMA_LOG_WARN("%s: INKLING2_GLOBAL_KV_Q8=%s ignored because V cache is transposed (enable -fa 1)\n", __func__, e);
-        } else {
-            if (e[0] == 'v' || e[0] == 'V') {
-                // F16 K + Q8_0 V hybrid on non-SWA global layers
-                type_v_base = GGML_TYPE_Q8_0;
-            } else if ((e[0] == 'q' || e[0] == 'Q') && e[1] == '4') {
-                // Native Q4_0 K + Q4_0 V with built-in FWHT Hadamard rotation on non-SWA global layers
-                type_k_base = GGML_TYPE_Q4_0;
-                type_v_base = GGML_TYPE_Q4_0;
-            } else if ((e[0] == 'k' || e[0] == 'K') && e[1] == '8' && (e[2] == 'v' || e[2] == 'V') && e[3] == '4') {
-                // Asymmetric Q8_0 K + Q4_0 V with built-in FWHT Hadamard rotation on non-SWA global layers
-                type_k_base = GGML_TYPE_Q8_0;
-                type_v_base = GGML_TYPE_Q4_0;
-            } else {
-                // Q8_0 K + Q8_0 V on non-SWA global layers while keeping SWA layers at type_k/type_v (e.g. F16)
-                type_k_base = GGML_TYPE_Q8_0;
-                type_v_base = GGML_TYPE_Q8_0;
-            }
-            LLAMA_LOG_INFO("%s: INKLING2_GLOBAL_KV_Q8=%s -> non-SWA global KV using %s/%s, SWA KV keeping %s/%s\n",
-                    __func__, e,
-                    ggml_type_name(type_k_base), ggml_type_name(type_v_base),
-                    ggml_type_name(type_k), ggml_type_name(type_v));
-        }
-    }
+    ggml_type type_k_swa  = type_k;
+    ggml_type type_v_swa  = type_v;
+    const char * e_global = nullptr;
+    const char * e_swa    = nullptr;
+    bool kv_override_applied = false;
 
-    ggml_type type_k_swa = type_k;
-    ggml_type type_v_swa = type_v;
-    if (const char * e_swa = std::getenv("INKLING2_SWA_KV_Q8"); e_swa && e_swa[0] != '\0' && e_swa[0] != '0') {
-        if (v_trans) {
-            LLAMA_LOG_WARN("%s: INKLING2_SWA_KV_Q8=%s ignored because V cache is transposed (enable -fa 1)\n", __func__, e_swa);
-        } else {
-            type_k_swa = GGML_TYPE_Q8_0;
-            type_v_swa = GGML_TYPE_Q8_0;
-            LLAMA_LOG_INFO("%s: INKLING2_SWA_KV_Q8=%s -> SWA KV using %s/%s\n",
-                    __func__, e_swa, ggml_type_name(type_k_swa), ggml_type_name(type_v_swa));
+    if (model.arch == LLM_ARCH_INKLING2) {
+        if (const char * e = std::getenv("INKLING2_GLOBAL_KV_Q8"); e && e[0] != '\0' && e[0] != '0') {
+            if (v_trans) {
+                LLAMA_LOG_WARN("%s: INKLING2_GLOBAL_KV_Q8=%s ignored because V cache is transposed (enable -fa 1)\n", __func__, e);
+            } else {
+                e_global = e;
+                kv_override_applied = true;
+                if (e[0] == 'v' || e[0] == 'V') {
+                    // F16 K + Q8_0 V hybrid on non-SWA global layers
+                    type_v_base = GGML_TYPE_Q8_0;
+                } else if ((e[0] == 'q' || e[0] == 'Q') && e[1] == '4') {
+                    // Native Q4_0 K + Q4_0 V with built-in FWHT Hadamard rotation on non-SWA global layers
+                    type_k_base = GGML_TYPE_Q4_0;
+                    type_v_base = GGML_TYPE_Q4_0;
+                } else if ((e[0] == 'k' || e[0] == 'K') && e[1] == '8' && (e[2] == 'v' || e[2] == 'V') && e[3] == '4') {
+                    // Asymmetric Q8_0 K + Q4_0 V with built-in FWHT Hadamard rotation on non-SWA global layers
+                    type_k_base = GGML_TYPE_Q8_0;
+                    type_v_base = GGML_TYPE_Q4_0;
+                } else {
+                    // Q8_0 K + Q8_0 V on non-SWA global layers while keeping SWA layers at type_k/type_v (e.g. F16)
+                    type_k_base = GGML_TYPE_Q8_0;
+                    type_v_base = GGML_TYPE_Q8_0;
+                }
+            }
+        }
+
+        if (const char * e = std::getenv("INKLING2_SWA_KV_Q8"); e && e[0] != '\0' && e[0] != '0') {
+            if (v_trans) {
+                LLAMA_LOG_WARN("%s: INKLING2_SWA_KV_Q8=%s ignored because V cache is transposed (enable -fa 1)\n", __func__, e);
+            } else {
+                e_swa = e;
+                kv_override_applied = true;
+                type_k_swa = GGML_TYPE_Q8_0;
+                type_v_swa = GGML_TYPE_Q8_0;
+            }
+        }
+
+        if (kv_override_applied) {
+            LLAMA_LOG_INFO("%s: Inkling2 ISWA KV precision (GLOBAL=%s, SWA=%s) -> global=%s/%s, swa=%s/%s\n",
+                    __func__,
+                    e_global ? e_global : "default",
+                    e_swa    ? e_swa    : "default",
+                    ggml_type_name(type_k_base), ggml_type_name(type_v_base),
+                    ggml_type_name(type_k_swa),  ggml_type_name(type_v_swa));
         }
     }
 

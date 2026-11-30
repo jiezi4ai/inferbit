@@ -11,8 +11,8 @@
 ## 核心成果亮点
 
 - **异构双卡循环一致性调度（范式 IV）**：提出 `INKLING2_FAST_DEV_LAYERS` 调度策略，打破循环 Transformer 在 PCIe 4.0 x8 下的跨卡通信墙。
-- **无损混合权重 `NativeFP4-Q8` + `SWA Q8_0` / `Global K8V4` 混合 KV**：前 20 层专家采用原生 `NVFP4`，尾部 `blk.20..23` 及非专家层保留 `Q8_0/BF16`；配合 `fwht.cu` HIP DPP（`gfx1100` `ds_bpermute=0`）与 40 层 SWA `Q8_0`（`INKLING2_SWA_KV_Q8=1`），16K Decode Mean KLD 仅 **`0.00701`**（Same-Top1 **`97.44%`**），每槽位省显存 `75–115 MiB` 且多轮增量 `pp` 提速 **`+9.2% ~ +10.7%`**。
-- **全栈投机采样、三路融合与在线 2D RLS**：`O(V+|q|)` 无损 `probabilistic` 拒绝采样 + AVX2+FMA Softmax（`4.92×`）+ 每槽位隔离 `ngram-mod(12)` 4 桶贝叶斯竞争 + 在线 2D RLS 离散档位 `DFlash2` + 异步锁页 Checkpoint（中段增量 TTFT **`-73.1 ~ -82.7 ms`**）+ `ink2_rms_norm3_mul` 三路融合（`-56` launches/step）。
+- **无损混合权重 `NativeFP4-Q8` + `Global K8V4` / 可选 `SWA Q8_0` 混合 KV**：前 20 层专家采用原生 `NVFP4`，尾部 `blk.20..23` 及非专家层保留 `Q8_0/BF16`。16K KLD 口径明确区分：**Prefill 态（`-b 2048`）** `Mean KLD = 0.00551`（Same-Top1 `97.92%`）；**严格 Decode 态（`-b 8`）** `F16 SWA + K8V4` 为 `0.007136`（Same-Top1 `97.34%`），开启实验项 `SWA Q8_0`（`INKLING2_SWA_KV_Q8=1`）+ `fwht.cu` HIP DPP 后为 **`0.007006`**（Same-Top1 **`97.44%`**，每槽位省显存 `75–115 MiB` 且多轮增量 `pp` 提速 `+9.2% ~ +10.7%`）。
+- **全栈投机采样与生产门禁分级**：已闭环的 Phase 6.4 生产默认基线包含 `O(V+|q|)` 无损 `probabilistic` 拒绝采样 + AVX2+FMA Softmax（`4.92×`）+ 每槽位隔离 `ngram-mod(12)` + `DFlash2`；Phase 6.5/6.6 新增的 2D RLS、贝叶斯竞争、异步锁页 Checkpoint、`fwht` DPP 与三路 RMSNorm 融合（`-56` launches/step）通过 `INKLING2_ENABLE_P65_P66=1` 显式 opt-in（默认 `0`，待实机完成贪心一致性/回退确定性/终版 NMSE 复验归档后转正）。
 - **单用户全档位实测成绩（Phase 6.6 `eb4df88`）**：
   - **64k 纯单卡（7900 XT 零 PCIe 跳）**：真实代码库 `t=0` Needle **`134.02 t/s`**（`40.53 ms/step`）、增量 `pp 1,511.7`（`+9.2%`），`t=1` 代码 **`95.83 t/s`**（`+12.8%`），7900 XT 显存 **`18.79 GiB`**（MI50 静默 `20W`）。
   - **128k 异构双卡（`0-21,23`）**：真实代码库 `t=0` Needle **`127.74 t/s`**（`+18.1%`），`t=1` `58.9–112.9 t/s`，7900 XT 显存 **`18.65 GiB`**，MI50 结温 `59–65°C`。
@@ -86,7 +86,7 @@ bash scripts/production/inkling2-dual-fp4q8-128k.sh 8080 127.0.0.1 131072 4
 ```
 
 > [!IMPORTANT]
-> **安全提示**：所有生产脚本默认仅绑定 `127.0.0.1`。如需对外暴露（例如 `HOST=0.0.0.0`），必须预先设置 `LLAMA_API_KEY` 环境变量，否则脚本将拒绝启动。
+> **安全提示**：所有生产脚本默认仅绑定 `127.0.0.1`（同时允许 `localhost` 与 `::1`）。如需对外暴露（例如 `HOST=0.0.0.0`），必须预先设置 `LLAMA_API_KEY` 环境变量，否则脚本将拒绝启动。`.env.example` 中与单/双卡拓扑及模型路径相关的场景覆盖项默认保持注释，以便各生产脚本自动选择安全配置。
 
 ---
 
@@ -123,17 +123,17 @@ bash scripts/production/inkling2-dual-fp4q8-128k.sh 8080 127.0.0.1 131072 4
 
 ---
 
-## 附录 A、推荐生产部署模式速查（Phase 6.6 最新升级版）
+## 附录 A、推荐生产部署模式速查
 
-> 主力 `NativeFP4-Q8` 及 `Q8_0`/`UD-Q4_K_M` 生产脚本（`2b8f406`）已默认集成 Phase 6.5 + 6.6 全套已验证开关：`INKLING2_SWA_KV_Q8=1`、`INKLING2_DFLASH2_RLS=1`、`INKLING2_NGRAM_ISOLATE=1`、`INKLING2_NGRAM_COMPETE=1`、`INKLING2_SERVER_CKPT_EQUAL=1`、`INKLING2_SERVER_CKPT_PINNED=1`、`INKLING2_NP_SYNC_DRAFT=1`、`GGML_CUDA_INK2_FWHT_DPP=1`、`GGML_CUDA_INK2_FUSE_V2=1`、`GGML_CUDA_INK2_MOE_F16=16`；第 4 参数或 `NP=2/4` 自动切换双卡安全分层与 `-ub 512` / `--ctx-checkpoints 1` 显存护栏。支持 `SLOT_SAVE_PATH=/path/to/slots` 与 `ENABLE_METRICS=1`。
+> **生产稳定性分级**：所有 `scripts/production/*.sh` 脚本默认采用**已闭环的 Phase 6.4 稳定基线**（默认 `INKLING2_ENABLE_P65_P66=0`），避免尚未完成终版门禁闭环的 Phase 6.5/6.6 实验开关（`INKLING2_DFLASH2_RLS`、`INKLING2_NGRAM_COMPETE`、`INKLING2_SERVER_CKPT_EQUAL/PINNED`、`GGML_CUDA_INK2_FWHT_DPP`、`GGML_CUDA_INK2_FUSE_V2` 及单用户 `INKLING2_SWA_KV_Q8`）进入默认生产路径；当 `NP >= 2` 时自动启用双卡安全分层、`-ub 512`、`--ctx-checkpoints 1`、`INKLING2_NP_SYNC_DRAFT=1` 与 `INKLING2_SWA_KV_Q8=1` 显存护栏。如需启用完整 Phase 6.5/6.6 性能栈，请显式传入 `INKLING2_ENABLE_P65_P66=1`。支持 `SLOT_SAVE_PATH=/path/to/slots` 与 `ENABLE_METRICS=1`。
 
-| 场景定位 | 推荐脚本 | 推荐参数与并发模式 | 显存占用与实测性能（Phase 6.5 / 6.6） |
+| 场景定位 | 推荐脚本 | 推荐参数与并发模式 | 显存占用与实测性能（含 `INKLING2_ENABLE_P65_P66=1` 实测值） |
 | :--- | :--- | :--- | :--- |
-| **全能旗舰主力 64k / 128k / 256k 🏆**<br>`NativeFP4-Q8` 单用户（`NP=1`） | [inkling2-dual-fp4q8-64k.sh](scripts/production/inkling2-dual-fp4q8-64k.sh)<br>[inkling2-dual-fp4q8-128k.sh](scripts/production/inkling2-dual-fp4q8-128k.sh)<br>[inkling2-dual-fp4q8-256k.sh](scripts/production/inkling2-dual-fp4q8-256k.sh) | `lbf16-NativeFP4-Q8` + 隔离竞争 `dflash2_ngram` + `SWA Q8_0` + `K8V4` + `FWHT DPP` + `FUSE_V2` + `2D RLS`；64k 默认单卡 7900XT / 128k `0-21,23` / 256k `0-19,23`（`-ub 1024`） | 64k 单卡：`t=0` Needle **`134.02`** / 增量 `pp 1,511.7`（`+9.2%`），`t=1` 代码 **`95.83 t/s`**（7900XT **`18.79 GiB`**，MI50 `0.01 GiB / 20W`）<br>128k：`t=0` Needle **`127.74`** / 摘要 `31.65 ms/step`，`t=1` **`58.9–112.9 t/s`**（7900XT **`18.65 GiB`**，MI50 `59–65°C`）<br>256k：`t=1` Needle **`101.01 t/s`**，`t=0` 延迟 `-1.93~2.42 ms/step`（7900XT **`18.19 GiB`**，MI50 `76–78°C`） |
-| **多槽位并发 64k / 128k (`-np 2 / 4`) ⚡**<br>`NativeFP4-Q8` 统一合批 | 同上，追加第 4 参数 `2` 或 `4`（或 `NP=2/4`） | 自动切换双卡安全分层（64k `-np 2`: `0-21,23`，`-np 4`: `0-20,23`；128k `-np 2/4`: `0-19,23`）+ `-ub 512` + `--ctx-checkpoints 1` + `NP_SYNC_DRAFT=1` + `MOE_F16=16` | 64k `-np 2`：**`79.45 t/s`**（`18.93 GiB` ✅）；64k `-np 4`：**`115.15 t/s` (`+40.0%`)**（`18.02 GiB` ✅）<br>128k `-np 2`：**`85.32 t/s` (`+17.7%`)**（`18.86 GiB` ✅）；128k `-np 4`：**`106.85 t/s` (`+32.6%`)**（`18.74 GiB` ✅，MI50 `46–63°C`） |
-| **全精度高保真 64k / 128k / 256k ⭐**<br>异构双卡纯 `Q8_0` + `dflash2_ngram` | [inkling2-dual-q8-64k.sh](scripts/production/inkling2-dual-q8-64k.sh)<br>[inkling2-dual-q8-128k.sh](scripts/production/inkling2-dual-q8-128k.sh)<br>[inkling2-dual-q8-256k.sh](scripts/production/inkling2-dual-q8-256k.sh) | `lbf16-Q8_0` + `dflash2_ngram` + `Opt-1A=1` + `SWA Q8_0` + `K8V4`；64k/128k `6-17,23`（`-ub 1024`），256k `6-17`（`-ub 512`） | 128k：`t=0` Needle **`75.75`** / 摘要 `48.30` / 代码 `63.91`，`t=1` Needle **`79.83 t/s`**（7900XT `18.01 GiB`，MI50 `85–87°C`）<br>256k：`t=0` Needle **`76.93` (`+43.8%`)** / 代码 `59.49`，`t=1` **`45.7–75.9 t/s`**（7900XT `18.25 GiB`，3/3 Needle 命中） |
-| **显存裕量优先 64k / 128k / 256k 🚀**<br>异构双卡 `UD-Q4_K_M` + `dflash2_ngram` | [inkling2-dual-q4-64k.sh](scripts/production/inkling2-dual-q4-64k.sh)<br>[inkling2-dual-q4-128k.sh](scripts/production/inkling2-dual-q4-128k.sh)<br>[inkling2-dual-q4-256k.sh](scripts/production/inkling2-dual-q4-256k.sh) | `lbf16-UD-Q4_K_M` + `dflash2_ngram` + `FAST_DEV=0-19,23` + `SWA Q8_0` + `K8V4`（`NP>=2` 自动 `-ub 512`） | 128k：真实代码库 `pp 1,591 / 代码 80.1 t/s`（7900XT `16.41 GiB`）<br>256k：真实 230k `pp 1,212 / 代码 66.2 t/s`（7900XT `18.04 GiB`，3/3 Needle 命中） |
-| **单卡超长上下文**<br>MI50 32GB `64k / 128k` | [inkling2-mi50-q4km-64k.sh](scripts/production/inkling2-mi50-q4km-64k.sh)<br>[inkling2-mi50-q4km-128k.sh](scripts/production/inkling2-mi50-q4km-128k.sh) | `lbf16-UD-Q4_K_M`，`HIP_VISIBLE_DEVICES=0`，`GQA3_MAX_Q=32` + Phase 6.6 开关，`-ub 1024 -np 1 --ctx-checkpoints 2` | 64k `18.38 GiB`（`pp 386 / tg 30.6`）<br>128k `21.15 GiB`（`pp 307~332 / tg 26.8`） |
+| **全能旗舰主力 64k / 128k / 256k 🏆**<br>`NativeFP4-Q8` 单用户（`NP=1`） | [inkling2-dual-fp4q8-64k.sh](scripts/production/inkling2-dual-fp4q8-64k.sh)<br>[inkling2-dual-fp4q8-128k.sh](scripts/production/inkling2-dual-fp4q8-128k.sh)<br>[inkling2-dual-fp4q8-256k.sh](scripts/production/inkling2-dual-fp4q8-256k.sh) | 默认 Phase 6.4 稳定基线（`K8V4` + `F16 SWA` + 隔离 `dflash2_ngram`）；设 `INKLING2_ENABLE_P65_P66=1` 开启 `SWA Q8_0` / `FWHT DPP` / `FUSE_V2` / `2D RLS`；64k 默认单卡 7900XT / 128k `0-21,23` / 256k `0-19,23`（`-ub 1024`） | 64k 单卡：`t=0` Needle **`134.02`** / 增量 `pp 1,511.7`（`+9.2%`），`t=1` 代码 **`95.83 t/s`**（7900XT **`18.79 GiB`**，MI50 `0.01 GiB / 20W`；`F16 SWA` 为 `18.91 GiB`）<br>128k：`t=0` Needle **`127.74`** / 摘要 `31.65 ms/step`，`t=1` **`58.9–112.9 t/s`**（7900XT **`18.65 GiB`**，MI50 `59–65°C`）<br>256k：`t=1` Needle **`101.01 t/s`**，`t=0` 延迟 `-1.93~2.42 ms/step`（7900XT **`18.19 GiB`**，MI50 `76–78°C`） |
+| **多槽位并发 64k / 128k (`-np 2 / 4`) ⚡**<br>`NativeFP4-Q8` 统一合批 | 同上，追加第 4 参数 `2` 或 `4`（或 `NP=2/4`） | 自动切换双卡安全分层（64k `-np 2`: `0-21,23`，`-np 4`: `0-20,23`；128k `-np 2/4`: `0-19,23`）+ `-ub 512` + `--ctx-checkpoints 1` + `SWA_KV_Q8=1` + `NP_SYNC_DRAFT=1` + `MOE_F16=16` | 64k `-np 2`：**`79.45 t/s`**（`18.93 GiB` ✅）；64k `-np 4`：**`115.15 t/s` (`+40.0%`)**（`18.02 GiB` ✅）<br>128k `-np 2`：**`85.32 t/s` (`+17.7%`)**（`18.86 GiB` ✅）；128k `-np 4`：**`106.85 t/s` (`+32.6%`)**（`18.74 GiB` ✅，MI50 `46–63°C`） |
+| **全精度高保真 64k / 128k / 256k ⭐**<br>异构双卡纯 `Q8_0` + `dflash2_ngram` | [inkling2-dual-q8-64k.sh](scripts/production/inkling2-dual-q8-64k.sh)<br>[inkling2-dual-q8-128k.sh](scripts/production/inkling2-dual-q8-128k.sh)<br>[inkling2-dual-q8-256k.sh](scripts/production/inkling2-dual-q8-256k.sh) | `lbf16-Q8_0` + `dflash2_ngram` + `Opt-1A=1` + `K8V4`（`NP>=2` 自动 `SWA Q8_0`）；64k/128k `6-17,23`（`-ub 1024`），256k `6-17`（`-ub 512`） | 128k：`t=0` Needle **`75.75`** / 摘要 `48.30` / 代码 `63.91`，`t=1` Needle **`79.83 t/s`**（7900XT `18.01 GiB`，MI50 真实代码库 `85–87°C`）<br>256k：`t=0` Needle **`76.93` (`+43.8%`)** / 代码 `59.49`（MI50 `88.0°C`），`t=1` **`45.7–75.9 t/s`**（7900XT `18.25 GiB`，连续背靠背预填充 MI50 蓄热至 **`92.0°C ⚠️`**，需主动风道） |
+| **显存裕量优先 64k / 128k / 256k 🚀**<br>异构双卡 `UD-Q4_K_M` + `dflash2_ngram` | [inkling2-dual-q4-64k.sh](scripts/production/inkling2-dual-q4-64k.sh)<br>[inkling2-dual-q4-128k.sh](scripts/production/inkling2-dual-q4-128k.sh)<br>[inkling2-dual-q4-256k.sh](scripts/production/inkling2-dual-q4-256k.sh) | `lbf16-UD-Q4_K_M` + `dflash2_ngram` + `FAST_DEV=0-19,23` + `K8V4`（`NP>=2` 自动 `-ub 512` 与 `SWA Q8_0`） | 128k：真实代码库 `pp 1,591 / 代码 80.1 t/s`（7900XT `16.41 GiB`）<br>256k：真实 230k `pp 1,212 / 代码 66.2 t/s`（7900XT `18.04 GiB`，3/3 Needle 命中） |
+| **单卡超长上下文**<br>MI50 32GB `64k / 128k` | [inkling2-mi50-q4km-64k.sh](scripts/production/inkling2-mi50-q4km-64k.sh)<br>[inkling2-mi50-q4km-128k.sh](scripts/production/inkling2-mi50-q4km-128k.sh) | `lbf16-UD-Q4_K_M`，`HIP_VISIBLE_DEVICES=0`，`GQA3_MAX_Q=32`，`-ub 1024 -np 1 --ctx-checkpoints 2` | 64k `18.38 GiB`（`pp 386 / tg 30.6`）<br>128k `21.15 GiB`（`pp 307~332 / tg 26.8`） |
 | **单卡纯极速**<br>RX 7900 XT `32k` | 见[阶段一报告第五节](docs/Inkling-2-Mini_Dual-AMD-Lab_阶段一_方案A单卡性能评测与优化报告_2026-11-22.md#五方案-a-标准生产启动命令已验证) | `lbf16-UD-Q4_K_M`，`HIP_VISIBLE_DEVICES=1`，`F16 KV Far-Mode`，`-c 32768 -ub 512 -np 1` | 7900XT `16.29~17.02 GiB`<br>无投机 `pp 1,864~2,482` / `tg 58~72.8 tok/s` |
 
 ---
@@ -141,10 +141,10 @@ bash scripts/production/inkling2-dual-fp4q8-128k.sh 8080 127.0.0.1 131072 4
 ## 附录 B、通用避坑红线（各阶段实测沉淀）
 
 1. **严禁对非投机主模型开启 `--backend-sampling`**：Inkling-2-Mini 存在 `201,024` 填充词表掩码，RX 7900 XT 与 MI50 上均已实证开启后会产生越界/感叹号坍缩；主模型一律使用 CPU 采样（`ade9e9c` 已同步上游 `build_logits` 裁剪未填充词表 `200,058`，但生产仍保持 CPU 采样）。
-2. **混合 KV 精度选型**：推荐全档统一开启 **`INKLING2_GLOBAL_KV_Q8=k8v4`** + **`INKLING2_SWA_KV_Q8=1`**（40 SWA `Q8_0` + 8 全局 `K8V4`，配合 `fwht.cu` DPP 实现 16K `Mean KLD=0.007006`、`Same-Top1=97.44%`，兼顾单卡/多槽位显存与速度）；不建议在 256k `Q8_0` 上使用纯 `q4_0`（`Mean KLD=0.008821`）。
+2. **混合 KV 精度选型与 KLD 口径**：全局层统一推荐 **`INKLING2_GLOBAL_KV_Q8=k8v4`**（40 SWA 默认 F16，16K Decode `-b 8` `Mean KLD=0.007136` / `Same-Top1=97.34%`；Prefill `-b 2048` 口径为 `0.00551`）；多槽位并发或启用 `INKLING2_ENABLE_P65_P66=1` 时可叠加 **`INKLING2_SWA_KV_Q8=1`**（16K Decode `-b 8` `Mean KLD=0.007006` / `Same-Top1=97.44%`）；不建议在 256k `Q8_0` 上使用纯 `q4_0`（`Mean KLD=0.008821`）。
 3. **务必开启 `Opt-1A`、`DFlash2` 微批限额与 `-np >= 2` 显存护栏**：`Q8_0` 双卡模式始终启用 `INKLING2_GLOBAL_ATTN_FAST_DEV=1`；`DFlash2` 务必附带 `--spec-draft-n-ubatch 64`（立省 `711 MiB`）；`-np 2/4` 并发场景必须使用 `-ub 512`、双卡安全分层并**避免启用 `-kvu`**（混合循环记忆下 `-kvu` 会令并发预填充暴跌 `~10×`，应使用默认的 `INKLING2_NP_SYNC_DRAFT=1` 跨槽位统一合批）。
 4. **设备编号与 DRM 卡序**：HIP 中 `ROCm0 = MI50`、`ROCm1 = 7900 XT`，Vulkan 顺序相反；监控脚本按 PCI BDF（MI50 `0c:00.0` / 7900 XT `0f:00.0`）自适应探测。
-5. **非回环绑定安全守卫**：所有生产脚本默认绑定 `127.0.0.1`；如需跨机暴露（如 `0.0.0.0`），必须预先在环境中导出 `LLAMA_API_KEY`。
+5. **非回环绑定安全守卫**：所有生产脚本默认绑定 `127.0.0.1`（放行 `localhost` / `::1`）；如需跨机暴露（如 `0.0.0.0`），必须预先在环境中导出 `LLAMA_API_KEY`。
 
 ---
 
