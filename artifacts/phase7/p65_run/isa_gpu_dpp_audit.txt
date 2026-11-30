@@ -1,0 +1,4 @@
+mmvq.cu.o  [gfx906 ]: dpp=15259, ds_swizzle=   0, ds_bpermute=1142 | ink2_moe_mmvq_situ: dpp=180, ds_swizzle=0, ds_bpermute=16
+mmvq.cu.o  [gfx1100]: dpp= 5420, ds_swizzle=1355, ds_bpermute=   0 | ink2_moe_mmvq_situ: dpp=112, ds_swizzle=28, ds_bpermute=0
+mmvf.cu.o  [gfx906 ]: dpp=18690, ds_swizzle=   0, ds_bpermute=1400
+mmvf.cu.o  [gfx1100]: dpp=12300, ds_swizzle=3075, ds_bpermute=   0

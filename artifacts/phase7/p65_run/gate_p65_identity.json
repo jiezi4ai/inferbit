@@ -1,0 +1,32 @@
+{
+  "gate": "greedy_identity_single_gpu",
+  "passed": false,
+  "results": [
+    {
+      "prompt_idx": 0,
+      "exact_match": false,
+      "len_ref": 672,
+      "len_cand": 706
+    },
+    {
+      "prompt_idx": 1,
+      "exact_match": false,
+      "len_ref": 963,
+      "len_cand": 918
+    }
+  ],
+  "mismatches": [
+    {
+      "prompt_idx": 0,
+      "first_diff_char": 503,
+      "ref_snippet": "al.\n\nRDNA3 gfx1100 (Navi 31/RX 7900): RDNA3 has L0? RDNA has",
+      "cand_snippet": "al.\n\nRDNA3 gfx1100 (RX 7900 XTX etc): RDNA3 has L0? RDNA has"
+    },
+    {
+      "prompt_idx": 1,
+      "first_diff_char": 403,
+      "ref_snippet": "; MPMC lock-free is complex. User didn't specify. Provide SP",
+      "cand_snippet": "; MPMC lock-free is harder. User didn't specify. Provide SPS"
+    }
+  ]
+}

@@ -2477,6 +2477,29 @@ void common_prompt_checkpoint::update_tgt(
     }
 }
 
+bool common_prompt_checkpoint::update_tgt_captured(
+        llama_context * ctx,
+        size_t size,
+        common_checkpoint_spare * spare) {
+    if (ctx == nullptr || size == 0) {
+        data_tgt.clear();
+        return false;
+    }
+
+    if (spare != nullptr) {
+        spare->resize(data_tgt, size);
+    } else {
+        data_tgt.resize(size);
+    }
+
+    const size_t n = llama_state_seq_capture_data(ctx, data_tgt.data(), size);
+    if (n != size) {
+        data_tgt.clear();
+        return false;
+    }
+    return true;
+}
+
 void common_prompt_checkpoint::update_dft(
         llama_context * ctx,
         llama_seq_id seq_id,

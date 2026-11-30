@@ -1,0 +1,21 @@
+{
+  "turn0_ttft_ms": 7357.18,
+  "short_followup_ttft_ms": [
+    764.87,
+    768.9,
+    760.81,
+    745.17,
+    747.53
+  ],
+  "short_followup_median_ms": 760.81,
+  "mid_increment_ttft_ms": [
+    1806.97,
+    741.01,
+    725.5
+  ],
+  "mid_increment_median_ms": 741.01,
+  "slot_save_bytes": 19857,
+  "slot_restore_ok": true,
+  "rewind_exact_match": false,
+  "q0_sample": "The user asks: \"list 3 function names from the snippet above.\" Need answer based on snippet. Need identify function name"
+}

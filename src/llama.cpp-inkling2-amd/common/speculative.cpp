@@ -1823,6 +1823,8 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
     // alpha_hat = ema_hits / ema_trials is invariant to draft length m, eliminating low-tier ratchet lock-in.
     bool                 adapt_enabled             = true;
     bool                 adapt_ctx_aware           = true;
+    bool                 adapt_rls_enabled         = true;
+    bool                 adapt_rls_log             = false;
     bool                 adapt_mid_alpha_override  = false;
     bool                 adapt_high_alpha_override = false;
     bool                 adapt_low_n_override      = false;
@@ -1837,6 +1839,33 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
     std::vector<int32_t> adapt_last_draft;
     std::vector<int32_t> adapt_calls;
     std::vector<int32_t> adapt_cooldown;
+
+    // Online 2D forgetting-factor RLS step-cost model: T_hat(m) = theta0 + theta1 * m
+    // Selects from discrete tiers {low_n, mid_n, max_n} (plus optional skip m=0) with
+    // hysteresis to preserve HIP Graph caching across 64k/128k/256k/512k & Q4/Q8 configs.
+    struct rls_seq_state {
+        double  theta0      = 32.0;  // fixed step latency (ms): attention + 48-layer dispatch + PCIe
+        double  theta1      = 1.6;   // marginal verify latency per draft token (ms/token)
+        double  P[2][2]     = { { 25.0, 0.0 }, { 0.0, 0.25 } };
+        double  t_dft_ema   = 2.0;   // DFlash2 single-pass draft latency (ms)
+        int64_t t_step_beg  = 0;     // ggml_time_us() at draft() entry
+        int32_t updates     = 0;
+        int32_t cur_tier    = -1;    // active discrete draft length
+        int32_t hold_steps  = 0;     // dwell counter to prevent tier oscillation
+
+        void reset() {
+            theta0     = 32.0;
+            theta1     = 1.6;
+            P[0][0]    = 25.0; P[0][1] = 0.0;
+            P[1][0]    = 0.0;  P[1][1] = 0.25;
+            t_dft_ema  = 2.0;
+            t_step_beg = 0;
+            updates    = 0;
+            cur_tier   = -1;
+            hold_steps = 0;
+        }
+    };
+    std::vector<rls_seq_state> adapt_rls;
 
     common_speculative_impl_draft_dflash2(const common_params_speculative & params, uint32_t n_seq)
         : common_speculative_impl_draft_dflash(params, n_seq, COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH2)
@@ -1864,6 +1893,10 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         adapt_enabled = !(e_adapt && e_adapt[0] == '0');
         const char * e_ctx_aware = std::getenv("INKLING2_DFLASH2_CTX_AWARE");
         adapt_ctx_aware = !(e_ctx_aware && e_ctx_aware[0] == '0');
+        const char * e_rls = std::getenv("INKLING2_DFLASH2_RLS");
+        adapt_rls_enabled = !(e_rls && e_rls[0] == '0');
+        const char * e_rls_log = std::getenv("INKLING2_DFLASH2_RLS_LOG");
+        adapt_rls_log = (e_rls_log && e_rls_log[0] != '\0' && e_rls_log[0] != '0');
         if (const char * e_min = std::getenv("INKLING2_DFLASH2_MIN_ALPHA")) {
             const float v = std::strtof(e_min, nullptr);
             if (std::isfinite(v) && v >= 0.0f && v <= 1.0f) {
@@ -1908,6 +1941,7 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         adapt_last_draft.assign(n_seq, 0);
         adapt_calls.assign(n_seq, 0);
         adapt_cooldown.assign(n_seq, 0);
+        adapt_rls.resize(n_seq);
 
         // DFlash2 reads its selector lattice from h_nextn and never consumes raw logits
         init({
@@ -1927,6 +1961,7 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             adapt_last_draft[seq_id] = 0;
             adapt_calls[seq_id]      = 0;
             adapt_cooldown[seq_id]   = 0;
+            adapt_rls[seq_id].reset();
         }
 
         common_speculative_impl_draft_dflash::begin(seq_id, prompt);
@@ -1954,7 +1989,51 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             adapt_ema_trials[seq_id] = (1.0f - decay) * adapt_ema_trials[seq_id] + decay * trials;
         }
         const float alpha_hat = adapt_ema_hits[seq_id] / std::max(adapt_ema_trials[seq_id], 1e-3f);
-        if (adapt_calls[seq_id] >= 6 && alpha_hat < adapt_min_alpha) {
+
+        // Online 2D RLS update on observed step duration: dt_ms ~ theta0 + theta1 * m
+        if (adapt_rls_enabled) {
+            auto & r = adapt_rls[seq_id];
+            if (r.t_step_beg > 0) {
+                const double dt_ms = double(ggml_time_us() - r.t_step_beg) * 1e-3;
+                r.t_step_beg = 0;
+                if (dt_ms > 1.0 && dt_ms < 2000.0) {
+                    const double x0   = 1.0;
+                    const double x1   = double(m);
+                    const double pred = r.theta0 * x0 + r.theta1 * x1;
+                    // Clamp outliers once warmed up (mirrors Avalon 37581e9)
+                    const double obs  = (r.updates >= 4)
+                        ? std::min(1.5 * pred, std::max(0.67 * pred, dt_ms))
+                        : dt_ms;
+                    constexpr double lam = 0.995;
+                    const double px0 = r.P[0][0] * x0 + r.P[0][1] * x1;
+                    const double px1 = r.P[1][0] * x0 + r.P[1][1] * x1;
+                    const double den = lam + x0 * px0 + x1 * px1;
+                    if (den > 1e-9) {
+                        const double k0  = px0 / den;
+                        const double k1  = px1 / den;
+                        const double err = obs - pred;
+                        r.theta0 = std::min(400.0, std::max(5.0,  r.theta0 + k0 * err));
+                        r.theta1 = std::min(8.0,   std::max(0.25, r.theta1 + k1 * err));
+                        const double inv_lam = 1.0 / lam;
+                        const double p00 = (r.P[0][0] - k0 * px0) * inv_lam;
+                        const double p01 = (r.P[0][1] - k0 * px1) * inv_lam;
+                        const double p10 = (r.P[1][0] - k1 * px0) * inv_lam;
+                        const double p11 = (r.P[1][1] - k1 * px1) * inv_lam;
+                        r.P[0][0] = std::max(1e-6, p00);
+                        r.P[0][1] = 0.5 * (p01 + p10);
+                        r.P[1][0] = r.P[0][1];
+                        r.P[1][1] = std::max(1e-8, p11);
+                        r.updates++;
+                        if (adapt_rls_log && (r.updates % 100 == 0)) {
+                            LOG_INF("dflash2-rls[seq=%d]: step=%d m=%d dt=%.2fms theta0=%.2fms theta1=%.2fms/tok tdft=%.2fms alpha=%.3f\n",
+                                    (int) seq_id, r.updates, m, dt_ms, r.theta0, r.theta1, r.t_dft_ema, alpha_hat);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!adapt_rls_enabled && adapt_calls[seq_id] >= 6 && alpha_hat < adapt_min_alpha) {
             adapt_cooldown[seq_id] = adapt_cooldown_steps;
             adapt_calls[seq_id]    = 3; // give a 3-step probe window once cooldown expires
         }
@@ -1971,6 +2050,8 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         std::vector<int32_t> n_block    (n_seq,  0);
         std::vector<int32_t> seq_n_draft(n_seq,  0);
 
+        const int64_t t_draft_entry = adapt_rls_enabled ? ggml_time_us() : 0;
+
         int32_t batch_n_draft = 0;
         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
             auto & dp = dparams[seq_id];
@@ -1985,18 +2066,80 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             if (dp.n_max > 0) {
                 n_draft = std::min(n_draft, dp.n_max);
             }
+            const int32_t n_draft_cap = n_draft;
             if (adapt_enabled && adapt_calls[seq_id] >= 6) {
                 const float alpha_hat = adapt_ema_hits[seq_id] / std::max(adapt_ema_trials[seq_id], 1e-3f);
-                // Context-length aware relaxation: at very long contexts (>= 160k) where global attention
-                // dominates fixed per-step latency, slightly larger draft windows improve net tok/s.
-                const bool long_ctx = adapt_ctx_aware && dp.pos0 >= 163840;
-                const float mid_alpha_eff  = (long_ctx && !adapt_mid_alpha_override)  ? std::min(adapt_mid_alpha,  0.55f) : adapt_mid_alpha;
-                const float high_alpha_eff = (long_ctx && !adapt_high_alpha_override) ? std::min(adapt_high_alpha, 0.66f) : adapt_high_alpha;
-                const int32_t low_n_eff    = (long_ctx && !adapt_low_n_override)      ? std::max(adapt_low_n,      4)     : adapt_low_n;
-                if (alpha_hat < mid_alpha_eff) {
-                    n_draft = std::min(n_draft, low_n_eff);
-                } else if (alpha_hat < high_alpha_eff) {
-                    n_draft = std::min(n_draft, adapt_mid_n);
+                if (adapt_rls_enabled && adapt_rls[seq_id].updates >= 4) {
+                    auto & r = adapt_rls[seq_id];
+                    auto eval_score = [&](int32_t m) -> double {
+                        if (m <= 0) {
+                            const double t0_nodft = std::max(2.0, r.theta0 - r.t_dft_ema);
+                            return 1.0 / t0_nodft;
+                        }
+                        double e_tok = 1.0;
+                        double p_pow = 1.0;
+                        for (int32_t k = 1; k <= m; ++k) {
+                            p_pow *= double(alpha_hat);
+                            e_tok += p_pow;
+                        }
+                        const double t_hat = std::max(2.0, r.theta0 + r.theta1 * double(m));
+                        return e_tok / t_hat;
+                    };
+
+                    const int32_t tiers[4] = {
+                        0,
+                        std::min(adapt_low_n, n_draft_cap),
+                        std::min(adapt_mid_n, n_draft_cap),
+                        n_draft_cap
+                    };
+                    int32_t best_m = n_draft_cap;
+                    double  best_s = -1.0;
+                    for (int32_t m : tiers) {
+                        if (m > 0 && m < params.n_min) {
+                            continue;
+                        }
+                        const double sc = eval_score(m);
+                        if (sc > best_s) {
+                            best_s = sc;
+                            best_m = m;
+                        }
+                    }
+
+                    // Hysteresis (min 4 steps dwell + 3% margin) to avoid HIP Graph thrashing
+                    if (r.cur_tier < 0 || r.cur_tier > n_draft_cap) {
+                        r.cur_tier   = best_m;
+                        r.hold_steps = 1;
+                    } else if (best_m == r.cur_tier) {
+                        r.hold_steps++;
+                    } else {
+                        const double cur_s = eval_score(r.cur_tier);
+                        if (r.hold_steps >= 4 && best_s > cur_s * 1.03) {
+                            r.cur_tier   = best_m;
+                            r.hold_steps = 1;
+                        } else {
+                            r.hold_steps++;
+                        }
+                    }
+
+                    if (r.cur_tier == 0) {
+                        // Short probe cooldown prevents permanent lock-out
+                        adapt_cooldown[seq_id] = std::min(adapt_cooldown_steps, 8);
+                        r.cur_tier   = std::min(adapt_low_n, n_draft_cap);
+                        r.hold_steps = 0;
+                        continue;
+                    }
+                    n_draft = r.cur_tier;
+                } else {
+                    // Fallback: Phase 6.3 static context-aware threshold controller
+                    const bool long_ctx = adapt_ctx_aware && dp.pos0 >= 163840;
+                    const float mid_alpha_eff  = (long_ctx && !adapt_mid_alpha_override)  ? std::min(adapt_mid_alpha,  0.55f) : adapt_mid_alpha;
+                    const float high_alpha_eff = (long_ctx && !adapt_high_alpha_override) ? std::min(adapt_high_alpha, 0.66f) : adapt_high_alpha;
+                    const int32_t low_n_eff    = (long_ctx && !adapt_low_n_override)      ? std::max(adapt_low_n,      4)     : adapt_low_n;
+                    if (alpha_hat < mid_alpha_eff) {
+                        n_draft = std::min(n_draft, low_n_eff);
+                    } else if (alpha_hat < high_alpha_eff) {
+                        n_draft = std::min(n_draft, adapt_mid_n);
+                    }
                 }
             }
             if (n_draft < params.n_min || n_draft <= 0) {
@@ -2032,11 +2175,13 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
         }
 
         // decode all sequence's noise block in a single batch
+        const int64_t t_dft_beg = adapt_rls_enabled ? ggml_time_us() : 0;
         int ret = llama_process(ctx_dft, LLAMA_PROCESS_TYPE_DECODE, batch.get());
         if (ret != 0) {
             LOG_WRN("%s: llama_process returned %d\n", __func__, ret);
             return;
         }
+        const double dft_ms = adapt_rls_enabled ? double(ggml_time_us() - t_dft_beg) * 1e-3 : 0.0;
 
         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
             if (i_block_beg[seq_id] < 0) {
@@ -2126,6 +2271,14 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
                 }
             }
             adapt_last_draft[seq_id] = (int32_t) result.size();
+            if (adapt_rls_enabled && !result.empty()) {
+                auto & r = adapt_rls[seq_id];
+                r.t_step_beg = t_draft_entry;
+                if (dft_ms > 0.05 && dft_ms < 200.0) {
+                    const double clamped_dft = std::min(3.0 * r.t_dft_ema, dft_ms);
+                    r.t_dft_ema += 0.2 * (clamped_dft - r.t_dft_ema);
+                }
+            }
         }
     }
 };
@@ -2909,6 +3062,18 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
     // enable trace logging if LLAMA_TRACE is set
     const bool verbose;
 
+    // Basalt draft_policy.hpp-inspired Bayesian bucket competition against neural drafter (DFlash2):
+    // prevents noisy short/boilerplate n-gram matches from preempting DFlash2 and wasting a full verify step.
+    const bool compete_enabled;
+    const bool compete_log;
+
+    static constexpr int    COMPETE_BUCKETS  = 4;
+    static constexpr double COMPETE_DECAY    = 0.97;
+    static constexpr double COMPETE_PRIOR_N  = 4.0;
+    static constexpr double COMPETE_MARGIN   = 1.03; // 3% net throughput margin
+    static constexpr double COMPETE_COST_ADV = 1.05; // ngram-mod skips ~2ms DFlash2 forward pass
+    static constexpr int    COMPETE_PROBES   = 3;
+
     struct seq_info {
         // the last position in the prompt that was added to the ngram container
         size_t i_last = 0;
@@ -2919,9 +3084,52 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
         // consecutive accept rounds with low acceptance fraction (< 0.5)
         int n_low = 0;
 
+        // Bayesian bucket competition state (per sequence, reset at request boundary)
+        double  ok[COMPETE_BUCKETS]     = { 0.0, 0.0, 0.0, 0.0 };
+        double  bad[COMPETE_BUCKETS]    = { 0.0, 0.0, 0.0, 0.0 };
+        int32_t probes[COMPETE_BUCKETS] = { 0, 0, 0, 0 };
+        int32_t bucket_last             = 0;
+        int32_t hit_streak              = 0;
+        int32_t yield_streak            = 0;
+        double  base_etok               = 2.5; // EMA of (1 + n_accepted) from downstream drafter (DFlash2)
+        int32_t other_calls             = 0;
+        int32_t win_count               = 0;
+        int32_t yield_count             = 0;
+
+        void reset_compete() {
+            for (int b = 0; b < COMPETE_BUCKETS; ++b) {
+                ok[b]     = 0.0;
+                bad[b]    = 0.0;
+                probes[b] = 0;
+            }
+            bucket_last  = 0;
+            hit_streak   = 0;
+            yield_streak = 0;
+            base_etok    = 2.5;
+            other_calls  = 0;
+            win_count    = 0;
+            yield_count  = 0;
+        }
+
         // per-sequence isolated hash table (lazy-allocated on first begin())
         std::unique_ptr<common_ngram_mod> mod;
     };
+
+    static int32_t classify_bucket(size_t k, int32_t hit_streak) {
+        if (k <= 3) {
+            return 0;
+        }
+        if (k <= 5) {
+            return 1;
+        }
+        return hit_streak >= 1 ? 3 : 2;
+    }
+
+    static double bucket_rate(const seq_info & sinfo, int32_t b) {
+        static constexpr double kPriorQ[COMPETE_BUCKETS] = { 0.65, 0.78, 0.88, 0.95 };
+        return (sinfo.ok[b] + COMPETE_PRIOR_N * kPriorQ[b]) /
+               (sinfo.ok[b] + sinfo.bad[b] + COMPETE_PRIOR_N);
+    }
 
     std::vector<seq_info> sinfos;
 
@@ -2945,7 +3153,15 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
             const char * e = std::getenv("INKLING2_NGRAM_ISOLATE");
             return !(e && e[0] == '0');
         }())
-        , verbose(std::getenv("LLAMA_TRACE") != nullptr) {
+        , verbose(std::getenv("LLAMA_TRACE") != nullptr)
+        , compete_enabled([]() -> bool {
+            const char * e = std::getenv("INKLING2_NGRAM_COMPETE");
+            return !(e && e[0] == '0');
+        }())
+        , compete_log([]() -> bool {
+            const char * e = std::getenv("INKLING2_NGRAM_COMPETE_LOG");
+            return (e && e[0] != '\0' && e[0] != '0');
+        }()) {
         static_assert(sizeof(llama_token) == sizeof(common_ngram_mod::entry_t));
 
         if (!isolate_per_slot) {
@@ -2974,6 +3190,7 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
         sinfo.i_last = 0;
         sinfo.n_draft_last = 0;
         sinfo.n_low = 0;
+        sinfo.reset_compete();
 
         if (isolate_per_slot) {
             // Reset at request boundary so no prior session's prompt fragments can leak across requests.
@@ -3055,7 +3272,38 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
         }
         result.resize(result.size() - n);
 
-        // store length of drafted n-gram for later acceptance analysis
+        // Basalt-style Bayesian bucket competition against downstream neural drafter (DFlash2).
+        // Only engages once downstream drafter telemetry exists (other_calls >= 3), so standalone
+        // ngram-mod without DFlash2 is completely unaffected.
+        const int32_t b = classify_bucket(result.size(), sinfo.hit_streak);
+        if (compete_enabled && sinfo.other_calls >= 3) {
+            const double q = bucket_rate(sinfo, b);
+            double e_ngram = 1.0;
+            double p_pow   = 1.0;
+            for (size_t j = 0; j < result.size(); ++j) {
+                p_pow   *= q;
+                e_ngram += p_pow;
+            }
+            const bool under_probed   = (sinfo.probes[b] < COMPETE_PROBES && q >= 0.72);
+            const bool periodic_probe = (sinfo.yield_streak >= 16);
+            const bool wins = (e_ngram * COMPETE_COST_ADV >= sinfo.base_etok * COMPETE_MARGIN);
+            if (!wins && !under_probed && !periodic_probe) {
+                result.clear();
+                sinfo.n_draft_last = 0;
+                sinfo.yield_streak++;
+                sinfo.yield_count++;
+                if (compete_log && ((sinfo.win_count + sinfo.yield_count) % 100 == 0)) {
+                    LOG_INF("ngram-compete[seq=%d]: YIELD b=%d q=%.3f e_ng=%.2f base=%.2f wins=%d yields=%d\n",
+                            (int) seq_id, b, q, e_ngram, sinfo.base_etok, sinfo.win_count, sinfo.yield_count);
+                }
+                return;
+            }
+            sinfo.yield_streak = 0;
+            sinfo.win_count++;
+        }
+
+        // store length and bucket of drafted n-gram for later acceptance analysis
+        sinfo.bucket_last  = b;
         sinfo.n_draft_last = result.size();
     }
 
@@ -3078,14 +3326,34 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
     }
 
     void accept(llama_seq_id seq_id, uint16_t n_accepted, bool is_other) override {
+        auto & sinfo = sinfos[seq_id];
+
         if (is_other) {
+            if (compete_enabled) {
+                constexpr double decay = 0.15;
+                const double tok = 1.0 + double(n_accepted);
+                sinfo.base_etok = (sinfo.other_calls == 0)
+                    ? tok
+                    : ((1.0 - decay) * sinfo.base_etok + decay * tok);
+                sinfo.other_calls++;
+                sinfo.hit_streak = 0;
+            }
             return;
         }
 
-        auto & sinfo = sinfos[seq_id];
-
         // compute acceptance fraction if we have a recorded draft length
         if (sinfo.n_draft_last > 0) {
+            if (compete_enabled) {
+                const int32_t b = sinfo.bucket_last;
+                if (b >= 0 && b < COMPETE_BUCKETS) {
+                    const size_t k = sinfo.n_draft_last;
+                    const size_t a = std::min<size_t>(n_accepted, k);
+                    sinfo.ok[b]  = sinfo.ok[b]  * COMPETE_DECAY + double(a);
+                    sinfo.bad[b] = sinfo.bad[b] * COMPETE_DECAY + (a < k ? 1.0 : 0.0);
+                    sinfo.probes[b]++;
+                    sinfo.hit_streak = (a >= k && k >= 4) ? (sinfo.hit_streak + 1) : 0;
+                }
+            }
             const double f_acc = (double)n_accepted / (double)sinfo.n_draft_last;
             if (f_acc < 0.25) {
                 sinfo.n_low++;
@@ -3097,6 +3365,7 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
                     get_mod(seq_id).reset();
                     sinfo.n_low = 0;
                     sinfo.i_last = 0;
+                    sinfo.hit_streak = 0;
                 }
             } else {
                 sinfo.n_low = 0;

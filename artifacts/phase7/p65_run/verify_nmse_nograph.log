@@ -1,0 +1,22 @@
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 20464 MiB):
+  Device 0: Radeon RX 7900 XT, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 20464 MiB
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| inkling2 ?B Q4_K - Medium      |  16.36 GiB |    26.07 B | ROCm       |  99 |   1 |            pp64 |        203.87 ± 0.00 |
+| inkling2 ?B Q4_K - Medium      |  16.36 GiB |    26.07 B | ROCm       |  99 |   1 |            tg16 |         10.19 ± 0.00 |
+ink2 verify gate: 1632 patterns compared, max nmse 1.17e-12, 0 not comparable (output aliases an input)
+ink2 verify moe_situ: 816 patterns compared, max nmse 3.24e-14, 0 not comparable (output aliases an input)
+ink2 verify relbias: 816 patterns compared, max nmse 0, 0 not comparable (output aliases an input)
+ink2 verify q8group: 816 groups compared, max nmse 0
+ink2 verify situ: 8 patterns compared, max nmse 4.7e-15, 0 not comparable (output aliases an input)
+ink2 verify gate_tail: 192 patterns compared, max nmse 2.52e-15, 0 not comparable (output aliases an input)
+ink2 verify dconv: 304 patterns compared, max nmse 6.56e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_in: 152 patterns compared, max nmse 0, 152 not comparable (output aliases an input)
+ink2 verify moe_situ: 88 patterns compared, max nmse 4.88e-15, 0 not comparable (output aliases an input)
+ink2 verify wnorm: 912 patterns compared, max nmse 1.27e-14, 0 not comparable (output aliases an input)
+ink2 verify mix: 2280 patterns compared, max nmse 9.96e-14, 0 not comparable (output aliases an input)
+ink2 verify clip: 912 patterns compared, max nmse 1.32e-14, 0 not comparable (output aliases an input)
+ink2 verify clip: 1824 patterns compared, max nmse 5.91e-15, 0 not comparable (output aliases an input)
+ink2 verify sconv_full: 1672 patterns compared, max nmse 0, 1672 not comparable (output aliases an input)
+
+build: 149eb0e (11)

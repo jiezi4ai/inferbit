@@ -334,3 +334,37 @@ static __device__ __forceinline__ uint32_t ggml_hip_perm(const uint32_t hi, cons
     return __builtin_amdgcn_perm(hi, lo, sel);
 #endif // __has_builtin(__builtin_amdgcn_is_invocable)
 }
+
+// HIP DPP / ds_swizzle helpers for fast warp_reduce_sum (upstream llama.cpp PR #32215)
+#define GGML_HIP_DPP_QUAD_PERM_1032  0x0b1
+#define GGML_HIP_DPP_QUAD_PERM_2301  0x04e
+#define GGML_HIP_DPP_ROW_HALF_MIRROR 0x141
+#define GGML_HIP_DPP_ROW_ROR_8       0x128
+#define GGML_HIP_DPP_ROW_BCAST_15    0x142 // GCN / CDNA (Wave64)
+#define GGML_HIP_DPP_ROW_BCAST_31    0x143 // GCN / CDNA (Wave64)
+#define GGML_HIP_DPP_WAVE_ROR_1      0x13c // GCN / CDNA (Wave64)
+#define GGML_HIP_SWIZZLE_SWAP16      0x401F
+
+template<int dpp_ctrl, typename T>
+static __device__ __forceinline__ T ggml_hip_dpp_update(T x) {
+    static_assert(sizeof(T) == 4, "ggml_hip_dpp_update requires a 32-bit type");
+    union {
+        T   v;
+        int i;
+    } value;
+    value.v = x;
+    value.i = __builtin_amdgcn_update_dpp(value.i, value.i, dpp_ctrl, 0xf, 0xf, true);
+    return value.v;
+}
+
+template<int swizzle_mask, typename T>
+static __device__ __forceinline__ T ggml_hip_swizzle(T x) {
+    static_assert(sizeof(T) == 4, "ggml_hip_swizzle requires a 32-bit type");
+    union {
+        T   v;
+        int i;
+    } value;
+    value.v = x;
+    value.i = __builtin_amdgcn_ds_swizzle(value.i, swizzle_mask);
+    return value.v;
+}

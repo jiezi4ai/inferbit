@@ -1002,6 +1002,20 @@ extern "C" {
                     llama_seq_id   dest_seq_id,
            llama_state_seq_flags   flags);
 
+    // Capture a sequence's state (same layout as llama_state_seq_get_data_ext) into a context-owned
+    // pinned host buffer by queueing async D2H copies on each device stream without synchronizing.
+    // Only one capture may be pending at a time; returns 0 on failure or if unsupported.
+    LLAMA_API size_t llama_state_seq_capture(
+            struct llama_context * ctx,
+                    llama_seq_id   seq_id,
+           llama_state_seq_flags   flags);
+
+    // Synchronize all device streams and copy the previously captured state into dst.
+    LLAMA_API size_t llama_state_seq_capture_data(
+            struct llama_context * ctx,
+                         uint8_t * dst,
+                          size_t   size);
+
     //
     // Decoding
     //

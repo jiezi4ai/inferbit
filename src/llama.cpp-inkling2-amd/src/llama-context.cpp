@@ -3685,6 +3685,74 @@ private:
     size_t size_written = 0;
 };
 
+// Async D2H snapshot writer into pinned host memory: queues ggml_backend_tensor_get_async
+// on each tensor's owning GPU backend stream without synchronizing (supports heterogeneous multi-GPU).
+class llama_io_write_snapshot : public llama_io_write_i {
+public:
+    llama_io_write_snapshot(
+            uint8_t * p, size_t len, const std::vector<ggml_backend_ptr> & backends)
+        : ptr(p), buf_size(len), backends(backends) {}
+
+    void write(const void * src, size_t size) override {
+        if (size > buf_size) {
+            throw std::runtime_error("unexpectedly reached end of buffer");
+        }
+        memcpy(ptr, src, size);
+        ptr += size;
+        size_written += size;
+        buf_size -= size;
+    }
+
+    void write_tensor(ggml_tensor * tensor, size_t offset, size_t size) override {
+        if (size > buf_size) {
+            throw std::runtime_error("unexpectedly reached end of buffer");
+        }
+        ggml_backend_t backend = find_backend(tensor);
+        if (backend != nullptr) {
+            ggml_backend_tensor_get_async(backend, tensor, ptr, offset, size);
+        } else {
+            ggml_backend_tensor_get(tensor, ptr, offset, size);
+        }
+        ptr += size;
+        size_written += size;
+        buf_size -= size;
+    }
+
+    size_t n_bytes() override {
+        return size_written;
+    }
+
+private:
+    ggml_backend_t find_backend(const ggml_tensor * tensor) const {
+        if (!tensor) {
+            return nullptr;
+        }
+        ggml_backend_buffer_t buf = tensor->view_src ? tensor->view_src->buffer : tensor->buffer;
+        if (!buf) {
+            return nullptr;
+        }
+        ggml_backend_buffer_type_t buft = ggml_backend_buffer_get_type(buf);
+        ggml_backend_dev_t dev = buft ? ggml_backend_buft_get_device(buft) : nullptr;
+        if (!dev || ggml_backend_dev_type(dev) == GGML_BACKEND_DEVICE_TYPE_CPU) {
+            return nullptr;
+        }
+        if (buft != ggml_backend_dev_buffer_type(dev)) {
+            return nullptr;
+        }
+        for (const auto & b : backends) {
+            if (ggml_backend_get_device(b.get()) == dev) {
+                return b.get();
+            }
+        }
+        return nullptr;
+    }
+
+    uint8_t * ptr;
+    size_t buf_size     = 0;
+    size_t size_written = 0;
+    const std::vector<ggml_backend_ptr> & backends;
+};
+
 class llama_io_write_host : public llama_io_write_i {
 public:
     llama_io_write_host(
@@ -4263,29 +4331,92 @@ size_t llama_context::state_seq_get_data(llama_seq_id seq_id, uint8_t * dst, siz
     }
 }
 
-size_t llama_context::state_seq_set_data(llama_seq_id seq_id, const uint8_t * src, size_t size, llama_state_seq_flags flags) {
-    std::unique_ptr<llama_io_read_i> io;
+size_t llama_context::state_seq_capture(llama_seq_id seq_id, llama_state_seq_flags flags) {
     if (flags & LLAMA_STATE_SEQ_FLAGS_ON_DEVICE) {
-        // create a temporary io to read the magic and the src seq_id
-        io = std::make_unique<llama_io_read_host>(src, size);
+        return 0;
+    }
 
-        uint32_t magic_read;
-        io->read(&magic_read, sizeof(magic_read));
-        if (io_magic != magic_read) {
-            throw std::runtime_error("wrong sequence state magic");
+    const size_t size = state_seq_get_size(seq_id, flags);
+    if (size == 0) {
+        return 0;
+    }
+
+    if (!capture_buf || ggml_backend_buffer_get_size(capture_buf.get()) < size) {
+        // Releasing an existing pinned buffer may synchronize streams; allocate +1/16 headroom
+        // so growth happens at most once during a session.
+        capture_buf.reset();
+        ggml_backend_buffer_type_t buft = nullptr;
+        for (const auto & backend : backends) {
+            ggml_backend_dev_t dev = ggml_backend_get_device(backend.get());
+            if (dev && ggml_backend_dev_type(dev) != GGML_BACKEND_DEVICE_TYPE_CPU) {
+                buft = ggml_backend_dev_host_buffer_type(dev);
+                if (buft != nullptr) {
+                    break;
+                }
+            }
         }
-
-        llama_seq_id seq_id_read;
-        io->read(&seq_id_read, sizeof(seq_id_read));
-
-        GGML_ASSERT(mem_storage.find(seq_id_read) != mem_storage.end());
-
-        io = std::make_unique<llama_io_read_device>(src, size, mem_storage[seq_id_read]);
-    } else {
-        io = std::make_unique<llama_io_read_host>(src, size);
+        if (buft == nullptr) {
+            buft = ggml_backend_cpu_buffer_type();
+        }
+        capture_buf.reset(ggml_backend_buft_alloc_buffer(buft, size + size / 16));
+        if (!capture_buf) {
+            capture_size = 0;
+            return 0;
+        }
     }
 
     try {
+        llama_io_write_snapshot io(
+            (uint8_t *) ggml_backend_buffer_get_base(capture_buf.get()),
+            ggml_backend_buffer_get_size(capture_buf.get()),
+            backends);
+        io.write(&io_magic, sizeof(io_magic));
+        io.write(&seq_id, sizeof(seq_id));
+        capture_size = state_seq_write_data(io, seq_id, flags);
+        return capture_size;
+    } catch (const std::exception & err) {
+        LLAMA_LOG_ERROR("%s: error capturing state: %s\n", __func__, err.what());
+        synchronize();
+        capture_size = 0;
+        return 0;
+    }
+}
+
+size_t llama_context::state_seq_capture_data(uint8_t * dst, size_t size) {
+    if (!capture_buf || capture_size == 0 || size < capture_size) {
+        capture_size = 0;
+        return 0;
+    }
+    synchronize();
+    const size_t n = capture_size;
+    memcpy(dst, ggml_backend_buffer_get_base(capture_buf.get()), n);
+    capture_size = 0;
+    return n;
+}
+
+size_t llama_context::state_seq_set_data(llama_seq_id seq_id, const uint8_t * src, size_t size, llama_state_seq_flags flags) {
+    std::unique_ptr<llama_io_read_i> io = std::make_unique<llama_io_read_host>(src, size);
+
+    try {
+        if (flags & LLAMA_STATE_SEQ_FLAGS_ON_DEVICE) {
+            // read the magic and the src seq_id with the host io, then switch to the device io (PR #30318)
+            uint32_t magic_read;
+            io->read(&magic_read, sizeof(magic_read));
+            if (io_magic != magic_read) {
+                throw std::runtime_error("wrong sequence state magic");
+            }
+
+            llama_seq_id seq_id_read;
+            io->read(&seq_id_read, sizeof(seq_id_read));
+
+            const auto it = mem_storage.find(seq_id_read);
+            if (it == mem_storage.end()) {
+                throw std::runtime_error(format("no device state stored for seq_id %d", seq_id_read));
+            }
+
+            io = std::make_unique<llama_io_read_device>(src, size, it->second);
+        }
+
         uint32_t magic_read;
         io->read(&magic_read, sizeof(magic_read));
         if (io_magic != magic_read) {
@@ -5435,6 +5566,14 @@ size_t llama_state_seq_set_data_ext(llama_context * ctx, const uint8_t * src, si
     ctx->synchronize();
 
     return ctx->state_seq_set_data(seq_id, src, size, flags);
+}
+
+size_t llama_state_seq_capture(llama_context * ctx, llama_seq_id seq_id, llama_state_seq_flags flags) {
+    return ctx->state_seq_capture(seq_id, flags);
+}
+
+size_t llama_state_seq_capture_data(llama_context * ctx, uint8_t * dst, size_t size) {
+    return ctx->state_seq_capture_data(dst, size);
 }
 
 size_t llama_state_seq_save_file(llama_context * ctx, const char * filepath, llama_seq_id seq_id, const llama_token * tokens, size_t n_token_count) {

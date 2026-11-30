@@ -180,6 +180,8 @@ struct llama_context {
     size_t state_seq_get_size(llama_seq_id seq_id, llama_state_seq_flags flags);
 
     size_t state_seq_get_data(llama_seq_id seq_id,       uint8_t * dst, size_t size, llama_state_seq_flags flags);
+    size_t state_seq_capture     (llama_seq_id seq_id, llama_state_seq_flags flags);
+    size_t state_seq_capture_data(uint8_t * dst, size_t size);
     size_t state_seq_set_data(llama_seq_id seq_id, const uint8_t * src, size_t size, llama_state_seq_flags flags);
 
     bool state_load_file(
@@ -438,6 +440,10 @@ private:
 
     ggml_backend_t backend_cpu = nullptr;
     std::vector<ggml_backend_ptr> backends;
+
+    // Reusable pinned host buffer for async checkpoint capture (Avalon 07dcefe)
+    ggml_backend_buffer_ptr capture_buf;
+    size_t                  capture_size = 0;
 
     // training
     ggml_opt_context_t opt_ctx = nullptr;

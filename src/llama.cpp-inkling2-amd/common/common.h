@@ -1354,6 +1354,25 @@ struct common_no_init_allocator : std::allocator<T> {
 // sequence state data, filled by llama_state_seq_get_data_ext()
 using common_state_data = std::vector<uint8_t, common_no_init_allocator<uint8_t>>;
 
+// Reusable spare buffer to avoid repeated mmap/page-fault zeroing on large checkpoints.
+struct common_checkpoint_spare {
+    common_state_data buf;
+
+    void resize(common_state_data & dst, size_t size) {
+        if (dst.capacity() < size && buf.capacity() >= size) {
+            dst.swap(buf);
+        }
+        dst.resize(size);
+    }
+
+    void recycle(common_state_data & old) {
+        if (old.capacity() > buf.capacity()) {
+            buf.swap(old);
+        }
+        old.clear();
+    }
+};
+
 struct common_prompt_checkpoint {
     int64_t n_tokens;
 
@@ -1384,6 +1403,11 @@ struct common_prompt_checkpoint {
             llama_context * ctx,
             llama_seq_id seq_id,
             llama_state_seq_flags flags);
+
+    bool update_tgt_captured(
+            llama_context * ctx,
+            size_t size,
+            common_checkpoint_spare * spare = nullptr);
 
     void update_dft(
             llama_context * ctx,
