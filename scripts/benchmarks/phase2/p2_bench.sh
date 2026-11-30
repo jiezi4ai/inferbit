@@ -10,16 +10,16 @@ for d in /sys/class/drm/card*/; do
 done
 [ -z "$CARD" ] && CARD=card0
 echo "MI50_CARD:$CARD"
-MODEL=${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/thinkingmachines_Inkling-2-Mini-Q6_K.gguf
+MODEL=${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/thinkingmachines_Inkling-2-Mini-Q6_K.gguf
 VR=/sys/class/drm/$CARD/device/mem_info_vram_used
 LOG=/tmp/p2_bench_${BACKEND}.log
 VRLOG=/tmp/p2_vram_bench_${BACKEND}.log
 
 if [ "$BACKEND" = "hip" ]; then
-  BIN=$HOME/packages/llama.cpp/build-hip/bin/llama-bench
+  BIN=$HOME/Packages/llama.cpp/build-hip/bin/llama-bench
   export HIP_VISIBLE_DEVICES=0
 elif [ "$BACKEND" = "vulkan" ]; then
-  BIN=$HOME/packages/llama.cpp/build-vulkan/bin/llama-bench
+  BIN=$HOME/Packages/llama.cpp/build-vulkan/bin/llama-bench
   export GGML_VK_VISIBLE_DEVICES=1
 else
   echo "unknown backend $BACKEND"; exit 1

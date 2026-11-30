@@ -3,7 +3,7 @@
 # 用法: nohup bash download_models.sh &
 set -u
 MS=$HOME/miniconda3/bin/modelscope
-D=${INKLING2_MODEL_DIR:-$HOME/models}/VLM/Inkling-2-Mini
+D=${INKLING2_MODEL_DIR:-$HOME/Models}/VLM/Inkling-2-Mini
 LOG="$D/download.log"
 STATUS="$D/status.txt"
 mkdir -p "$D"

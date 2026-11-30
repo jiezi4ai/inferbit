@@ -11,7 +11,7 @@ set -euo pipefail
 PORT="${1:-8081}"
 HOST="${2:-127.0.0.1}"
 BIN="${LLAMA_SERVER_BIN:-${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-mi50/bin/llama-server}"
-MODEL="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf}"
+MODEL="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf}"
 
 if [ "$HOST" != "127.0.0.1" ] && [ "$HOST" != "localhost" ] && [ -z "${LLAMA_API_KEY:-}" ]; then
   echo "ERROR: Refusing to bind non-loopback host '$HOST' without LLAMA_API_KEY set." >&2

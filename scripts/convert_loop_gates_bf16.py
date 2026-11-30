@@ -158,6 +158,6 @@ def convert_gguf_loop_gates_to_bf16(src_path: str, dst_path: str) -> None:
 
 
 if __name__ == "__main__":
-    src = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/models/Inkling-2-Mini/Inkling-2-Mini-UD-Q4_K_M.gguf")
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser("~/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf")
+    src = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Models/Inkling-2-Mini/Inkling-2-Mini-UD-Q4_K_M.gguf")
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser("~/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf")
     convert_gguf_loop_gates_to_bf16(src, dst)

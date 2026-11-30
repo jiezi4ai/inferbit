@@ -44,14 +44,14 @@ echo "=== [2/4] Running test-backend-ops FLASH_ATTN_EXT_BANDED on ROCm0 (gfx906)
 echo "=== [3/4] Running GGML_CUDA_INK2_VERIFY=1 on Heterogeneous Dual-GPU (ROCm0 + ROCm1) ==="
 GGML_CUDA_INK2_VERIFY=1 GGML_CUDA_DISABLE_GRAPHS=1 INKLING2_FAST_DEV_LAYERS="6-23" \
     ./build-hip-dual/bin/llama-bench \
-    -m ${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf \
+    -m ${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf \
     -ngl 99 -fa 1 -p 64 -n 4 -r 1 \
     > "$ART_DIR/ink2_verify_dual_gpu.log" 2>&1
 grep -E "ink2 verify|INKLING2_FAST_DEV_LAYERS" "$ART_DIR/ink2_verify_dual_gpu.log" || true
 
 echo "=== [4/4] Converting Inkling-2-Mini-Q8_0.gguf 144 Loop Gate Tensors F32 -> BF16 (Lossless) ==="
-SRC_Q8="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-Q8_0.gguf"
-DST_Q8="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
+SRC_Q8="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-Q8_0.gguf"
+DST_Q8="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
 if [ -f "$DST_Q8" ] && [ $(stat -c%s "$DST_Q8") -gt 20000000000 ]; then
     echo "Already exists: $DST_Q8 ($(ls -lh "$DST_Q8"))"
 else

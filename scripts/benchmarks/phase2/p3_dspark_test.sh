@@ -15,8 +15,8 @@ rm -f "$VRLOG" "$SRVLOG"
 
 cd ${REPO_ROOT}/src/llama.cpp-inkling2-amd
 HIP_VISIBLE_DEVICES=0 ./build-hip-mi50/bin/llama-server \
-  -m ${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-UD-Q4_K_M.gguf \
-  -md ${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf \
+  -m ${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-UD-Q4_K_M.gguf \
+  -md ${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf \
   -ngl 99 -ngld 99 --spec-type draft-dspark --spec-draft-n-max 3 --spec-draft-n-ubatch 512 \
   -fa 1 -c 32768 -b 2048 -ub 512 --backend-sampling \
   --jinja --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 \

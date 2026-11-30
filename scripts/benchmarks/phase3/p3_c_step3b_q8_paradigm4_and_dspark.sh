@@ -8,9 +8,9 @@ mkdir -p "$ART_DIR"
 cmake --build ${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual --config Release -j $(nproc) --target llama-bench llama-server
 
 OPT_DUAL="${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual/bin"
-MODEL_Q8_LBF16="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
-MODEL_Q8_ORIG="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-Q8_0.gguf"
-MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
+MODEL_Q8_LBF16="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
+MODEL_Q8_ORIG="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-Q8_0.gguf"
+MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
 
 BENCH_ARGS="-ngl 99 -fa 1 -b 2048 -ub 1024 -p 512,2048,4096,16384 -n 128 -r 2"
 

@@ -3,7 +3,7 @@ REPO_ROOT="${REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
 # 阶段 I Test 1.3：64k / 128k 实流补齐 (-ub 1024 -np 1 --ctx-checkpoints 2 --backend-sampling)
 set -u
 BIN=${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-mi50/bin
-MODEL=${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf
+MODEL=${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf
 PORT=8081
 CARD=""
 for d in /sys/class/drm/card*/; do

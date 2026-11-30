@@ -8,8 +8,8 @@ mkdir -p "$ART_DIR"
 cmake --build ${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual --config Release -j $(nproc) --target llama-bench llama-server
 
 BIN_DIR="${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual/bin"
-MODEL_Q4="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
-MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
+MODEL_Q4="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
+MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
 BENCH_ARGS="-ngl 99 -fa 1 -b 2048 -ub 1024 -p 512,2048,4096,16384 -n 128 -r 2"
 
 echo "=== [Exp 1.1 & 1.2] Q4_K_M Dual-GPU: -sm layer -ts 32/20 (15:9 phys, 33:15 visits) vs -ts 9/15 (9:15 phys, 15:33 visits) ==="

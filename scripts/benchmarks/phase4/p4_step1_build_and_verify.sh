@@ -5,7 +5,7 @@ set -euo pipefail
 
 REPO_DIR="${REPO_DIR:-${REPO_ROOT}/src/llama.cpp-inkling2-amd}"
 ART_DIR="${REPO_DIR}/phase4/artifacts"
-MODEL_Q8_LBF16="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf}"
+MODEL_Q8_LBF16="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf}"
 mkdir -p "$ART_DIR"
 
 cd "$REPO_DIR"

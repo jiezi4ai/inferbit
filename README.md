@@ -84,6 +84,24 @@ bash scripts/production/inkling2-dual-fp4q8-256k.sh
 
 ---
 
+## 路径与环境变量映射（脱敏说明）
+
+为便于开源，原实验机的个人路径与主机名已替换。本地或远程使用时按下表配置（复制 `.env.example` 为 `.env`，`set -a; source .env; set +a` 后运行）：
+
+| 原实验机值 | 本仓库中的写法 | 本地 / 远程配置方式 |
+| :--- | :--- | :--- |
+| `/home/<user>/Models/Inkling-2-Mini/*.gguf` | `${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/…`（Python 默认 `~/Models/…`） | 设 `INKLING2_MODEL_DIR` 为**父目录**（不含 `Inkling-2-Mini`）；Linux 区分大小写 |
+| `/home/<user>/Packages/llama.cpp-inkling2-amd/build-*` | `${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-*` | 脚本自动推导 `REPO_ROOT`；已有外部编译产物时设 `LLAMA_SERVER_BIN` |
+| 主线 `llama.cpp` 对比构建 | `$HOME/Packages/llama.cpp/build-{hip,vulkan}` | 仅 Phase 2 对比脚本使用，按需调整 |
+| `/home/<user>/Scripts/*.sh` | `scripts/production/*.sh` | 直接使用仓库脚本 |
+| 主机代号 `NewFrontier` / `homews` | `Dual-AMD-Lab` / `lab-host` | 文档中视为同一台双卡实验机 |
+| SSH 别名 / `NEWFRONTIER_HOST` | `lab-host` / `LAB_REMOTE_HOST` | 设为你的 SSH 别名（仅同步脚本使用） |
+| 文档与日志中的 `/home/<user>` | `/home/user` | 仅为占位，非真实路径 |
+
+> 远程机器只需保持相同的仓库布局并提供各自的 `.env`；脚本通过自身位置推导 `REPO_ROOT`，无需修改代码。
+
+---
+
 ## 优化演进总览
 
 完整因果分析与原始数据映射请查阅 **[docs/OPTIMIZATION_INSIGHTS.md](docs/OPTIMIZATION_INSIGHTS.md)**：

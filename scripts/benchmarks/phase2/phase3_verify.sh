@@ -7,7 +7,7 @@ set -euo pipefail
 REPO="${REPO_ROOT}/src/llama.cpp-inkling2-amd"
 BUILD="$REPO/build-hip-mi50"
 BIN="$BUILD/bin"
-MODEL="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
+MODEL="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
 PORT=8081
 
 # Locate MI50 DRM card by PCI 0c:00.0

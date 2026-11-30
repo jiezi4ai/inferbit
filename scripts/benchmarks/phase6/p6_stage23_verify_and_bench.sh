@@ -14,9 +14,9 @@ set -euo pipefail
 MODE="${1:-all}"
 OPT_DUAL="${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual/bin"
 PUBLIC_SRC="${REPO_ROOT}/src/llama.cpp-inkling2-amd"
-MODEL_Q8="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
-MODEL_Q4="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
-MODEL_DFLASH2="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf"
+MODEL_Q8="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
+MODEL_Q4="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
+MODEL_DFLASH2="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf"
 ART_DIR="${REPO_ROOT}/artifacts/phase6/stage23"
 PORT=18186
 mkdir -p "$ART_DIR"

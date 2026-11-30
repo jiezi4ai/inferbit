@@ -3,8 +3,8 @@ REPO_ROOT="${REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
 # 阶段B-Plus 步骤4诊断: ① DSpark 接受率与无backend-sampling对照 ② Q8 GEMV 调参扫描
 set -u
 BIN=${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-mi50/bin
-MODEL=${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-UD-Q4_K_M.gguf
-DRAFT=${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf
+MODEL=${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-UD-Q4_K_M.gguf
+DRAFT=${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf
 PORT=8081
 CARD=""
 for d in /sys/class/drm/card*/; do

@@ -376,7 +376,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--base-gguf",
         default=os.environ.get(
             "INKLING2_BASE_GGUF",
-            os.path.expanduser("~/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"),
+            os.path.expanduser("~/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"),
         ),
         help="Path to base lbf16-UD-Q4_K_M GGUF containing native NVFP4 experts.",
     )
@@ -384,7 +384,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--donor-gguf",
         default=os.environ.get(
             "INKLING2_DONOR_GGUF",
-            os.path.expanduser("~/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"),
+            os.path.expanduser("~/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"),
         ),
         help="Path to donor lbf16-Q8_0 GGUF supplying Q8_0 tensors.",
     )
@@ -392,7 +392,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--output-gguf",
         default=os.environ.get(
             "INKLING2_OUTPUT_GGUF",
-            os.path.expanduser("~/models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf"),
+            os.path.expanduser("~/Models/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf"),
         ),
         help="Destination path for the lossless NativeFP4-Q8 hybrid GGUF.",
     )

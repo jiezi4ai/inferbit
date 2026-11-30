@@ -3,7 +3,7 @@
 # usage: p2_run.sh <hip|vulkan> <port> <ctx> <ub> <depths> <needle_depth>
 set -u
 BACKEND=$1; PORT=$2; CTX=$3; UB=$4; DEPTHS=$5; ND=$6; EXTRA=${7:-}
-MODEL=${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/thinkingmachines_Inkling-2-Mini-Q6_K.gguf
+MODEL=${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/thinkingmachines_Inkling-2-Mini-Q6_K.gguf
 TAG=${BACKEND}_c${CTX}_ub${UB}
 [ -n "$EXTRA" ] && TAG=${TAG}_$(echo "$EXTRA" | tr -cd 'a-zA-Z0-9' | cut -c1-20)
 SRVLOG=/tmp/p2_server_$TAG.log
@@ -23,10 +23,10 @@ rm -f "$VRLOG" "$OUT"
 SPID=$!
 
 if [ "$BACKEND" = "hip" ]; then
-  BIN=$HOME/packages/llama.cpp/build-hip/bin/llama-server
+  BIN=$HOME/Packages/llama.cpp/build-hip/bin/llama-server
   export HIP_VISIBLE_DEVICES=0
 else
-  BIN=$HOME/packages/llama.cpp/build-vulkan/bin/llama-server
+  BIN=$HOME/Packages/llama.cpp/build-vulkan/bin/llama-server
   export GGML_VK_VISIBLE_DEVICES=1
 fi
 

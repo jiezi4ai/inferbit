@@ -50,13 +50,13 @@ export GGML_CUDA_INK2_MOE_MMVQ_SITU="${GGML_CUDA_INK2_MOE_MMVQ_SITU:-1}"
 export GGML_CUDA_INK2_MOE_SITU_RPB="${GGML_CUDA_INK2_MOE_SITU_RPB:-2}"
 
 BIN="${LLAMA_SERVER_BIN:-${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual/bin/llama-server}"
-MODEL="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf}"
+MODEL="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-NativeFP4-Q8.gguf}"
 UBATCH="${INKLING2_UBATCH:-1024}"
 
 EXTRA_ARGS=()
 case "$DRAFTER" in
   dflash2_ngram)
-    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
+    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
       -md "$DRAFT_MODEL" -ngld 99 -devd "$DRAFT_DEV"
       --spec-type ngram-mod,draft-dflash2
@@ -69,7 +69,7 @@ case "$DRAFTER" in
     )
     ;;
   dflash2)
-    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
+    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
       -md "$DRAFT_MODEL" -ngld 99 -devd "$DRAFT_DEV"
       --spec-type draft-dflash2
@@ -79,7 +79,7 @@ case "$DRAFTER" in
     )
     ;;
   dspark)
-    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf}"
+    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
       -md "$DRAFT_MODEL" -ngld 99 -devd "$DRAFT_DEV"
       --spec-type draft-dspark

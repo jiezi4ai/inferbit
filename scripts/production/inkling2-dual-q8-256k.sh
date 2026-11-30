@@ -42,13 +42,13 @@ export GGML_CUDA_INK2_MOE_RPB="4"
 export GGML_CUDA_INK2_MOE_LDS1_Q8="${GGML_CUDA_INK2_MOE_LDS1_Q8:-1}"
 
 BIN="${LLAMA_SERVER_BIN:-${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual/bin/llama-server}"
-MODEL="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf}"
+MODEL="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf}"
 UBATCH="${INKLING2_UBATCH:-512}"
 
 EXTRA_ARGS=()
 case "$DRAFTER" in
   dflash2)
-    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
+    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dflash2-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
       -md "$DRAFT_MODEL" -ngld 99 -devd ROCm1
       --spec-type draft-dflash2
@@ -58,7 +58,7 @@ case "$DRAFTER" in
     )
     ;;
   dspark)
-    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf}"
+    DRAFT_MODEL="${INKLING2_DRAFT_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf}"
     EXTRA_ARGS+=(
       -md "$DRAFT_MODEL" -ngld 99 -devd ROCm1
       --spec-type draft-dspark

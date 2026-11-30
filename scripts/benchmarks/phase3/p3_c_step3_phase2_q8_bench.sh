@@ -5,14 +5,14 @@ set -euo pipefail
 ART_DIR="${REPO_ROOT}/src/llama.cpp-inkling2-amd/phase3/artifacts"
 mkdir -p "$ART_DIR"
 
-MAIN_HIP="$HOME/packages/llama.cpp/build-hip/bin"
-MAIN_VK="$HOME/packages/llama.cpp/build-vulkan/bin"
+MAIN_HIP="$HOME/Packages/llama.cpp/build-hip/bin"
+MAIN_VK="$HOME/Packages/llama.cpp/build-vulkan/bin"
 OPT_DUAL="${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual/bin"
 
-MODEL_Q4="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
-MODEL_Q8_ORIG="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-Q8_0.gguf"
-MODEL_Q8_LBF16="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
-MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
+MODEL_Q4="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf"
+MODEL_Q8_ORIG="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-Q8_0.gguf"
+MODEL_Q8_LBF16="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
+MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
 
 BENCH_ARGS="-ngl 99 -fa 1 -b 2048 -ub 1024 -p 512,2048,4096,16384 -n 128 -r 2"
 

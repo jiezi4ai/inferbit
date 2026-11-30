@@ -6,8 +6,8 @@ ART_DIR="${REPO_ROOT}/src/llama.cpp-inkling2-amd/phase3/artifacts"
 mkdir -p "$ART_DIR"
 
 OPT_DUAL="${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-dual/bin"
-MODEL_Q8_LBF16="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
-MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
+MODEL_Q8_LBF16="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf"
+MODEL_DFT="${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf"
 
 PORT=18093
 LPID=""
@@ -299,8 +299,8 @@ PORT="${PORT:-8080}"
 CTX="${CTX:-65536}"
 
 exec ./src/llama.cpp-inkling2-amd/build-hip-dual/bin/llama-server \
-  -m ${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf \
-  -md ${INKLING2_MODEL_DIR:-$HOME/models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf \
+  -m ${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-Q8_0.gguf \
+  -md ${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/dspark-Inkling-2-Mini-Q8_0.gguf \
   -ngl 99 -ngld 99 -devd ROCm1 \
   --spec-type draft-dspark --spec-draft-n-max 3 --spec-draft-n-ubatch 512 \
   -fa 1 -c "$CTX" -b 2048 -ub 512 -np 1 --ctx-checkpoints 2 \
