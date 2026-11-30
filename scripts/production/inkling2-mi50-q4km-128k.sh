@@ -10,7 +10,15 @@ set -euo pipefail
 
 PORT="${1:-8081}"
 HOST="${2:-127.0.0.1}"
-BIN="${LLAMA_SERVER_BIN:-${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-mi50/bin/llama-server}"
+if [ -n "${LLAMA_SERVER_BIN:-}" ]; then
+  BIN="$LLAMA_SERVER_BIN"
+elif [ -x "${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-mi50/bin/llama-server" ]; then
+  BIN="${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-mi50/bin/llama-server"
+elif [ -x "$HOME/Packages/llama.cpp-inkling2-amd/build-hip-dual/bin/llama-server" ]; then
+  BIN="$HOME/Packages/llama.cpp-inkling2-amd/build-hip-dual/bin/llama-server"
+else
+  BIN="${REPO_ROOT}/src/llama.cpp-inkling2-amd/build-hip-mi50/bin/llama-server"
+fi
 MODEL="${INKLING2_MODEL:-${INKLING2_MODEL_DIR:-$HOME/Models}/Inkling-2-Mini/Inkling-2-Mini-lbf16-UD-Q4_K_M.gguf}"
 
 if [ "$HOST" != "127.0.0.1" ] && [ "$HOST" != "localhost" ] && [ -z "${LLAMA_API_KEY:-}" ]; then
@@ -19,6 +27,11 @@ if [ "$HOST" != "127.0.0.1" ] && [ "$HOST" != "localhost" ] && [ -z "${LLAMA_API
 fi
 
 export HIP_VISIBLE_DEVICES="${HIP_VISIBLE_DEVICES:-0}"
+export INKLING2_SWA_KV_Q8="${INKLING2_SWA_KV_Q8:-1}"
+export INKLING2_SERVER_CKPT_EQUAL="${INKLING2_SERVER_CKPT_EQUAL:-1}"
+export INKLING2_SERVER_CKPT_PINNED="${INKLING2_SERVER_CKPT_PINNED:-1}"
+export GGML_CUDA_INK2_FWHT_DPP="${GGML_CUDA_INK2_FWHT_DPP:-1}"
+export GGML_CUDA_INK2_FUSE_V2="${GGML_CUDA_INK2_FUSE_V2:-1}"
 export GGML_CUDA_INK2_MOE_RPB="${GGML_CUDA_INK2_MOE_RPB:-4}"
 export GGML_CUDA_INK2_GQA3_MAX_Q="${GGML_CUDA_INK2_GQA3_MAX_Q:-32}"
 
