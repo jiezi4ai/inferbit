@@ -145,19 +145,18 @@ static void common_reasoning_budget_accept(struct llama_sampler * smpl, llama_to
             break;
         }
         case REASONING_BUDGET_DONE:
-            // Re-arm on a new start tag: some models emit multiple <think> blocks
-            // per response, and each should get a fresh budget window.
+            // Re-arm on a new start tag using the remaining cumulative turn budget;
+            // once exhausted, force closure immediately so models cannot loop by re-opening thinking.
             if (ctx->start_matcher.advance(token) >= 0) {
-                ctx->state = REASONING_BUDGET_COUNTING;
-                ctx->remaining = ctx->budget;
                 ctx->end_matcher.reset();
                 ctx->end_match = -1;
-                COM_TRC("re-activated on new start tag, budget=%d tokens\n", ctx->budget);
-
                 if (ctx->remaining <= 0) {
                     ctx->state = REASONING_BUDGET_FORCING;
                     ctx->force_pos = 0;
-                    COM_TRC("%s", "budget=0, forcing immediately\n");
+                    COM_TRC("%s", "re-armed with exhausted budget, forcing end immediately\n");
+                } else {
+                    ctx->state = REASONING_BUDGET_COUNTING;
+                    COM_TRC("re-activated on new start tag, remaining=%d tokens\n", ctx->remaining);
                 }
             }
             break;

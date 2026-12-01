@@ -45,10 +45,18 @@ if [ -n "${LLAMA_API_KEY:-}" ]; then
   EXTRA_ARGS+=(--api-key "$LLAMA_API_KEY")
 fi
 
+REASONING_EFFORT="${INKLING2_REASONING_EFFORT:-low}"      # Options: none / minimal / low / medium / high
+REASONING_BUDGET="${INKLING2_REASONING_BUDGET:-4096}"     # Keep strictly smaller than client max_tokens (-1 to disable)
+REASONING_BUDGET_MSG="${INKLING2_REASONING_BUDGET_MSG:-Enough thinking. Now output the final answer or call the next tool directly.}"
+TEMP="${INKLING2_TEMP:-0.6}"                              # 0.6 recommended for coding/agent; set 1.0 for creative chat
+
 exec "$BIN" \
   -m "$MODEL" \
   -ngl 99 -fa 1 -c 131072 -np 1 -b 2048 -ub 1024 --ctx-checkpoints 2 \
   --jinja \
-  --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 \
+  --temp "$TEMP" --top-p 1.0 --top-k 0 --min-p 0.0 \
+  --reasoning-effort "$REASONING_EFFORT" \
+  --reasoning-budget "$REASONING_BUDGET" \
+  --reasoning-budget-message "$REASONING_BUDGET_MSG" \
   --host "$HOST" --port "$PORT" \
   "${EXTRA_ARGS[@]}"

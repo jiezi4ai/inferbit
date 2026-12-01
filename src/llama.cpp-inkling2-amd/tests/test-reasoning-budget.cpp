@@ -350,6 +350,40 @@ static void test_reasoning_budget_end_match() {
     fprintf(stderr, "  Test 'matched end sequence' passed\n");
 }
 
+// Regression test for #32836: once the cumulative budget is exhausted and the
+// first block is forced closed, a second start tag must force closure immediately
+// instead of refilling ctx->remaining.
+static void test_reasoning_budget_exhausted_no_refill() {
+    const std::vector<llama_token> start  = {100};
+    const std::vector<llama_token> end    = {101};
+    const std::vector<llama_token> forced = {102, 101};
+
+    auto * sampler = common_reasoning_budget_init(nullptr, {start}, {end}, forced, 2, REASONING_BUDGET_IDLE);
+
+    llama_sampler_accept(sampler, 100); // COUNTING, remaining=2
+    llama_sampler_accept(sampler, 50);  // COUNTING, remaining=1
+    llama_sampler_accept(sampler, 51);  // COUNTING -> FORCING (remaining=0)
+    GGML_ASSERT(common_reasoning_budget_get_state(sampler) == REASONING_BUDGET_FORCING);
+
+    GGML_ASSERT(get_forced_token(sampler, 102) == 102);
+    llama_sampler_accept(sampler, 102);
+    GGML_ASSERT(get_forced_token(sampler, 102) == 101);
+    llama_sampler_accept(sampler, 101);
+    GGML_ASSERT(common_reasoning_budget_get_state(sampler) == REASONING_BUDGET_DONE);
+
+    // Model re-opens a reasoning block; remaining is 0, so it must force immediately
+    llama_sampler_accept(sampler, 100);
+    GGML_ASSERT(common_reasoning_budget_get_state(sampler) == REASONING_BUDGET_FORCING);
+    GGML_ASSERT(get_forced_token(sampler, 102) == 102);
+    llama_sampler_accept(sampler, 102);
+    GGML_ASSERT(get_forced_token(sampler, 102) == 101);
+    llama_sampler_accept(sampler, 101);
+    GGML_ASSERT(common_reasoning_budget_get_state(sampler) == REASONING_BUDGET_DONE);
+
+    llama_sampler_free(sampler);
+    fprintf(stderr, "  Test 'exhausted budget no refill (#32836)' passed\n");
+}
+
 // UTF-8 boundary detection unit test
 // Tests common_utf8_is_complete() from reasoning-budget.h
 static void test_utf8_boundary_detection() {
@@ -453,27 +487,27 @@ int main(void) {
             3);     // forcing continues through i=3
     }
 
-    // Test 6: Multi-block thinking. First block ends naturally at i=2, second
-    // start tag at i=3 re-arms the budget, which then exhausts at i=5.
-    // Regression: before this fix, DONE absorbed all subsequent tokens and a
-    // second <think> block ran unbudgeted.
+    // Test 6: Multi-block thinking with cumulative per-turn budget.
+    // First block uses 1 token (remaining=1) and ends naturally at i=2.
+    // Second start tag at i=3 resumes with remaining=1, exhausts at i=4,
+    // and forces closure at i=5..6.
     // Flow: i=0 accept(100)->COUNTING rem=2; i=1 accept(50)->rem=1;
-    //       i=2 accept(101)->end_matcher matches, DONE;
-    //       i=3 accept(100)->re-arm, COUNTING rem=2;
-    //       i=4 accept(60)->rem=1; i=5 accept(61)->rem=0->FORCING;
-    //       i=6 apply()->forces token[0]=102, accept(62)->force_pos=1, stay FORCING;
-    //       i=7 apply()->forces token[1]=101, accept(63)->force_pos=2->DONE.
+    //       i=2 accept(101)->end_matcher matches, DONE (rem=1);
+    //       i=3 accept(100)->re-arm, COUNTING rem=1;
+    //       i=4 accept(60)->rem=0->FORCING;
+    //       i=5 apply()->forces token[0]=102, accept(61)->force_pos=1, stay FORCING;
+    //       i=6 apply()->forces token[1]=101, accept(62)->force_pos=2->DONE.
     {
         const std::vector<llama_token> start = {100};
         const std::vector<llama_token> end = {101};
         const std::vector<llama_token> forced = {102, 101};
         const std::vector<llama_token> sequence = {100, 50, 101, 100, 60, 61, 62, 63};
 
-        test_reasoning_budget("multi-block re-arms budget after DONE", sequence, {start}, {end}, forced,
-            2,      // budget of 2 tokens (per block)
+        test_reasoning_budget("multi-block shares cumulative budget after DONE", sequence, {start}, {end}, forced,
+            2,      // cumulative budget of 2 tokens across blocks
             REASONING_BUDGET_IDLE,
-            6,      // forcing starts at i=6 (after second block exhausts at i=5)
-            7);     // forcing continues through i=7
+            5,      // forcing starts at i=5 (after second block exhausts remaining=1 at i=4)
+            6);     // forcing continues through i=6
     }
 
     // Test 7: Multiple start sequences - the second sequence activates counting
@@ -511,8 +545,9 @@ int main(void) {
     test_reasoning_budget_clone_mid_forcing();
     test_reasoning_budget_force_manual();
     test_reasoning_budget_end_match();
+    test_reasoning_budget_exhausted_no_refill();
 
-    printf("OK (12 tests passed)\n");
+    printf("OK (13 tests passed)\n");
 
     printf("Testing UTF-8 boundary detection... ");
     test_utf8_boundary_detection();
